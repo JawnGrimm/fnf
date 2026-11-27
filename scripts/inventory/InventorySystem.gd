@@ -104,7 +104,7 @@ func is_holding_item() -> bool:
 	return held_item.item != null && held_item.visible
 
 func _move_held_item() -> void:
-	held_item.position = get_global_mouse_position() - held_item.size / 2
+	held_item.position = get_viewport().get_mouse_position() + Vector2(14, 14)
 
 func on_item_hover(inventory_item: InventoryItem, hovered: bool) -> void:
 	if hovered:
