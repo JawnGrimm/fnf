@@ -159,7 +159,27 @@ func _set_player_animation(animation_name: String) -> void:
 func _is_blocked(grid_position: Vector2) -> bool:
 	var inn_footprint := Rect2(Vector2(7.05, 5.9), Vector2(2.9, 2.0))
 	var goblin_hut_footprint := Rect2(Vector2(14.05, 4.9), Vector2(2.9, 2.0))
-	return inn_footprint.has_point(grid_position) or goblin_hut_footprint.has_point(grid_position)
+	if inn_footprint.has_point(grid_position) or goblin_hut_footprint.has_point(grid_position):
+		return true
+
+	# Props use hand-authored logical-grid collision footprints.
+	# Each radius is measured from the prop's TileMap cell center.
+	var round_obstacles: Array[Dictionary] = [
+		{"grid": Vector2(5.0, 10.0), "radius": 0.48}, # barrels
+		{"grid": Vector2(8.0, 10.0), "radius": 0.42}, # crate
+		{"grid": Vector2(4.0, 12.0), "radius": 0.32}, # signpost
+		{"grid": Vector2(11.0, 9.0), "radius": 0.34}, # lamp post
+		{"grid": Vector2(16.0, 10.0), "radius": 0.34}, # torch post
+		{"grid": Vector2(11.0, 6.0), "radius": 0.55}, # well
+		{"grid": Vector2(18.0, 4.0), "radius": 0.62} # pine tree
+	]
+	for obstacle in round_obstacles:
+		if grid_position.distance_to(obstacle["grid"]) < float(obstacle["radius"]):
+			return true
+
+	# The barricade is long and low, so give it a wider rectangular footprint.
+	var barricade_footprint := Rect2(Vector2(16.45, 11.55), Vector2(1.1, 0.9))
+	return barricade_footprint.has_point(grid_position)
 
 func _update_interaction() -> void:
 	var interact_down := Input.is_key_pressed(KEY_E)
