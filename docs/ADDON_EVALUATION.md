@@ -2,7 +2,7 @@
 
 **Evaluated:** 27 November 2026
 **Engine policy:** Godot 4.x; current development baseline Godot 4.7 (Standard/GDScript, Compatibility renderer).
-**Status:** The Mekai art kit and Dialogue Manager v4.2.0 are in the repository. Dialogue Manager is enabled and connected to the settlement NPCs; inventory, quest, and content-database addons remain candidates only.
+**Status:** The Mekai art kit, Dialogue Manager v4.2.0, and Oen44 Universal Inventory System are in the repository. Dialogue Manager and the first inventory loop are connected to the settlement prototype.
 
 ## Engine policy
 
@@ -49,13 +49,14 @@ Do not pin the project to a single 4.x patch. Develop against Godot 4.7 now; whe
 - Current v2.x targets Godot 4.4+; listing marks current release unstable.
 - Verdict: **Trial after Dialogue Manager.** Verify objectives progress from F&F events and persist using stable IDs, not brittle resource paths.
 
-### Godot Inventory System — CodingQuests
-- Source: https://github.com/CodingQuests/godot-inventory-system
-- Purpose: slot inventory, stacking, drag/drop, tooltips, item use and save data.
-- License: MIT code; bundled Tiny Dungeon icons are CC0. Preserve notices if copied.
-- Current listing says Godot 4.7.2 minimum/tested and marks release unstable.
-- Known gaps: equipment stats are display-only, stack splitting is not built in, and sample saves refer to item Resource paths.
-- Verdict: **Trial UI only after dialogue.** F&F owns equipment effects, encumbrance, stack rules and stable-ID persistence.
+### Universal Inventory System — Oen44
+- Repository: https://github.com/Oen44/Godot-Inventory
+- Store: https://store.godotengine.org/asset/includespark/universal-inventory-system/
+- Purpose: reusable inventory, equipment, itemization, affixes, tooltips, and vendor trading.
+- License: MIT.
+- Integration: package scripts/scenes live in the project root; `InventorySystem`, `AffixPool`, and `ItemTooltip` are autoloaded in the documented order. The settlement now uses the framework for a 20-slot persistent player inventory, stack handling, tooltips, quantity splitting, and item-use callbacks. F&F-owned item resources live in `data/items/`.
+- Known gaps: equipment effects and rulebook-specific carrying limits are not yet connected to F&F character data; the upstream framework serializes item instances but needs a stable-ID/versioned campaign save adapter before production.
+- Verdict: **Integrated for the first playable inventory loop.** Keep the framework as the UI/item container layer; F&F remains authoritative for character stats, equipment effects, encumbrance, and campaign persistence.
 
 ### Pandora — bitbrain
 - Source: https://github.com/bitbrain/pandora
