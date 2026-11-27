@@ -1,0 +1,179 @@
+{
+ "pack": "Gridwright Isometric Fantasy Villagers - Free Sample",
+ "version": "1.0",
+ "format": "Gridwright isometric characters",
+ "cell": [
+  64,
+  64
+ ],
+ "anchor": [
+  32,
+  46
+ ],
+ "grid": "made for the 32x16 isometric ground diamond of Gridwright Isometric Tiles (and Interiors, Castle & Siege, Forest & Camping...); the same 64x64 cells and anchor as Gridwright Isometric Characters, villagers are about 30-38 px tall at 1x (the child about 26); sizes and points are at 1x",
+ "placement": "the anchor on the centre of the cell (col, row) at height h: x = X0 + 16 (col - row), y = Y0 + 8 (col + row) + 8 - h; draw the frame at (x - anchor x, y - anchor y)",
+ "draw_order": "draw the ground first, then sort people with objects by col + row of the cell under the anchor",
+ "rows": [
+  "s",
+  "sw",
+  "w",
+  "nw",
+  "n",
+  "ne",
+  "e",
+  "se"
+ ],
+ "row_note": "every sheet has one row per direction in this order: s = towards the viewer, then clockwise; every direction is drawn, none is mirrored",
+ "grid_step": {
+  "s": {
+   "col": 1,
+   "row": 1
+  },
+  "sw": {
+   "col": 0,
+   "row": 1
+  },
+  "w": {
+   "col": -1,
+   "row": 1
+  },
+  "nw": {
+   "col": -1,
+   "row": 0
+  },
+  "n": {
+   "col": -1,
+   "row": -1
+  },
+  "ne": {
+   "col": 0,
+   "row": -1
+  },
+  "e": {
+   "col": 1,
+   "row": -1
+  },
+  "se": {
+   "col": 1,
+   "row": 0
+  }
+ },
+ "shadows": "Effects/<k>x/shadow.png (32x16, one flat colour, anchor at the centre): draw it under the anchor at about 35% opacity; no frame has a baked shadow",
+ "animations_note": "every villager has idle (4 frames, 6 fps), walk (8 frames, 10 fps; walk_speed in each Sheets JSON keeps the feet planted) and one work animation of their own (6-7 frames, looping); the list per villager is in characters[].animations",
+ "characters": [
+  {
+   "name": "farmer",
+   "title": "Farmer",
+   "kind": "unit",
+   "side": "npc",
+   "work": "sow",
+   "group": "Village workers",
+   "shadow": "shadow",
+   "cell": [
+    64,
+    64
+   ],
+   "anchor": [
+    32,
+    46
+   ],
+   "animations": [
+    {
+     "name": "idle",
+     "frames": 4,
+     "fps": 6,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "frames": 8,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "sow",
+     "frames": 6,
+     "fps": 8,
+     "loop": true
+    }
+   ],
+   "data": "Sheets/1x/farmer/farmer.json"
+  },
+  {
+   "name": "guard",
+   "title": "Town guard",
+   "kind": "unit",
+   "side": "npc",
+   "work": "thrust",
+   "group": "Village workers",
+   "shadow": "shadow",
+   "cell": [
+    64,
+    64
+   ],
+   "anchor": [
+    32,
+    46
+   ],
+   "animations": [
+    {
+     "name": "idle",
+     "frames": 4,
+     "fps": 6,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "frames": 8,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "thrust",
+     "frames": 6,
+     "fps": 12,
+     "loop": true
+    }
+   ],
+   "data": "Sheets/1x/guard/guard.json"
+  },
+  {
+   "name": "innkeeper",
+   "title": "Innkeeper",
+   "kind": "unit",
+   "side": "npc",
+   "work": "serve",
+   "group": "Villagers",
+   "shadow": "shadow",
+   "cell": [
+    64,
+    64
+   ],
+   "anchor": [
+    32,
+    46
+   ],
+   "animations": [
+    {
+     "name": "idle",
+     "frames": 4,
+     "fps": 6,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "frames": 8,
+     "fps": 10,
+     "loop": true
+    },
+    {
+     "name": "serve",
+     "frames": 6,
+     "fps": 6,
+     "loop": true
+    }
+   ],
+   "data": "Sheets/1x/innkeeper/innkeeper.json"
+  }
+ ]
+}

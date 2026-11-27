@@ -1,0 +1,89 @@
+{
+ "character": "innkeeper",
+ "title": "Innkeeper",
+ "scale": 3,
+ "cell": [
+  192,
+  192
+ ],
+ "anchor": [
+  96,
+  138
+ ],
+ "rows": [
+  "s",
+  "sw",
+  "w",
+  "nw",
+  "n",
+  "ne",
+  "e",
+  "se"
+ ],
+ "animations": {
+  "idle": {
+   "image": "innkeeper_idle.png",
+   "frames": 4,
+   "fps": 6,
+   "loop": true,
+   "size": [
+    768,
+    1536
+   ]
+  },
+  "walk": {
+   "image": "innkeeper_walk.png",
+   "frames": 8,
+   "fps": 10,
+   "loop": true,
+   "size": [
+    1536,
+    1536
+   ]
+  },
+  "serve": {
+   "image": "innkeeper_serve.png",
+   "frames": 6,
+   "fps": 6,
+   "loop": true,
+   "size": [
+    1152,
+    1536
+   ]
+  }
+ },
+ "walk_speed_px_per_frame": {
+  "s": [
+   0.0,
+   2.55
+  ],
+  "sw": [
+   -3.5999999999999996,
+   1.7999999999999998
+  ],
+  "w": [
+   -5.1,
+   0.0
+  ],
+  "nw": [
+   -3.5999999999999996,
+   -1.7999999999999998
+  ],
+  "n": [
+   0.0,
+   -2.55
+  ],
+  "ne": [
+   3.5999999999999996,
+   -1.7999999999999998
+  ],
+  "e": [
+   5.1,
+   0.0
+  ],
+  "se": [
+   3.5999999999999996,
+   1.7999999999999998
+  ]
+ }
+}
