@@ -45,9 +45,20 @@ func _on_item_used(inventory_item: InventoryItem) -> void:
 		status_label.text = "%s had no effect." % item.base.name
 	_refresh_summary()
 
+func toggle_panel() -> void:
+	if visible:
+		_close()
+	else:
+		visible = true
+
 func _close() -> void:
+	var held_item: Item = InventorySystem.get_held_item()
+	if held_item != null:
+		if not inventory.add_item(held_item):
+			status_label.text = "Make room in the pack before closing."
+			return
+		InventorySystem.drop_held_item()
 	visible = false
-	InventorySystem.drop_held_item()
 	get_viewport().set_input_as_handled()
 
 func _unhandled_key_input(event: InputEvent) -> void:
