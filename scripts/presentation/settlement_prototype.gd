@@ -49,6 +49,10 @@ func _ready() -> void:
 	_add_key_binding("move_down", KEY_S)
 	_add_key_binding("move_left", KEY_A)
 	_add_key_binding("move_right", KEY_D)
+	_add_key_binding("move_up", KEY_UP)
+	_add_key_binding("move_down", KEY_DOWN)
+	_add_key_binding("move_left", KEY_LEFT)
+	_add_key_binding("move_right", KEY_RIGHT)
 	camera.make_current()
 	camera.position = _iso_to_screen(player_grid)
 	hint_label.text = "WASD / ARROWS  Move     E  Talk     ESC  Close dialogue"
