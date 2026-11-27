@@ -15,7 +15,11 @@ var _t := 0.0
 
 func _ready() -> void:
 	if texture == null:
-		texture = load("res://medieval_town_kit/fx/lights/light_iso_192x96.png")
+		var light_texture_path := "res://addons/MedievalTownKit/fx/lights/light_iso_192x96.png"
+		if ResourceLoader.exists(light_texture_path):
+			texture = load(light_texture_path)
+		else:
+			push_warning("Town Kit light texture is not included in this repository copy; assign a light texture to use TorchLight.")
 	color = COLOURS[preset]
 	energy = base_energy
 	blend_mode = Light2D.BLEND_MODE_ADD
