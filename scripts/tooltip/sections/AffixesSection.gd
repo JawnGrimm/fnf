@@ -9,7 +9,7 @@ var regex: RegEx
 func applies_to(item: Item) -> bool:
 	return item.affixes.size() > 0
 
-func append(item: Item, tooltip: ItemTooltip) -> void:
+func append(item: Item, tooltip) -> void:
 	tooltip.add_spacer()
 	for affix_instance in item.affixes:
 		var affix: AffixDefinition = AffixPool.get_affix(affix_instance.id)
