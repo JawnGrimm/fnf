@@ -1,0 +1,21 @@
+~ start
+Old Jory: Hold there. Not that I'm expecting trouble from every stranger. Just most of them. Habit keeps a man alive.
+
+- "You're the settlement's guard?"
+	Old Jory: What's left of one. We used to keep a proper watch. Now it's whoever can stay awake, keep a lantern burning, and remember which way the gate opens.
+	Old Jory: Still, a watch is a watch. I'll not have folk thinking the road is unobserved.
+	=> start
+
+- "Have you seen anything out there?"
+	Old Jory: Tracks beyond the eastern stones. Too broken to name, too fresh to ignore. I found no blood, and that bothers me more than blood would.
+	Old Jory: Don't follow a trail just because it asks you to.
+	=> start
+
+- "What should I watch for?"
+	Old Jory: Bad footing, a dry waterskin, and anyone who tells you the wilderness is simple. Keep to ground you can read. Make camp before you're desperate.
+	Old Jory: And if you must travel after dark, tell someone first. A missing person is harder to find than a lost one.
+	=> start
+
+- "Stay sharp, Jory."
+	Old Jory: Always do. Someone has to.
+	=> END
