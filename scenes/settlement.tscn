@@ -43,6 +43,15 @@ theme_override_colors/font_color = Color(0.91, 0.87, 0.76, 1)
 theme_override_font_sizes/font_size = 16
 text = "WASD / ARROWS  Move     E  Talk     ESC  Close dialogue"
 
+[node name="CombatStatus" type="Label" parent="HUD"]
+offset_left = 20.0
+offset_top = 44.0
+offset_right = 900.0
+offset_bottom = 72.0
+theme_override_colors/font_color = Color(0.91, 0.76, 0.55, 1)
+theme_override_font_sizes/font_size = 16
+text = "HP 6/10  •  F: Attack training dummy"
+
 [node name="Dialogue" type="Label" parent="HUD"]
 offset_left = 20.0
 offset_top = 64.0
