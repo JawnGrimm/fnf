@@ -19,12 +19,12 @@ var player_grid := Vector2(10.0, 11.0)
 var active_dialogue_balloon: Node
 var player_health := 6
 var player_max_health := 10
-var dummy_grid := Vector2(12.0, 11.0)
-var dummy_health := 20
-var dummy_max_health := 20
 var player_attack_cooldown := 0.0
-var dummy_attack_cooldown := 0.0
-var combat_message := "F: Attack training dummy"
+var combat_message := "F: Attack target • R: Reset dummy"
+var combat_targets: Array[Dictionary] = [
+	{"name": "Training Dummy", "kind": "dummy", "grid": Vector2(12.0, 11.0), "hp": 20, "max_hp": 20, "damage": 0, "cooldown": 0.0, "alive": true},
+	{"name": "Frontier Wolf", "kind": "hostile", "grid": Vector2(15.0, 15.0), "hp": 12, "max_hp": 12, "damage": 2, "cooldown": 0.0, "alive": true}
+]
 
 var npcs: Array[Dictionary] = [
 	{
@@ -72,6 +72,7 @@ func _ready() -> void:
 	_add_key_binding("interact", KEY_E)
 	_add_key_binding("inventory", KEY_I)
 	_add_key_binding("attack", KEY_F)
+	_add_key_binding("reset_dummy", KEY_R)
 	_build_ground()
 	_build_buildings()
 	_build_props()
@@ -183,51 +184,125 @@ func _process(delta: float) -> void:
 
 func _update_combat(delta: float) -> void:
 	player_attack_cooldown = maxf(0.0, player_attack_cooldown - delta)
-	dummy_attack_cooldown = maxf(0.0, dummy_attack_cooldown - delta)
-	var distance := player_grid.distance_to(dummy_grid)
+	for index in range(combat_targets.size()):
+		var target: Dictionary = combat_targets[index]
+		target["cooldown"] = maxf(0.0, float(target["cooldown"]) - delta)
+		if not bool(target["alive"]):
+			continue
+		if str(target["kind"]) == "hostile":
+			_update_hostile_target(index, delta)
+	if Input.is_action_just_pressed("reset_dummy"):
+		_reset_training_dummy()
 	if Input.is_action_just_pressed("attack"):
-		if dummy_health <= 0:
-			combat_message = "Training dummy defeated!"
-		elif distance > 1.55:
-			combat_message = "Move closer to attack."
-		elif player_attack_cooldown <= 0.0:
-			_attack_dummy()
-	if dummy_health > 0 and distance <= 1.65 and dummy_attack_cooldown <= 0.0:
-		_dummy_strikes_player()
+		_attack_nearest_target()
 	_refresh_combat_status()
+	queue_redraw()
 
-func _attack_dummy() -> void:
+func _attack_nearest_target() -> void:
+	var target_index := _find_nearest_target(1.55)
+	if target_index < 0:
+		combat_message = "No living target in reach."
+		return
+	if player_attack_cooldown > 0.0:
+		return
 	player_attack_cooldown = 0.65
+	var target: Dictionary = combat_targets[target_index]
 	var equipment: EquipmentModel = InventorySystem.get_equipment()
 	var damage_range := Vector2i(1, 2)
 	if equipment and equipment.has_method("get_weapon_damage_range"):
 		damage_range = equipment.get_weapon_damage_range()
 	var damage := randi_range(damage_range.x, damage_range.y)
-	dummy_health = maxi(0, dummy_health - damage)
-	combat_message = "You hit the dummy for %d damage. Dummy: %d/%d" % [damage, dummy_health, dummy_max_health]
+	var remaining_hp := maxi(0, int(target["hp"]) - damage)
+	target["hp"] = remaining_hp
+	target["alive"] = remaining_hp > 0
+	combat_targets[target_index] = target
+	combat_message = "Hit %s for %d. %d/%d HP%s" % [
+		str(target["name"]), damage, remaining_hp, int(target["max_hp"]),
+		" — defeated!" if remaining_hp == 0 else ""
+	]
 	queue_redraw()
 
-func _dummy_strikes_player() -> void:
-	dummy_attack_cooldown = 1.8
-	var equipment: EquipmentModel = InventorySystem.get_equipment()
-	var armor: int = equipment.get_total_armor() if equipment and equipment.has_method("get_total_armor") else 0
-	var damage := maxi(0, 2 - armor)
-	player_health = maxi(0, player_health - damage)
-	combat_message = "Dummy hits for %d (%d armor). Health: %d/%d" % [damage, armor, player_health, player_max_health]
-	if player_health <= 0:
-		combat_message += " — You are down!"
+func _find_nearest_target(max_distance: float) -> int:
+	var best_index := -1
+	var best_distance := max_distance
+	for index in range(combat_targets.size()):
+		var target: Dictionary = combat_targets[index]
+		if not bool(target["alive"]):
+			continue
+		var distance: float = player_grid.distance_to(target["grid"])
+		if distance <= best_distance:
+			best_distance = distance
+			best_index = index
+	return best_index
+
+func _update_hostile_target(index: int, delta: float) -> void:
+	var target: Dictionary = combat_targets[index]
+	var enemy_grid: Vector2 = target["grid"]
+	var distance := enemy_grid.distance_to(player_grid)
+	if distance > 1.25:
+		var direction := (player_grid - enemy_grid).normalized()
+		var next_grid := enemy_grid + direction * minf(1.35 * delta, distance - 1.0)
+		if not _is_blocked(next_grid):
+			target["grid"] = next_grid
+			combat_targets[index] = target
+		return
+	if float(target["cooldown"]) <= 0.0:
+		target["cooldown"] = 1.7
+		var equipment: EquipmentModel = InventorySystem.get_equipment()
+		var armor: int = equipment.get_total_armor() if equipment and equipment.has_method("get_total_armor") else 0
+		var damage := maxi(0, int(target["damage"]) - armor)
+		player_health = maxi(0, player_health - damage)
+		combat_message = "%s bites for %d (%d armor). HP %d/%d" % [
+			str(target["name"]), damage, armor, player_health, player_max_health
+		]
+		if player_health <= 0:
+			combat_message += " — You are down!"
+		target["cooldown"] = 1.7
+		combat_targets[index] = target
+
+func _reset_training_dummy() -> void:
+	for index in range(combat_targets.size()):
+		var target: Dictionary = combat_targets[index]
+		if str(target["kind"]) == "dummy":
+			target["hp"] = target["max_hp"]
+			target["alive"] = true
+			combat_targets[index] = target
+			combat_message = "Training dummy reset."
+			queue_redraw()
+			return
 
 func _refresh_combat_status() -> void:
 	if is_instance_valid(combat_label):
 		combat_label.text = "HP %d/%d  •  %s" % [player_health, player_max_health, combat_message]
 
 func _draw() -> void:
-	var center := _iso_to_screen(dummy_grid)
-	draw_rect(Rect2(center + Vector2(-15, -34), Vector2(30, 34)), Color(0.30, 0.19, 0.12), true)
-	draw_circle(center + Vector2(0, -37), 13.0, Color(0.56, 0.38, 0.22))
-	draw_rect(Rect2(center + Vector2(-20, -60), Vector2(40, 5)), Color(0.12, 0.08, 0.07), true)
-	var ratio := float(dummy_health) / float(dummy_max_health)
-	draw_rect(Rect2(center + Vector2(-19, -59), Vector2(38.0 * ratio, 3)), Color(0.72, 0.20, 0.16), true)
+	for target in combat_targets:
+		var center := _iso_to_screen(target["grid"])
+		var hp_ratio := float(target["hp"]) / float(target["max_hp"])
+		if str(target["kind"]) == "dummy":
+			draw_rect(Rect2(center + Vector2(-15, -34), Vector2(30, 34)), Color(0.30, 0.19, 0.12), true)
+			draw_circle(center + Vector2(0, -37), 13.0, Color(0.56, 0.38, 0.22))
+		else:
+			# A small stylized wolf silhouette until the creature sprite pass.
+			draw_ellipse(center + Vector2(0, -14), Vector2(20, 11), Color(0.30, 0.31, 0.34))
+			draw_circle(center + Vector2(13, -20), 8.0, Color(0.38, 0.39, 0.42))
+			draw_circle(center + Vector2(16, -22), 2.0, Color(0.85, 0.22, 0.18))
+			draw_colored_polygon(PackedVector2Array([
+				center + Vector2(7, -25), center + Vector2(8, -36), center + Vector2(14, -27)
+			]), Color(0.30, 0.31, 0.34))
+		if bool(target["alive"]):
+			draw_rect(Rect2(center + Vector2(-20, -60), Vector2(40, 5)), Color(0.12, 0.08, 0.07), true)
+			draw_rect(Rect2(center + Vector2(-19, -59), Vector2(38.0 * hp_ratio, 3)), Color(0.72, 0.20, 0.16), true)
+		else:
+			draw_line(center + Vector2(-16, -6), center + Vector2(16, -22), Color(0.16, 0.13, 0.12), 4.0)
+			draw_line(center + Vector2(-16, -22), center + Vector2(16, -6), Color(0.16, 0.13, 0.12), 4.0)
+
+func draw_ellipse(center: Vector2, radii: Vector2, color: Color) -> void:
+	var points := PackedVector2Array()
+	for i in range(16):
+		var angle := TAU * float(i) / 16.0
+		points.append(center + Vector2(cos(angle) * radii.x, sin(angle) * radii.y))
+	draw_colored_polygon(points, color)
 
 func _update_movement(delta: float) -> void:
 	var screen_input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
