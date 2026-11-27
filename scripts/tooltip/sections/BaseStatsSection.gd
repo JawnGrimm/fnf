@@ -4,7 +4,7 @@ extends TooltipSection
 func applies_to(item: Item) -> bool:
 	return item.base.slot_type != ItemBase.SlotType.NONE
 
-func append(item: Item, tooltip: ItemTooltip) -> void:
+func append(item: Item, tooltip) -> void:
 	var armor = item.base.armor
 	var block_chance = item.base.block_chance
 	var damage = item.base.min_damage + item.base.max_damage
