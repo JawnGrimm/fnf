@@ -81,7 +81,7 @@ func _ready() -> void:
 	player_sprite.position = _iso_to_screen(player_grid)
 	player_sprite.play("idle_S")
 	camera.position = _iso_to_screen(player_grid)
-	hint_label.text = "WASD / ARROWS  Move     E  Talk     I  Inventory     ENTER / CLICK  Continue"
+	hint_label.text = "WASD / ARROWS Move   E Talk   I Inventory   F Attack   R Reset dummy"
 	dialogue_label.visible = false
 	_refresh_combat_status()
 	queue_redraw()
