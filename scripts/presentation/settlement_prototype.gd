@@ -16,7 +16,6 @@ const GRASS_ATLAS := Vector2i(2, 0)
 const DIRT_ATLAS := Vector2i(1, 0)
 
 var player_grid := Vector2(10.0, 11.0)
-var interact_was_down := false
 var dialogue_text := ""
 
 var npcs: Array[Dictionary] = [
@@ -108,6 +107,9 @@ func _build_props() -> void:
 func _add_key_binding(action_name: StringName, key: Key) -> void:
 	if not InputMap.has_action(action_name):
 		InputMap.add_action(action_name)
+	for existing_event in InputMap.action_get_events(action_name):
+		if existing_event is InputEventKey and existing_event.physical_keycode == key:
+			return
 	var event := InputEventKey.new()
 	event.physical_keycode = key
 	InputMap.action_add_event(action_name, event)
@@ -128,12 +130,31 @@ func _update_movement(delta: float) -> void:
 			screen_input.x + screen_input.y,
 			screen_input.y - screen_input.x
 		).normalized()
-		var candidate := player_grid + grid_direction * MOVE_SPEED * delta
-		candidate.x = clampf(candidate.x, MAP_MIN, MAP_MAX)
-		candidate.y = clampf(candidate.y, MAP_MIN, MAP_MAX)
-		if not _is_blocked(candidate):
-			player_grid = candidate
-		_set_player_animation("walk_" + _direction_from_input(screen_input))
+		var movement := grid_direction * MOVE_SPEED * delta
+		var moved := false
+
+		# Resolve each grid axis independently so the player can slide along
+		# walls and props instead of getting stuck on a diagonal corner.
+		var next_x := Vector2(
+			clampf(player_grid.x + movement.x, MAP_MIN, MAP_MAX),
+			player_grid.y
+		)
+		if not _is_blocked(next_x):
+			player_grid.x = next_x.x
+			moved = true
+
+		var next_y := Vector2(
+			player_grid.x,
+			clampf(player_grid.y + movement.y, MAP_MIN, MAP_MAX)
+		)
+		if not _is_blocked(next_y):
+			player_grid.y = next_y.y
+			moved = true
+
+		if moved:
+			_set_player_animation("walk_" + _direction_from_input(screen_input))
+		else:
+			_set_player_animation("idle_" + facing_direction)
 	else:
 		_set_player_animation("idle_" + facing_direction)
 
@@ -177,17 +198,19 @@ func _is_blocked(grid_position: Vector2) -> bool:
 		if grid_position.distance_to(obstacle["grid"]) < float(obstacle["radius"]):
 			return true
 
+	# Keep a little personal space around residents as well as scenery.
+	for npc in npcs:
+		if grid_position.distance_to(npc["grid"]) < 0.42:
+			return true
+
 	# The barricade is long and low, so give it a wider rectangular footprint.
 	var barricade_footprint := Rect2(Vector2(16.45, 11.55), Vector2(1.1, 0.9))
 	return barricade_footprint.has_point(grid_position)
 
 func _update_interaction() -> void:
-	var interact_down := Input.is_key_pressed(KEY_E)
-	if interact_down and not interact_was_down:
+	if Input.is_action_just_pressed("interact"):
 		_talk_to_nearest_npc()
-	interact_was_down = interact_down
-
-	if Input.is_key_pressed(KEY_ESCAPE):
+	if Input.is_action_just_pressed("ui_cancel") or Input.is_key_pressed(KEY_ESCAPE):
 		dialogue_label.visible = false
 
 func _talk_to_nearest_npc() -> void:
