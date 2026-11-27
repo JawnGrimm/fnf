@@ -1,0 +1,55 @@
+extends PanelContainer
+
+@onready var inventory: InventoryModel = $Margin/VBox/PlayerInventory
+@onready var status_label: Label = $Margin/VBox/Status
+@onready var details_label: Label = $Margin/VBox/Details
+@onready var close_button: Button = $Margin/VBox/Header/CloseButton
+
+func _ready() -> void:
+	close_button.pressed.connect(_close)
+	inventory.item_used.connect(_on_item_used)
+	_seed_starter_inventory()
+	_refresh_summary()
+	visible = false
+
+func _seed_starter_inventory() -> void:
+	# Give a new save a small test loadout. Existing saves are never overwritten.
+	if not inventory.items.is_empty():
+		return
+	inventory.create_item_by_id("gold_coin", 12)
+	inventory.create_item_by_id("health_potion", 2)
+	status_label.text = "A few essentials for the road."
+
+func _refresh_summary() -> void:
+	var coins := inventory.get_currency_amount()
+	status_label.text = "%d gold  •  %d / %d slots used" % [
+		coins,
+		inventory.items.size(),
+		inventory.config.slots
+	]
+
+func _on_item_used(inventory_item: InventoryItem) -> void:
+	if inventory_item == null or inventory_item.item == null:
+		return
+	var item := inventory_item.item
+	if item.base.on_use == null:
+		status_label.text = "%s cannot be used directly." % item.base.name
+		return
+	var actor := get_tree().current_scene
+	if not item.base.on_use.can_use(item, actor):
+		status_label.text = "%s cannot be used right now." % item.base.name
+		return
+	if item.base.on_use.on_use(item, actor):
+		status_label.text = "Used %s." % item.base.name
+	else:
+		status_label.text = "%s had no effect." % item.base.name
+	_refresh_summary()
+
+func _close() -> void:
+	visible = false
+	InventorySystem.drop_held_item()
+	get_viewport().set_input_as_handled()
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if visible and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
+		_close()
