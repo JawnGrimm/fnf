@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="FNFTracksQuest" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/fnf_tracks_quest.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = 1001
+quest_name = "The Tracks Beyond the Palisade"
+quest_description = "A supply cart lies abandoned along the eastern road. Mara Venn fears the missing travelers met something in the wild."
+quest_objective = "Investigate the cart, deal with the threat, recover the supplies, and report back to Mara."
