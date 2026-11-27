@@ -1,12 +1,12 @@
 [gd_resource type="SpriteFrames" load_steps=400 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/goblin_brawler/sheets/classic/goblin_brawler_classic_idle.png" id="1_idle"]
-[ext_resource type="Texture2D" path="res://assets/goblin_brawler/sheets/classic/goblin_brawler_classic_walk.png" id="2_walk"]
-[ext_resource type="Texture2D" path="res://assets/goblin_brawler/sheets/classic/goblin_brawler_classic_run.png" id="3_run"]
-[ext_resource type="Texture2D" path="res://assets/goblin_brawler/sheets/classic/goblin_brawler_classic_jump.png" id="4_jump"]
-[ext_resource type="Texture2D" path="res://assets/goblin_brawler/sheets/classic/goblin_brawler_classic_attack.png" id="5_attack"]
-[ext_resource type="Texture2D" path="res://assets/goblin_brawler/sheets/classic/goblin_brawler_classic_hurt.png" id="6_hurt"]
-[ext_resource type="Texture2D" path="res://assets/goblin_brawler/sheets/classic/goblin_brawler_classic_death.png" id="7_death"]
+[ext_resource type="Texture2D" path="res://addons/MedievalTownKit/characters/goblin_brawler/sheets/classic/goblin_brawler_classic_idle.png" id="1_idle"]
+[ext_resource type="Texture2D" path="res://addons/MedievalTownKit/characters/goblin_brawler/sheets/classic/goblin_brawler_classic_walk.png" id="2_walk"]
+[ext_resource type="Texture2D" path="res://addons/MedievalTownKit/characters/goblin_brawler/sheets/classic/goblin_brawler_classic_run.png" id="3_run"]
+[ext_resource type="Texture2D" path="res://addons/MedievalTownKit/characters/goblin_brawler/sheets/classic/goblin_brawler_classic_jump.png" id="4_jump"]
+[ext_resource type="Texture2D" path="res://addons/MedievalTownKit/characters/goblin_brawler/sheets/classic/goblin_brawler_classic_attack.png" id="5_attack"]
+[ext_resource type="Texture2D" path="res://addons/MedievalTownKit/characters/goblin_brawler/sheets/classic/goblin_brawler_classic_hurt.png" id="6_hurt"]
+[ext_resource type="Texture2D" path="res://addons/MedievalTownKit/characters/goblin_brawler/sheets/classic/goblin_brawler_classic_death.png" id="7_death"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1"]
 atlas = ExtResource("1_idle")
