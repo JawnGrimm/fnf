@@ -14,7 +14,8 @@ signal item_used(inventory_item: InventoryItem) ## Emitted when an item is used 
 
 @export var config: InventoryConfig ## Configuration for this inventory
 
-var _quantity_selector: QuantitySelector ## Reference to the QuantitySelector UI, used for splitting stacks
+@export var quantity_selector_path: NodePath = ^"../../../QuantitySelector" ## Optional scene reference used for splitting stacks.
+var _quantity_selector: QuantitySelector
 
 var inventory_view: InventoryView
 var items: Dictionary[int, Item] = {} ## Maps slot index to InventoryItem
@@ -34,10 +35,7 @@ func _ready():
 		push_error("InventoryModel (%s) has no InventoryView assigned or found as child." % id)
 		return
 
-	_quantity_selector = get_tree().get_first_node_in_group("QuantitySelector")
-	if not _quantity_selector:
-		push_error("InventoryModel (%s) could not find QuantitySelector in scene tree." % id)
-		return
+	_quantity_selector = get_node_or_null(quantity_selector_path) as QuantitySelector
 
 	if config.autoload:
 		init()
@@ -352,6 +350,11 @@ func get_currency_amount() -> int:
 	return get_item_count(currency_item.id)
 
 func _unstack_item(slot: InventorySlot) -> void:
+	if not is_instance_valid(_quantity_selector):
+		_quantity_selector = get_node_or_null(quantity_selector_path) as QuantitySelector
+	if not is_instance_valid(_quantity_selector):
+		push_warning("InventoryModel (%s) has no QuantitySelector; stack splitting is unavailable." % id)
+		return
 	if _quantity_selector.visible:
 		return
 	
