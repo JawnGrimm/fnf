@@ -1,1 +1,17 @@
-[gd_resource type="Resource" script_class="ItemBase" format=3]\n\n[ext_resource type="Texture2D" path="res://example/images/P_Red03.png" id="1_icon"]\n[ext_resource type="Script" path="res://scripts/itemization/ItemBase.gd" id="2_item_base"]\n\n[resource]\nscript = ExtResource("2_item_base")\nname = "Rusty Knife"\ndescription = "A battered frontier blade. A test weapon for equipment."\nicon = ExtResource("1_icon")\nstackable = false\nmax_stacks = 1\nbase_value = 3\nslot_type = 5\nmin_damage = 1\nmax_damage = 3\nattack_speed = 1.0\n
+[gd_resource type="Resource" script_class="ItemBase" format=3]
+
+[ext_resource type="Texture2D" path="res://example/images/P_Red03.png" id="1_icon"]
+[ext_resource type="Script" path="res://scripts/itemization/ItemBase.gd" id="2_item_base"]
+
+[resource]
+script = ExtResource("2_item_base")
+name = "Rusty Knife"
+description = "A battered frontier blade. A test weapon for equipment."
+icon = ExtResource("1_icon")
+stackable = false
+max_stacks = 1
+base_value = 3
+slot_type = 5
+min_damage = 1
+max_damage = 3
+attack_speed = 1.0
