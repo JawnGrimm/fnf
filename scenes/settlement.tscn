@@ -11,6 +11,7 @@ show_behind_parent = true
 tile_set = ExtResource("2")
 
 [node name="Buildings" type="TileMapLayer" parent="."]
+show_behind_parent = true
 tile_set = ExtResource("2")
 
 [node name="Camera2D" type="Camera2D" parent="."]
