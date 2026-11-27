@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/presentation/settlement_prototype.gd" id="1"]
 [ext_resource type="TileSet" path="res://assets/MedievalTownKit/godot/medieval_town_kit/medieval_town_tileset.tres" id="2"]
 [ext_resource type="SpriteFrames" path="res://assets/MedievalTownKit/characters/goblin_brawler/godot/goblin_brawler_classic.tres" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/ui/inventory_panel.tscn" id="4_inventory"]
+[ext_resource type="PackedScene" path="res://scenes/ui/equipment_panel.tscn" id="5_equipment"]
 
 [node name="SettlementPrototype" type="Node2D"]
 script = ExtResource("1")
@@ -52,3 +53,5 @@ theme_override_font_sizes/font_size = 18
 autowrap_mode = 3
 
 [node name="InventoryPanel" parent="HUD" instance=ExtResource("4_inventory")]
+
+[node name="EquipmentPanel" parent="HUD" instance=ExtResource("5_equipment")]
