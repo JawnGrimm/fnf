@@ -284,7 +284,7 @@ func _draw() -> void:
 			draw_circle(center + Vector2(0, -37), 13.0, Color(0.56, 0.38, 0.22))
 		else:
 			# A small stylized wolf silhouette until the creature sprite pass.
-			draw_ellipse(center + Vector2(0, -14), Vector2(20, 11), Color(0.30, 0.31, 0.34))
+			_draw_ellipse_shape(center + Vector2(0, -14), Vector2(20, 11), Color(0.30, 0.31, 0.34))
 			draw_circle(center + Vector2(13, -20), 8.0, Color(0.38, 0.39, 0.42))
 			draw_circle(center + Vector2(16, -22), 2.0, Color(0.85, 0.22, 0.18))
 			draw_colored_polygon(PackedVector2Array([
@@ -297,7 +297,7 @@ func _draw() -> void:
 			draw_line(center + Vector2(-16, -6), center + Vector2(16, -22), Color(0.16, 0.13, 0.12), 4.0)
 			draw_line(center + Vector2(-16, -22), center + Vector2(16, -6), Color(0.16, 0.13, 0.12), 4.0)
 
-func draw_ellipse(center: Vector2, radii: Vector2, color: Color) -> void:
+func _draw_ellipse_shape(center: Vector2, radii: Vector2, color: Color) -> void:
 	var points := PackedVector2Array()
 	for i in range(16):
 		var angle := TAU * float(i) / 16.0
