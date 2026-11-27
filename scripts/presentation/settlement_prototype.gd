@@ -22,6 +22,7 @@ var player_max_health := 10
 var player_attack_cooldown := 0.0
 var combat_message := "F: Attack target • R: Reset dummy"
 var loot_drops: Array[Dictionary] = []
+var tracks_quest: Quest = preload("res://data/quests/tracks_beyond_palisade.tres")
 var combat_targets: Array[Dictionary] = [
 	{"name": "Training Dummy", "kind": "dummy", "grid": Vector2(12.0, 11.0), "hp": 20, "max_hp": 20, "damage": 0, "cooldown": 0.0, "alive": true},
 	{"name": "Frontier Wolf", "kind": "hostile", "grid": Vector2(15.0, 15.0), "hp": 12, "max_hp": 12, "damage": 2, "cooldown": 0.0, "alive": true}
@@ -62,6 +63,7 @@ var npcs: Array[Dictionary] = [
 @onready var combat_label: Label = $HUD/CombatStatus
 @onready var vendor_panel: VendorInventory = $HUD/VendorPanel
 @onready var mara_vendor: VendorComponent = $MaraVendor
+@onready var quest_journal_label: Label = $HUD/QuestJournal
 
 func _ready() -> void:
 	_add_key_binding("move_up", KEY_W)
@@ -88,6 +90,8 @@ func _ready() -> void:
 	hint_label.text = "WASD / ARROWS Move   E Talk / Loot   T Trade with Mara   I Inventory   F Attack   R Reset dummy"
 	dialogue_label.visible = false
 	_refresh_combat_status()
+	QuestSystem.mark_quest_as_available(tracks_quest)
+	_refresh_quest_journal()
 	queue_redraw()
 
 
@@ -224,6 +228,10 @@ func _attack_nearest_target() -> void:
 	combat_targets[target_index] = target
 	if remaining_hp == 0 and str(target["kind"]) == "hostile":
 		_spawn_wolf_loot(target["grid"])
+		if QuestSystem.is_quest_active(tracks_quest) and int(tracks_quest.get("stage")) == 1:
+			tracks_quest.call("advance_to", 2)
+			combat_message += " The road is clear — recover the supplies."
+			_refresh_quest_journal()
 	combat_message = "Hit %s for %d. %d/%d HP%s" % [
 		str(target["name"]), damage, remaining_hp, int(target["max_hp"]),
 		" — defeated!" if remaining_hp == 0 else ""
@@ -325,6 +333,16 @@ func _refresh_combat_status() -> void:
 		combat_label.text = "HP %d/%d  •  %s" % [player_health, player_max_health, combat_message]
 
 func _draw() -> void:
+	if QuestSystem.is_quest_active(tracks_quest):
+		var quest_stage := int(tracks_quest.get("stage"))
+		if quest_stage == 0 or quest_stage == 1:
+			var cart_center := _iso_to_screen(Vector2(17.0, 15.0))
+			draw_rect(Rect2(cart_center + Vector2(-17, -22), Vector2(34, 18)), Color(0.35, 0.22, 0.12), true)
+			draw_line(cart_center + Vector2(-20, -2), cart_center + Vector2(20, -2), Color(0.16, 0.12, 0.09), 3.0)
+		if quest_stage == 2:
+			var crate_center := _iso_to_screen(Vector2(18.0, 15.0))
+			draw_rect(Rect2(crate_center + Vector2(-13, -23), Vector2(26, 22)), Color(0.48, 0.30, 0.15), true)
+			draw_line(crate_center + Vector2(0, -23), crate_center + Vector2(0, -1), Color(0.78, 0.61, 0.35), 2.0)
 	for drop in loot_drops:
 		var loot_center := _iso_to_screen(drop["grid"]) + Vector2(0, -5)
 		# Simple bright coin pouch marker; inventory uses the actual coin icon.
@@ -446,6 +464,8 @@ func _is_blocked(grid_position: Vector2) -> bool:
 
 func _update_interaction() -> void:
 	if Input.is_action_just_pressed("interact"):
+		if _try_interact_quest_site():
+			return
 		if _try_pick_up_nearby_loot():
 			return
 		_talk_to_nearest_npc()
@@ -466,6 +486,61 @@ func _try_open_vendor() -> void:
 		inventory_panel.toggle_panel()
 	combat_message = "Trading with Mara Venn."
 	_refresh_combat_status()
+
+
+func _try_interact_quest_site() -> bool:
+	if not QuestSystem.is_quest_active(tracks_quest):
+		return false
+	var stage := int(tracks_quest.get("stage"))
+	if stage == 0 and player_grid.distance_to(Vector2(17.0, 15.0)) <= 1.55:
+		tracks_quest.call("advance_to", 1)
+		combat_message = "You find torn harness straps and deep claw marks. Something large dragged the travelers off the road."
+		_refresh_quest_journal()
+		return true
+	if stage == 2 and player_grid.distance_to(Vector2(18.0, 15.0)) <= 1.55:
+		tracks_quest.call("advance_to", 3)
+		combat_message = "You recover the missing supply crate. Return it to Mara Venn."
+		_refresh_quest_journal()
+		return true
+	return false
+
+
+func can_accept_tracks_quest() -> bool:
+	return QuestSystem.is_quest_available(tracks_quest) and not QuestSystem.is_quest_active(tracks_quest) and not QuestSystem.is_quest_completed(tracks_quest)
+
+
+func start_tracks_quest() -> void:
+	if can_accept_tracks_quest():
+		QuestSystem.start_quest(tracks_quest)
+		combat_message = "Quest started: The Tracks Beyond the Palisade."
+		_refresh_quest_journal()
+
+
+func can_turn_in_tracks_quest() -> bool:
+	return QuestSystem.is_quest_active(tracks_quest) and int(tracks_quest.get("stage")) == 3 and bool(tracks_quest.get("objective_completed"))
+
+
+func turn_in_tracks_quest() -> void:
+	if not can_turn_in_tracks_quest():
+		return
+	QuestSystem.complete_quest(tracks_quest)
+	var player_inventory: InventoryModel = InventorySystem.get_player_inventory()
+	if player_inventory != null:
+		player_inventory.create_item_by_id("gold_coin", 8)
+	combat_message = "Quest complete: The Tracks Beyond the Palisade. Reward: 8 gold."
+	_refresh_quest_journal()
+	_refresh_combat_status()
+
+
+func _refresh_quest_journal() -> void:
+	if not is_instance_valid(quest_journal_label):
+		return
+	if QuestSystem.is_quest_active(tracks_quest):
+		quest_journal_label.text = "QUEST: The Tracks Beyond the Palisade\n" + str(tracks_quest.call("get_objective_text"))
+	elif QuestSystem.is_quest_completed(tracks_quest):
+		quest_journal_label.text = "QUEST COMPLETE: The Tracks Beyond the Palisade"
+	else:
+		quest_journal_label.text = "QUEST: No active assignment"
 
 
 func _talk_to_nearest_npc() -> void:
