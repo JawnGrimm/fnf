@@ -20,7 +20,7 @@ The target is a text-rich, party-based, isometric pixel-art RPG: substantial exp
 
 ## Current direction
 
-- Engine: Godot 4.7.2 stable / GDScript
+- Engine policy: Godot 4.x; current development baseline Godot 4.7 / GDScript
 - Presentation: pixel-art isometric
 - Experience: classic text-heavy party CRPG
 - Initial milestone: one small frontier settlement, interactive NPC dialogue, party/character inspection, inventory, one tactical encounter, a short wilderness leg, and save/load.
@@ -32,10 +32,11 @@ The target is a text-rich, party-based, isometric pixel-art RPG: substantial exp
 - [Asset and addon policy](docs/ASSET_POLICY.md)
 - [Visual pipeline standard](docs/VISUAL_PIPELINE.md)
 - [Addon evaluation register](docs/ADDON_EVALUATION.md)
+- [Rulebook implementation map](docs/RULEBOOK_IMPLEMENTATION_MAP.md)
 
 ## Repository status
 
-This is the initial project foundation. Rules implementation must be checked against the current F&F rulebook before mechanics are treated as authoritative.
+The repository includes an early procedural settlement prototype and the Mekai Medieval Town Kit under addons/MedievalTownKit. The rulebook source is in docs/; see the rulebook implementation map for mechanics and unresolved interactions. The project has not yet been validated in the Godot editor/runtime.
 
 ## License
 
