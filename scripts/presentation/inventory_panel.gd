@@ -20,9 +20,19 @@ func _seed_starter_inventory() -> void:
 		inventory.create_item_by_id("gold_coin", 12)
 		inventory.create_item_by_id("healing_draught", 2)
 	for item_id in ["rusty_knife", "padded_vest", "wool_cap"]:
-		if inventory.get_item_count(item_id) == 0:
+		if not _has_item_in_pack_or_equipment(item_id):
 			inventory.create_item_by_id(item_id, 1)
 	status_label.text = "A few essentials for the road."
+
+func _has_item_in_pack_or_equipment(item_id: String) -> bool:
+	if inventory.get_item_count(item_id) > 0:
+		return true
+	var equipment: EquipmentModel = InventorySystem.get_equipment()
+	if equipment:
+		for equipped_item in equipment.items.values():
+			if equipped_item and equipped_item.base.id == item_id:
+				return true
+	return false
 
 func _refresh_summary() -> void:
 	var coins := inventory.get_currency_amount()
