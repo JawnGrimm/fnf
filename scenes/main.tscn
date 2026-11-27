@@ -1,4 +1,6 @@
-[gd_scene format=3]
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/presentation/main_menu.gd" id="1"]
 
 [node name="Main" type="Control"]
 layout_mode = 3
@@ -7,6 +9,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1")
 
 [node name="Background" type="ColorRect" parent="."]
 layout_mode = 1
@@ -43,8 +46,13 @@ theme_override_font_sizes/font_size = 16
 text = "A frontier-survival CRPG"
 horizontal_alignment = 1
 
+[node name="StartButton" type="Button" parent="Center/Stack"]
+custom_minimum_size = Vector2(220, 44)
+layout_mode = 2
+text = "ENTER THE FRONTIER"
+
 [node name="Status" type="Label" parent="Center/Stack"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.58, 0.57, 0.53, 1)
-text = "Project foundation initialized — first playable slice ahead."
+text = "Settlement prototype — first playable slice."
 horizontal_alignment = 1
