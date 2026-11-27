@@ -38,15 +38,6 @@ var npcs: Array[Dictionary] = [
 	}
 ]
 
-var buildings: Array[Dictionary] = [
-	{
-		"name": "Wayfarer's Rest",
-		"grid": Vector2(7.0, 6.0),
-		"size": Vector2(3.0, 2.0),
-		"height": 112.0
-	}
-]
-
 @onready var ground: TileMapLayer = $Ground
 @onready var building_layer: TileMapLayer = $Buildings
 @onready var camera: Camera2D = $Camera2D
@@ -159,7 +150,6 @@ func _iso_to_screen(grid_position: Vector2) -> Vector2:
 
 func _draw() -> void:
 	var draw_queue: Array[Dictionary] = []
-
 
 	for npc in npcs:
 		draw_queue.append({
