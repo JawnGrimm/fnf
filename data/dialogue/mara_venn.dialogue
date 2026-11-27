@@ -2,8 +2,13 @@
 Mara Venn: You look road-worn. Sit if you mean to stay, stand if you mean to leave. Either way, don't waste the daylight.
 
 - "What's happened on the eastern road?"
-	Mara Venn: The last two parties came back light on provisions and heavy on silence. No clear account. Just a cart left in the mud and tracks that turned off the old stones.
-	Mara Venn: If you go that way, carry water enough for the return. The land does not care how brave you are.
+	Mara Venn: The last two parties came back light on provisions and heavy on silence. A cart lies abandoned in the mud, and tracks turn off the old stones.
+	Mara Venn: I need someone to find out what happened and bring back the missing supplies. The road is dangerous; I won't dress that up.
+	- "I'll look into it."
+		$> start_tracks_quest()
+		Mara Venn: Then take care. The cart was east of the palisade. Follow the ruts, and don't mistake a quiet wood for a safe one.
+	- "Not now."
+		Mara Venn: Fair enough. The road will still be there when you're ready.
 	=> start
 
 - "Can you use another pair of hands?"
@@ -14,6 +19,11 @@ Mara Venn: You look road-worn. Sit if you mean to stay, stand if you mean to lea
 - "What do you know about this place?"
 	Mara Venn: A settlement is a promise people make to one another. Keep the well clean. Keep the lamps lit. Share what can be spared. That's how we last another night.
 	Mara Venn: Don't mistake a warm room for a safe world, though.
+	=> start
+
+- "I've recovered the supplies." [if can_turn_in_tracks_quest()]
+	$> turn_in_tracks_quest()
+	Mara Venn: You brought them back. That's more than I dared expect. These stores will keep a few families fed. Here — take this, and know the settlement owes you.
 	=> start
 
 - "I'll let you get back to it."
