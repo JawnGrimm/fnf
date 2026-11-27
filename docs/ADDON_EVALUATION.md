@@ -54,7 +54,7 @@ Do not pin the project to a single 4.x patch. Develop against Godot 4.7 now; whe
 - Store: https://store.godotengine.org/asset/includespark/universal-inventory-system/
 - Purpose: reusable inventory, equipment, itemization, affixes, tooltips, and vendor trading.
 - License: MIT.
-- Integration: package scripts/scenes live in the project root; `InventorySystem`, `AffixPool`, and `ItemTooltip` are autoloaded in the documented order. The settlement now uses the framework for a 20-slot persistent player inventory, stack handling, tooltips, quantity splitting, and item-use callbacks. F&F-owned item resources live in `data/items/`.
+- Integration: package scripts/scenes live in the project root; `InventorySystem`, `AffixPool`, and `ItemTooltip` are autoloaded in the documented order. The settlement now uses the framework for a 20-slot player inventory, stack handling, tooltips, quantity splitting, item-use callbacks, and an eight-slot equipment panel. Starter knife, vest, and cap resources exercise equip/unequip and slot swapping. F&F-owned item resources live in `data/items/`.
 - Known gaps: equipment effects and rulebook-specific carrying limits are not yet connected to F&F character data; the upstream framework serializes item instances but needs a stable-ID/versioned campaign save adapter before production.
 - Verdict: **Integrated for the first playable inventory loop.** Keep the framework as the UI/item container layer; F&F remains authoritative for character stats, equipment effects, encumbrance, and campaign persistence.
 
@@ -70,7 +70,7 @@ Do not pin the project to a single 4.x patch. Develop against Godot 4.7 now; whe
 1. Validate the Mekai Free Sampler already in the repo: TileSet resources, atlas references, SpriteFrames, feet anchors, collisions and Y-sort.
 2. Validate the imported Dialogue Manager integration in the settlement and expand it through F&F-owned state APIs.
 3. Trial Quest System with event-driven objectives and save/load.
-4. Trial inventory UI, keeping F&F rules and stable IDs outside the addon.
+4. Validate inventory and equipment UI, keeping F&F rules and stable IDs outside the addon.
 5. Revisit Pandora only if our content authoring workflow needs it.
 
 ## Import gate
