@@ -60,6 +60,8 @@ var npcs: Array[Dictionary] = [
 @onready var dialogue_label: Label = $HUD/Dialogue
 @onready var inventory_panel: Control = $HUD/InventoryPanel
 @onready var combat_label: Label = $HUD/CombatStatus
+@onready var vendor_panel: VendorInventory = $HUD/VendorPanel
+@onready var mara_vendor: VendorComponent = $MaraVendor
 
 func _ready() -> void:
 	_add_key_binding("move_up", KEY_W)
@@ -74,6 +76,7 @@ func _ready() -> void:
 	_add_key_binding("inventory", KEY_I)
 	_add_key_binding("attack", KEY_F)
 	_add_key_binding("reset_dummy", KEY_R)
+	_add_key_binding("trade", KEY_T)
 	_build_ground()
 	_build_buildings()
 	_build_props()
@@ -82,7 +85,7 @@ func _ready() -> void:
 	player_sprite.position = _iso_to_screen(player_grid)
 	player_sprite.play("idle_S")
 	camera.position = _iso_to_screen(player_grid)
-	hint_label.text = "WASD / ARROWS Move   E Talk / Loot   I Inventory   F Attack   R Reset dummy"
+	hint_label.text = "WASD / ARROWS Move   E Talk / Loot   T Trade with Mara   I Inventory   F Attack   R Reset dummy"
 	dialogue_label.visible = false
 	_refresh_combat_status()
 	queue_redraw()
@@ -171,11 +174,11 @@ func _process(delta: float) -> void:
 		active_dialogue_balloon = null
 		if Input.is_action_just_pressed("inventory"):
 			inventory_panel.call("toggle_panel")
-		if not inventory_panel.visible:
+		if not inventory_panel.visible and not vendor_panel.visible:
 			_update_movement(delta)
 			_update_interaction()
 	_update_npc_facing()
-	if not inventory_panel.visible and not is_instance_valid(active_dialogue_balloon):
+	if not inventory_panel.visible and not vendor_panel.visible and not is_instance_valid(active_dialogue_balloon):
 		_update_combat(delta)
 	var target := _iso_to_screen(player_grid)
 	player_sprite.position = target
@@ -440,10 +443,30 @@ func _is_blocked(grid_position: Vector2) -> bool:
 	return barricade_footprint.has_point(grid_position)
 
 func _update_interaction() -> void:
+	if Input.is_action_just_pressed("trade"):
+		_try_open_vendor()
+		return
 	if Input.is_action_just_pressed("interact"):
 		if _try_pick_up_nearby_loot():
 			return
 		_talk_to_nearest_npc()
+
+
+func _try_open_vendor() -> void:
+	var nearest_distance := 999.0
+	for npc in npcs:
+		if str(npc["name"]) == "Mara Venn":
+			nearest_distance = player_grid.distance_to(npc["grid"])
+			break
+	if nearest_distance > 1.65:
+		combat_message = "Get closer to Mara Venn to trade."
+		return
+	vendor_panel.set_vendor(mara_vendor)
+	vendor_panel.visible = true
+	if not inventory_panel.visible:
+		inventory_panel.toggle_panel()
+	combat_message = "Trading with Mara Venn."
+	_refresh_combat_status()
 
 
 func _talk_to_nearest_npc() -> void:
