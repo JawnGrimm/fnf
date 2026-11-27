@@ -1,9 +1,9 @@
 [gd_resource type="TileSet" load_steps=9 format=3]
 
-[ext_resource type="Texture2D" path="res://addons/MedievalTownKit/godot/medieval_town_kit/medievaltown_floors.png" id="1_floors"]
-[ext_resource type="Texture2D" path="res://addons/MedievalTownKit/godot/medieval_town_kit/medievaltown_buildings.png" id="2_buildings"]
-[ext_resource type="Texture2D" path="res://addons/MedievalTownKit/godot/medieval_town_kit/medievaltown_buildings_night.png" id="3_buildings_night"]
-[ext_resource type="Texture2D" path="res://addons/MedievalTownKit/godot/medieval_town_kit/medievaltown_props.png" id="4_props"]
+[ext_resource type="Texture2D" path="res://assets/MedievalTownKit/godot/medieval_town_kit/medievaltown_floors.png" id="1_floors"]
+[ext_resource type="Texture2D" path="res://assets/MedievalTownKit/godot/medieval_town_kit/medievaltown_buildings.png" id="2_buildings"]
+[ext_resource type="Texture2D" path="res://assets/MedievalTownKit/godot/medieval_town_kit/medievaltown_buildings_night.png" id="3_buildings_night"]
+[ext_resource type="Texture2D" path="res://assets/MedievalTownKit/godot/medieval_town_kit/medievaltown_props.png" id="4_props"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_floors"]
 texture = ExtResource("1_floors")
