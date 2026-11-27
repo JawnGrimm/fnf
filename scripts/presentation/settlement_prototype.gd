@@ -8,6 +8,8 @@ const MOVE_SPEED := 2.8
 const FLOOR_SOURCE_ID := 0
 const BUILDING_SOURCE_ID := 1
 const INN_ATLAS := Vector2i(6, 0)
+const GOBLIN_HUT_ATLAS := Vector2i(0, 0)
+const PROPS_SOURCE_ID := 3
 # Atlas coordinates verified against the sampler TileSet:
 # (0, 0) cobble, (1, 0) dirt, (2, 0) grass.
 const GRASS_ATLAS := Vector2i(2, 0)
@@ -40,6 +42,7 @@ var npcs: Array[Dictionary] = [
 
 @onready var ground: TileMapLayer = $Ground
 @onready var building_layer: TileMapLayer = $Buildings
+@onready var props_layer: TileMapLayer = $Props
 @onready var camera: Camera2D = $Camera2D
 @onready var hint_label: Label = $HUD/Hint
 @onready var dialogue_label: Label = $HUD/Dialogue
@@ -55,6 +58,7 @@ func _ready() -> void:
 	_add_key_binding("move_right", KEY_RIGHT)
 	_build_ground()
 	_build_buildings()
+	_build_props()
 	camera.make_current()
 	camera.position = _iso_to_screen(player_grid)
 	hint_label.text = "WASD / ARROWS  Move     E  Talk     ESC  Close dialogue"
@@ -82,9 +86,21 @@ func _build_ground() -> void:
 	ground.set_cells_terrain_connect(road_cells, 0, 1, true)
 
 func _build_buildings() -> void:
-	# The sampler identifies atlas source 1, cell (6, 0) as bld_house2.
-	# Its footprint metadata is 2; place it on the upper-left footprint cell.
+	# Building atlas source 1: timber house at (6, 0), goblin hut at (0, 0).
+	# Both carry the sampler's 2-cell footprint and collision metadata.
 	building_layer.set_cell(Vector2i(7, 6), BUILDING_SOURCE_ID, INN_ATLAS)
+	building_layer.set_cell(Vector2i(14, 5), BUILDING_SOURCE_ID, GOBLIN_HUT_ATLAS)
+
+func _build_props() -> void:
+	# Props atlas source 3. These are the exact piece coordinates in the sampler.
+	props_layer.set_cell(Vector2i(5, 10), PROPS_SOURCE_ID, Vector2i(0, 0)) # barrels
+	props_layer.set_cell(Vector2i(8, 10), PROPS_SOURCE_ID, Vector2i(13, 0)) # crate
+	props_layer.set_cell(Vector2i(4, 12), PROPS_SOURCE_ID, Vector2i(21, 1)) # signpost
+	props_layer.set_cell(Vector2i(11, 9), PROPS_SOURCE_ID, Vector2i(16, 1)) # lamp post
+	props_layer.set_cell(Vector2i(16, 10), PROPS_SOURCE_ID, Vector2i(22, 1)) # torch post
+	props_layer.set_cell(Vector2i(17, 12), PROPS_SOURCE_ID, Vector2i(1, 0)) # barricade
+	props_layer.set_cell(Vector2i(11, 6), PROPS_SOURCE_ID, Vector2i(28, 1)) # well
+	props_layer.set_cell(Vector2i(18, 4), PROPS_SOURCE_ID, Vector2i(27, 1)) # pine tree
 
 func _add_key_binding(action_name: StringName, key: Key) -> void:
 	if not InputMap.has_action(action_name):
@@ -116,7 +132,8 @@ func _update_movement(delta: float) -> void:
 
 func _is_blocked(grid_position: Vector2) -> bool:
 	var inn_footprint := Rect2(Vector2(7.05, 5.9), Vector2(2.9, 2.0))
-	return inn_footprint.has_point(grid_position)
+	var goblin_hut_footprint := Rect2(Vector2(14.05, 4.9), Vector2(2.9, 2.0))
+	return inn_footprint.has_point(grid_position) or goblin_hut_footprint.has_point(grid_position)
 
 func _update_interaction() -> void:
 	var interact_down := Input.is_key_pressed(KEY_E)
