@@ -8,6 +8,8 @@ extends PanelContainer
 func _ready() -> void:
 	close_button.pressed.connect(_close)
 	inventory.item_used.connect(_on_item_used)
+	inventory.item_added.connect(_on_inventory_changed)
+	inventory.item_removed.connect(_on_inventory_removed)
 	_seed_starter_inventory()
 	_refresh_summary()
 	visible = false
@@ -27,6 +29,12 @@ func _refresh_summary() -> void:
 	var max_health := int(actor.get("player_max_health")) if actor.get("player_max_health") != null else 0
 	status_label.text = "%d gold  •  Health %d/%d" % [coins, health, max_health]
 	details_label.text = "%d / %d slots used. Left-click to pick up/place; right-click to use; Shift-click to split stacks." % [inventory.items.size(), inventory.config.slots]
+
+func _on_inventory_changed(_item: Item, _slot_index: int) -> void:
+	_refresh_summary()
+
+func _on_inventory_removed(_slot_index: int) -> void:
+	_refresh_summary()
 
 func _on_item_used(inventory_item: InventoryItem) -> void:
 	if inventory_item == null or inventory_item.item == null:
