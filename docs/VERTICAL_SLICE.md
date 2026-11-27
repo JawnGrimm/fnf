@@ -19,7 +19,7 @@ Prove the complete F&F experience in a small, polished, replayable slice before 
 - **Visual standard documented:** 96 × 48 px, 2:1 isometric source grid; foot-origin sorting; nearest-neighbor; muted frontier dark-fantasy direction. See VISUAL_PIPELINE.md.
 - **Engine policy:** Godot 4.x, with Godot 4.7 as the current development baseline (Standard/GDScript). Re-test before adopting Godot 4.8 stable.
 - **Prototype scaffold committed:** main menu can enter a small procedural settlement scene; the scene includes keyboard movement, a follow camera, three interactable placeholder NPCs, one placeholder building, and Y-position draw ordering.
-- **Not yet verified in Godot:** no editor import, runtime launch, or automated test has been run in this environment. The settlement scene still uses procedural placeholder geometry; the Mekai kit is already present under addons/MedievalTownKit but has not yet been wired into the scene.
+- **Not yet verified in Godot:** no editor import, runtime launch, or automated test has been run in this environment. The settlement scene still uses procedural placeholder geometry; the Mekai Medieval Town Kit Free Sampler (83 of 831 pieces) is already present under assets/MedievalTownKit but has not yet been wired into the scene.
 - **Asset/addon review documented:** see ADDON_EVALUATION.md. The Mekai art pack is already vendored under addons/MedievalTownKit; Dialogue Manager, Quest System, Inventory System, and Pandora are not yet imported.
 - **Rules source located:** the v0.2 rulebook is in docs/Faith and Frontier_The Mythic Americas Rulebook v 0_2.txt. See RULEBOOK_IMPLEMENTATION_MAP.md for an initial mechanics extraction and unresolved interactions. Do not code the conflicting damage/push models until those are clarified.
 
@@ -50,6 +50,6 @@ Prove the complete F&F experience in a small, polished, replayable slice before 
 ## Immediate next actions
 
 1. Open the project in Godot 4.7 and resolve any parse/import/runtime errors, starting with the repaired Mekai resource paths.
-2. Run the visual acceptance test using the Mekai kit already in addons/MedievalTownKit.
+2. Run the visual acceptance test using the Mekai Free Sampler already in assets/MedievalTownKit.
 3. Prototype Dialogue Manager and Quest System in isolation; evaluate inventory UI separately.
 4. Resolve the open rules questions in RULEBOOK_IMPLEMENTATION_MAP.md, then implement and test the dice/character core from the v0.2 source.
