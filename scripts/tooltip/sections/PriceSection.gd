@@ -6,7 +6,7 @@ var label_path = "res://scripts/tooltip/sections/labels/PriceSectionLabel.tscn"
 func applies_to(item: Item) -> bool:
 	return item.get_worth() > 0 and InventorySystem.get_inventory("vendor").visible
 
-func append(item: Item, tooltip: ItemTooltip) -> void:
+func append(item: Item, tooltip) -> void:
 	tooltip.add_spacer()
 	var currency_item = item.currency_item if item.currency_item else InventorySystem.get_currency_item()
 	var currency_path = currency_item.icon.resource_path
