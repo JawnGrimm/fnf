@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ItemBase" format=3 uid="uid://cr16lbejq16hh"]
 
-[ext_resource type="Texture2D" uid="uid://dnko2avfui3py" path="res://example/images/I_GoldCoin.png" id="1_km042"]
+[ext_resource type="Texture2D" uid="uid://pv70jsce16yc" path="res://example/images/I_GoldCoin.png" id="1_km042"]
 [ext_resource type="Script" uid="uid://c6xipxmcp476u" path="res://scripts/itemization/ItemBase.gd" id="1_qmbdx"]
 
 [resource]
