@@ -15,14 +15,13 @@ func _ready() -> void:
 	visible = false
 
 func _seed_starter_inventory() -> void:
-	# Give a new save a small test loadout. Existing saves are never overwritten.
-	if not inventory.items.is_empty():
-		return
-	inventory.create_item_by_id("gold_coin", 12)
-	inventory.create_item_by_id("healing_draught", 2)
-	inventory.create_item_by_id("rusty_knife", 1)
-	inventory.create_item_by_id("padded_vest", 1)
-	inventory.create_item_by_id("wool_cap", 1)
+	# Seed consumables/currency only for a new pack; add test gear to older prototype saves once.
+	if inventory.items.is_empty():
+		inventory.create_item_by_id("gold_coin", 12)
+		inventory.create_item_by_id("healing_draught", 2)
+	for item_id in ["rusty_knife", "padded_vest", "wool_cap"]:
+		if inventory.get_item_count(item_id) == 0:
+			inventory.create_item_by_id(item_id, 1)
 	status_label.text = "A few essentials for the road."
 
 func _refresh_summary() -> void:
