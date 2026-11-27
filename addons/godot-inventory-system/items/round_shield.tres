@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://dnkyl0frdeedi"]
+
+[ext_resource type="Texture2D" uid="uid://j65bke6hsyd3" path="res://assets/kenney_tiny-dungeon/tile_0101.png" id="1_icon"]
+[ext_resource type="Script" uid="uid://btdia85wgripa" path="res://inventory/Item.gd" id="2_item"]
+
+[resource]
+script = ExtResource("2_item")
+name = "Round Shield"
+icon = ExtResource("1_icon")
+description = "Wood and iron. It has seen things."
+stackable = false
+max_stack = 1
+rarity = 1
+value = 45
+item_type = 1
+attack_bonus = 0
+defense_bonus = 4
