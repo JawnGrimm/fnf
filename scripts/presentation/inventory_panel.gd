@@ -20,6 +20,9 @@ func _seed_starter_inventory() -> void:
 		return
 	inventory.create_item_by_id("gold_coin", 12)
 	inventory.create_item_by_id("healing_draught", 2)
+	inventory.create_item_by_id("rusty_knife", 1)
+	inventory.create_item_by_id("padded_vest", 1)
+	inventory.create_item_by_id("wool_cap", 1)
 	status_label.text = "A few essentials for the road."
 
 func _refresh_summary() -> void:
@@ -28,7 +31,7 @@ func _refresh_summary() -> void:
 	var health := int(actor.get("player_health")) if actor.get("player_health") != null else 0
 	var max_health := int(actor.get("player_max_health")) if actor.get("player_max_health") != null else 0
 	status_label.text = "%d gold  •  Health %d/%d" % [coins, health, max_health]
-	details_label.text = "%d / %d slots used. Left-click to pick up/place; right-click to use; Shift-click to split stacks." % [inventory.items.size(), inventory.config.slots]
+	details_label.text = "%d / %d slots used. Left-click to move gear into matching slots; right-click to return equipped gear. Shift-click splits stacks." % [inventory.items.size(), inventory.config.slots]
 
 func _on_inventory_changed(_item: Item, _slot_index: int) -> void:
 	_refresh_summary()
