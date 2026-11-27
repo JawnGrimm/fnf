@@ -2,8 +2,21 @@
 
 [ext_resource type="Script" uid="uid://dtmvl4v40tfn0" path="res://scripts/equipment/EquipmentSlot.gd" id="1_54mtl"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_equipment_slot"]
+bg_color = Color(0.09, 0.08, 0.07, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.42, 0.36, 0.27, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
 [node name="EquipmentSlot" type="Panel" unique_id=1267405480 node_paths=PackedStringArray("quantity_label")]
-custom_minimum_size = Vector2(0, 34)
+custom_minimum_size = Vector2(40, 34)
+theme_override_styles/panel = SubResource("StyleBoxFlat_equipment_slot")
 script = ExtResource("1_54mtl")
 quantity_label = NodePath("MarginContainer/Label")
 
