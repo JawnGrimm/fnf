@@ -1,84 +1,65 @@
-# Addon Evaluation Register
+# Addon and Asset Evaluation Register
 
-**Evaluated:** 2026-11-27
-**Project engine target:** Godot 4.7.2 stable (Standard/GDScript)
-**Status:** Research shortlist only. No third-party addon has been imported or runtime-tested in F&F.
+**Evaluated:** 27 November 2026
+**Engine policy:** Godot 4.x; current development baseline Godot 4.7 (Standard/GDScript, Compatibility renderer).
+**Status:** The Mekai art kit is already in the repository. Dialogue, inventory, quest, and content-database addons remain candidates only.
 
-## Decision rules
+## Engine policy
 
-- Prefer MIT or similarly permissive code licenses, but review the exact license file and any bundled third-party assets.
-- Pin a release/tag or commit; do not track a moving branch in production.
-- Evaluate addons in a disposable project/branch first.
-- Keep F&F simulation and stable IDs authoritative. Addons provide editors, UI, or replaceable infrastructure; they must not define F&F rules.
-- Do not add two systems that both claim ownership of the same content model without an explicit integration plan.
-- Asset Store pages may mark a release unstable. Treat that as a reason for extra testing, not proof that it is unusable.
+Do not pin the project to a single 4.x patch. Develop against Godot 4.7 now; when 4.8 is officially stable, run import, runtime, and regression tests before adopting it. Do not target a 4.8 beta for production. Keep the Standard GDScript build and Compatibility renderer unless a measured requirement changes that decision.
 
-## Engine baseline
+## Already present: Mekai Medieval Town Kit
 
-Godot 4.7.2 stable is the current project target. The repository's project feature declaration already targets Godot 4.7. The official archive lists 4.7.2 as stable (released 2026-08-18); 4.8 is still beta as of this evaluation date.
+- Repository path: `addons/MedievalTownKit/`
+- Publisher/source: https://mekai-games.itch.io/medieval-town-kit
+- Includes: floor, building, night-building and prop atlases; Godot TileSet resource; terrain/custom-data metadata; goblin character SpriteFrames and source sheets; navigation and torch-light helper scripts.
+- Logical ground footprint: 96 × 48 px. Godot atlas source regions are 96 × 96 px, with a ground anchor around (48, 72). Do not confuse atlas region size with logical tile footprint.
+- Character frames: goblin SpriteFrames use 112 × 88 px regions and eight directions.
+- License: included `LICENSE.txt` permits commercial and non-commercial game use without royalties; credit is appreciated but not required. It prohibits reselling/re-uploading/sharing/redistributing the assets as a standalone pack or inside another asset pack/template/source bundle, claiming authorship, NFTs/blockchain use, and ML model training/fine-tuning/evaluation. Retain the license.
+- Repository integration issue found: the original TileSet and goblin SpriteFrames referenced paths outside their actual `addons/MedievalTownKit/` location. Those resource paths have been adjusted to the current repo layout. The optional torch-light texture is absent from this repository copy; the helper now checks for it and warns instead of loading a missing path.
+- Verdict: **Primary world-art source.** Use what is already present. Validate resource imports and sorting in Godot before expanding the settlement. Do not add another environment pack yet.
 
-## Candidates
+## Candidate Godot addons
 
 ### Dialogue Manager — Nathan Hoad
-
 - Source: https://github.com/nathanhoad/godot_dialogue_manager
 - Store: https://store.godotengine.org/asset/nathanhoad/dialogue-manager/
-- Purpose: branching dialogue authoring/runtime, conditions and mutations, translations, syntax checking, test scene, dialogue debugger.
-- License: MIT (verify the exact downloaded release's LICENSE when importing).
-- Compatibility: current v4 line targets Godot 4.6+; older releases are available for 4.4/4.5 and 4.3.
-- Current store listing reports v4.1.0, minimum Godot 4.6, and marks the release unstable.
-- Verdict: **First dialogue addon to prototype.** Its stateless runtime fits the architecture principle that F&F game state remains authoritative. Test quest flags, NPC dispositions, conditional dialogue, and conversation save/resume behavior.
-
-### Pandora — bitbrain
-
-- Source: https://github.com/bitbrain/pandora
-- Store: https://store.godotengine.org/asset/bitbrain/pandora/
-- Purpose: RPG data authoring and prototype/instance model for items, inventories, spells, mobs, quests, and NPCs.
-- License: MIT per current Asset Store listing; inspect the exact repository LICENSE and bundled content before import.
-- Compatibility: current Asset Store release v1.0-alpha10 lists Godot 4.7 minimum and is marked unstable.
-- Verdict: **Evaluate cautiously; do not make it the canonical F&F database yet.** Compare its entity/instance model with custom Godot Resources and stable F&F IDs. Potential overlap with Quest System and inventory data needs resolution.
-
-### Godot Inventory System — CodingQuests
-
-- Source: https://github.com/CodingQuests/godot-inventory-system
-- Store: https://store.godotengine.org/asset/codingquests/inventory-system/
-- Purpose: slot inventory, stacking, drag/drop, tooltips, item use, and save data; model and UI are separated.
-- License: MIT for code. Bundled Tiny Dungeon icons are CC0; retain third-party notices/license files if the assets are copied.
-- Compatibility: current store listing says Godot 4.7.2 minimum, tested on Godot 4.7.2 Windows, and marks release unstable.
-- Known limits: equipment stats are displayed but equipment behavior must be connected by the game; splitting stacks is not built in; saves refer to item Resource paths, so moving/renaming item files breaks saves without migration.
-- Verdict: **Prototype for UI only.** F&F equipment, encumbrance, stack rules, and save IDs must live behind F&F-owned interfaces. Do not adopt Resource paths as permanent save identifiers.
+- Purpose: branching dialogue authoring/runtime, conditions and mutations, translations, syntax checking, test scene and debugger.
+- License: MIT; verify exact release license at import.
+- Current v4 line targets Godot 4.6+; store listing reports v4.1.0 and marks it unstable.
+- Verdict: **First addon to trial.** Test conditional dialogue, F&F world-state commands, NPC dispositions, and conversation save/resume. F&F remains owner of state and rule checks.
 
 ### Quest System — Shomy
-
 - Source: https://github.com/ShomyKohai/quest-system
 - Store: https://store.godotengine.org/asset/shomy/quest-system/
-- Purpose: resource-based quests, modular singleton, typed API, localization, serialization/deserialization, GDUnit4 tests.
+- Purpose: resource-based quests, objectives, typed API, localization, serialization and tests.
 - License: MIT.
-- Compatibility: v2.0.2 targets Godot 4.4+; v1.7.1 is available for Godot 4.0–4.3. Current store listing marks v2.0.2 unstable.
-- Verdict: **Prototype alongside Dialogue Manager.** Verify objective updates from F&F events, persistence, and whether quest state can be serialized using stable IDs independent of Resource paths.
+- Current v2.x targets Godot 4.4+; listing marks current release unstable.
+- Verdict: **Trial after Dialogue Manager.** Verify objectives progress from F&F events and persist using stable IDs, not brittle resource paths.
 
-## Candidate asset pack
+### Godot Inventory System — CodingQuests
+- Source: https://github.com/CodingQuests/godot-inventory-system
+- Purpose: slot inventory, stacking, drag/drop, tooltips, item use and save data.
+- License: MIT code; bundled Tiny Dungeon icons are CC0. Preserve notices if copied.
+- Current listing says Godot 4.7.2 minimum/tested and marks release unstable.
+- Known gaps: equipment stats are display-only, stack splitting is not built in, and sample saves refer to item Resource paths.
+- Verdict: **Trial UI only after dialogue.** F&F owns equipment effects, encumbrance, stack rules and stable-ID persistence.
 
-### Mekai Medieval Town Kit — Mekai Games
-
-- Source: https://mekai-games.itch.io/medieval-town-kit
-- Purpose: isometric terrain, buildings, interiors, props, effects, and optional characters.
-- Grid: publisher documents 96 × 48, 2:1 isometric, and 32 px per metre.
-- Godot support: Godot 4 TileSet, collision polygons, custom data, terrains, animated tiles, and Y-sort origins; publisher reports testing in Godot 4.5.
-- License: commercial and non-commercial game use without royalties; no credit required. No resale or redistribution of the pack, and no ML training use. Keep its supplied license with the local asset copy.
-- Verdict: **First visual compatibility test.** Start with the free sample. Buy/import the full pack only after the settlement test scene passes in Godot 4.7.2.
+### Pandora — bitbrain
+- Source: https://github.com/bitbrain/pandora
+- Purpose: RPG content authoring for items, inventories, spells, mobs, quests and NPCs.
+- License: MIT per Asset Store listing; verify exact repository license and bundled content.
+- Current listing reports Godot 4.7 minimum and alpha/unstable status.
+- Verdict: **Defer.** Compare its schema with F&F custom Resources; avoid creating competing canonical content databases.
 
 ## Integration order
 
-1. Confirm the 96 × 48 visual test scene using the Mekai free sample.
-2. Prototype Dialogue Manager in isolation.
-3. Prototype Quest System with event-driven objectives and save/load.
-4. Prototype the inventory UI; write an adapter for F&F-owned item/equipment state.
-5. Evaluate Pandora only after comparing it against the content model selected for items, NPCs, spells, and quests.
-6. Pin versions/commits, record license files, and only then copy selected addons into addons/.
+1. Validate the Mekai kit already in the repo: TileSet resources, atlas references, SpriteFrames, feet anchors, collisions and Y-sort.
+2. Trial Dialogue Manager in a disposable test scene/project.
+3. Trial Quest System with event-driven objectives and save/load.
+4. Trial inventory UI, keeping F&F rules and stable IDs outside the addon.
+5. Revisit Pandora only if our content authoring workflow needs it.
 
-## Not yet evaluated
+## Import gate
 
-- Frodigefrodo Everything Bundle: broad art catalog; projection, scale, license terms, and pack-by-pack compatibility still need verification.
-- Kenney Roguelike/RPG Pack: useful CC0 utility art, but its visual style/projection must be tested before mixing with the isometric world.
-- Wyvernbox and other inventory frameworks: not needed until the CodingQuests prototype has been evaluated.
+Before adding another addon, pin an exact release/commit, preserve its license and third-party notices, run its demo under the current Godot 4.7 baseline, and write a minimal F&F adapter/test. Do not import multiple overlapping systems at once.
