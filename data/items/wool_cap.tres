@@ -1,1 +1,15 @@
-[gd_resource type="Resource" script_class="ItemBase" format=3]\n\n[ext_resource type="Texture2D" path="res://example/images/P_Red03.png" id="1_icon"]\n[ext_resource type="Script" path="res://scripts/itemization/ItemBase.gd" id="2_item_base"]\n\n[resource]\nscript = ExtResource("2_item_base")\nname = "Wool Cap"\ndescription = "A simple wool cap. A test headgear piece."\nicon = ExtResource("1_icon")\nstackable = false\nmax_stacks = 1\nbase_value = 2\nslot_type = 1\narmor = 1\n
+[gd_resource type="Resource" script_class="ItemBase" format=3]
+
+[ext_resource type="Texture2D" path="res://example/images/P_Red03.png" id="1_icon"]
+[ext_resource type="Script" path="res://scripts/itemization/ItemBase.gd" id="2_item_base"]
+
+[resource]
+script = ExtResource("2_item_base")
+name = "Wool Cap"
+description = "A simple wool cap. A test headgear piece."
+icon = ExtResource("1_icon")
+stackable = false
+max_stacks = 1
+base_value = 2
+slot_type = 1
+armor = 1
