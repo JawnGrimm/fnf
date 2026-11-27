@@ -11,14 +11,14 @@ offset_bottom = 410.0
 script = ExtResource("1_model")
 id = "player_equipment"
 slot_paths = {
-1: NodePath("Margin/VBox/Slots/HeadSlot"),
-2: NodePath("Margin/VBox/Slots/ChestSlot"),
-3: NodePath("Margin/VBox/Slots/LegsSlot"),
-4: NodePath("Margin/VBox/Slots/FeetSlot"),
-5: NodePath("Margin/VBox/Slots/WeaponSlot"),
-6: NodePath("Margin/VBox/Slots/ShieldSlot"),
-7: NodePath("Margin/VBox/Slots/NeckSlot"),
-8: NodePath("Margin/VBox/Slots/RingSlot")
+1: NodePath("Margin/VBox/Slots/HeadRow/HeadSlot"),
+2: NodePath("Margin/VBox/Slots/ChestRow/ChestSlot"),
+3: NodePath("Margin/VBox/Slots/LegsRow/LegsSlot"),
+4: NodePath("Margin/VBox/Slots/FeetRow/FeetSlot"),
+5: NodePath("Margin/VBox/Slots/WeaponRow/WeaponSlot"),
+6: NodePath("Margin/VBox/Slots/ShieldRow/ShieldSlot"),
+7: NodePath("Margin/VBox/Slots/NeckRow/NeckSlot"),
+8: NodePath("Margin/VBox/Slots/RingRow/RingSlot")
 }
 
 [node name="Margin" type="MarginContainer" parent="."]
@@ -56,7 +56,7 @@ custom_minimum_size = Vector2(62, 0)
 layout_mode = 2
 text = "Head"
 
-[node name="HeadSlot" parent="Margin/VBox/Slots" instance=ExtResource("2_slot")]
+[node name="HeadSlot" parent="Margin/VBox/Slots/HeadRow" instance=ExtResource("2_slot")]
 layout_mode = 2
 slot_type = 1
 
@@ -68,7 +68,7 @@ custom_minimum_size = Vector2(62, 0)
 layout_mode = 2
 text = "Chest"
 
-[node name="ChestSlot" parent="Margin/VBox/Slots" instance=ExtResource("2_slot")]
+[node name="ChestSlot" parent="Margin/VBox/Slots/ChestRow" instance=ExtResource("2_slot")]
 layout_mode = 2
 slot_type = 2
 
@@ -80,7 +80,7 @@ custom_minimum_size = Vector2(62, 0)
 layout_mode = 2
 text = "Legs"
 
-[node name="LegsSlot" parent="Margin/VBox/Slots" instance=ExtResource("2_slot")]
+[node name="LegsSlot" parent="Margin/VBox/Slots/LegsRow" instance=ExtResource("2_slot")]
 layout_mode = 2
 slot_type = 3
 
@@ -92,7 +92,7 @@ custom_minimum_size = Vector2(62, 0)
 layout_mode = 2
 text = "Feet"
 
-[node name="FeetSlot" parent="Margin/VBox/Slots" instance=ExtResource("2_slot")]
+[node name="FeetSlot" parent="Margin/VBox/Slots/FeetRow" instance=ExtResource("2_slot")]
 layout_mode = 2
 slot_type = 4
 
@@ -104,7 +104,7 @@ custom_minimum_size = Vector2(62, 0)
 layout_mode = 2
 text = "Weapon"
 
-[node name="WeaponSlot" parent="Margin/VBox/Slots" instance=ExtResource("2_slot")]
+[node name="WeaponSlot" parent="Margin/VBox/Slots/WeaponRow" instance=ExtResource("2_slot")]
 layout_mode = 2
 slot_type = 5
 
@@ -116,7 +116,7 @@ custom_minimum_size = Vector2(62, 0)
 layout_mode = 2
 text = "Shield"
 
-[node name="ShieldSlot" parent="Margin/VBox/Slots" instance=ExtResource("2_slot")]
+[node name="ShieldSlot" parent="Margin/VBox/Slots/ShieldRow" instance=ExtResource("2_slot")]
 layout_mode = 2
 slot_type = 6
 
@@ -128,7 +128,7 @@ custom_minimum_size = Vector2(62, 0)
 layout_mode = 2
 text = "Neck"
 
-[node name="NeckSlot" parent="Margin/VBox/Slots" instance=ExtResource("2_slot")]
+[node name="NeckSlot" parent="Margin/VBox/Slots/NeckRow" instance=ExtResource("2_slot")]
 layout_mode = 2
 slot_type = 7
 
@@ -140,6 +140,6 @@ custom_minimum_size = Vector2(62, 0)
 layout_mode = 2
 text = "Ring"
 
-[node name="RingSlot" parent="Margin/VBox/Slots" instance=ExtResource("2_slot")]
+[node name="RingSlot" parent="Margin/VBox/Slots/RingRow" instance=ExtResource("2_slot")]
 layout_mode = 2
 slot_type = 8
