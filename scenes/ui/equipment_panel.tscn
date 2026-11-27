@@ -52,6 +52,12 @@ theme_override_colors/font_color = Color(0.72, 0.70, 0.65, 1)
 text = "Hold gear, click its slot."
 autowrap_mode = 3
 
+[node name="Stats" type="Label" parent="Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.79, 0.66, 1)
+text = "Armor: 0    Unarmed: 1–2 damage"
+autowrap_mode = 3
+
 [node name="Slots" type="VBoxContainer" parent="Margin/VBox"]
 layout_mode = 2
 theme_override_constants/separation = 4
