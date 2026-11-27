@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://b5thdmm4k8w33"
+path="res://.godot/imported/sister_ansel.dialogue-6a44e71203ad4267a793d34bf1a7ca5a.tres"
+
+[deps]
+
+source_file="res://data/dialogue/sister_ansel.dialogue"
+dest_files=["res://.godot/imported/sister_ansel.dialogue-6a44e71203ad4267a793d34bf1a7ca5a.tres"]
+
+[params]
+
+defaults=true

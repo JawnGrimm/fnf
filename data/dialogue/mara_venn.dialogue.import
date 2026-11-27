@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://c01lf7m1von3m"
+path="res://.godot/imported/mara_venn.dialogue-0fbf23f0bb76c3f5533d48fd2003a63b.tres"
+
+[deps]
+
+source_file="res://data/dialogue/mara_venn.dialogue"
+dest_files=["res://.godot/imported/mara_venn.dialogue-0fbf23f0bb76c3f5533d48fd2003a63b.tres"]
+
+[params]
+
+defaults=true

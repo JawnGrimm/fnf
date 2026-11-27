@@ -23,6 +23,10 @@ DialogueManager="*uid://c3rodes2l3gxb"
 
 enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg")
 
+[internationalization]
+
+locale/translations_pot_files=PackedStringArray("res://data/dialogue/mara_venn.dialogue", "res://data/dialogue/old_jory.dialogue", "res://data/dialogue/sister_ansel.dialogue")
+
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0

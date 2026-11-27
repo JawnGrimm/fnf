@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://v6yej4h1fwlt"
+path="res://.godot/imported/old_jory.dialogue-da10d4c6e56f5ab942d8bb4df6cb15bd.tres"
+
+[deps]
+
+source_file="res://data/dialogue/old_jory.dialogue"
+dest_files=["res://.godot/imported/old_jory.dialogue-da10d4c6e56f5ab942d8bb4df6cb15bd.tres"]
+
+[params]
+
+defaults=true
