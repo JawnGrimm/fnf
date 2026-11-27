@@ -22,19 +22,22 @@ var npcs: Array[Dictionary] = [
 	{
 		"name": "Mara Venn",
 		"grid": Vector2(10.0, 8.0),
-		"color": Color("#9a6045"),
+		"character": "innkeeper",
+		"facing": "S",
 		"line": "The road east has gone quiet. Too quiet. If you travel, take water and keep to the old stones."
 	},
 	{
 		"name": "Old Jory",
 		"grid": Vector2(6.0, 10.0),
-		"color": Color("#777b70"),
+		"character": "guard",
+		"facing": "W",
 		"line": "Used to be a proper watch here. Now we take turns with a lantern and a prayer. Welcome to the frontier."
 	},
 	{
 		"name": "Sister Ansel",
 		"grid": Vector2(13.0, 12.0),
-		"color": Color("#8a829a"),
+		"character": "farmer",
+		"facing": "N",
 		"line": "Faith is easier to keep when the nights are short. Out here, we must choose what we carry."
 	}
 ]
@@ -60,6 +63,7 @@ func _ready() -> void:
 	_build_ground()
 	_build_buildings()
 	_build_props()
+	_build_npc_sprites()
 	camera.make_current()
 	player_sprite.position = _iso_to_screen(player_grid)
 	player_sprite.play("idle_S")
@@ -105,6 +109,37 @@ func _build_props() -> void:
 	props_layer.set_cell(Vector2i(11, 6), PROPS_SOURCE_ID, Vector2i(28, 1)) # well
 	props_layer.set_cell(Vector2i(18, 4), PROPS_SOURCE_ID, Vector2i(27, 1)) # pine tree
 
+
+func _build_npc_sprites() -> void:
+	# Gridwright 1x frames are 64x64 with a documented feet anchor at (32, 46).
+	var asset_root := "res://assets/Gridwright Isometric Fantasy Villagers - Free Sample/PNG/1x"
+	for npc in npcs:
+		var character: String = str(npc["character"])
+		var sprite := AnimatedSprite2D.new()
+		sprite.name = str(npc["name"]).replace(" ", "") + "Sprite"
+		sprite.centered = true
+		sprite.offset = Vector2(0.0, -14.0)
+		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		var frames := SpriteFrames.new()
+		frames.remove_animation("default")
+		for direction in ["s", "sw", "w", "nw", "n", "ne", "e", "se"]:
+			var animation_name := "idle_" + direction.to_upper()
+			frames.add_animation(animation_name)
+			frames.set_animation_speed(animation_name, 6.0)
+			frames.set_animation_loop(animation_name, true)
+			for frame_index in range(1, 5):
+				var frame_path := "%s/%s/idle/%s_idle_%s_%02d.png" % [
+					asset_root, character, character, direction, frame_index
+				]
+				var texture := load(frame_path) as Texture2D
+				if texture != null:
+					frames.add_frame(animation_name, texture)
+		sprite.sprite_frames = frames
+		sprite.position = _iso_to_screen(npc["grid"])
+		sprite.play("idle_" + str(npc["facing"]))
+		add_child(sprite)
+		npc["sprite"] = sprite
+
 func _add_key_binding(action_name: StringName, key: Key) -> void:
 	if not InputMap.has_action(action_name):
 		InputMap.add_action(action_name)
@@ -118,6 +153,7 @@ func _add_key_binding(action_name: StringName, key: Key) -> void:
 func _process(delta: float) -> void:
 	_update_movement(delta)
 	_update_interaction()
+	_update_npc_facing()
 	var target := _iso_to_screen(player_grid)
 	player_sprite.position = target
 	camera.position = camera.position.lerp(target, 1.0 - exp(-8.0 * delta))
@@ -235,45 +271,20 @@ func _iso_to_screen(grid_position: Vector2) -> Vector2:
 		(grid_position.x + grid_position.y) * TILE_HALF_HEIGHT
 	)
 
-func _draw() -> void:
-	var draw_queue: Array[Dictionary] = []
 
+func _update_npc_facing() -> void:
 	for npc in npcs:
-		draw_queue.append({
-			"sort_y": _iso_to_screen(npc["grid"]).y,
-			"kind": "npc",
-			"data": npc
-		})
-
-	draw_queue.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
-		return float(a["sort_y"]) < float(b["sort_y"])
-	)
-
-	for item in draw_queue:
-		match item["kind"]:
-			"npc":
-				_draw_actor(item["data"]["grid"], item["data"]["color"], false)
-
-func _draw_actor(grid_position: Vector2, body_color: Color, is_player: bool) -> void:
-	var foot := _iso_to_screen(grid_position)
-	var shadow := PackedVector2Array([
-		foot + Vector2(-15.0, 0.0),
-		foot + Vector2(-8.0, -5.0),
-		foot + Vector2(8.0, -5.0),
-		foot + Vector2(15.0, 0.0),
-		foot + Vector2(8.0, 5.0),
-		foot + Vector2(-8.0, 5.0)
-	])
-	draw_colored_polygon(shadow, Color(0.12, 0.11, 0.09, 0.55))
-	draw_colored_polygon(PackedVector2Array([
-		foot + Vector2(-9.0, -7.0),
-		foot + Vector2(-7.0, -34.0),
-		foot + Vector2(7.0, -34.0),
-		foot + Vector2(9.0, -7.0)
-	]), body_color)
-	draw_circle(foot + Vector2(0.0, -43.0), 8.0, Color("#c49a75"))
-	if is_player:
-		draw_line(foot + Vector2(-8.0, -23.0), foot + Vector2(9.0, -18.0), Color("#d6c18c"), 3.0)
-		draw_circle(foot + Vector2(0.0, -55.0), 2.0, Color("#d8c28e"))
-	else:
-		draw_line(foot + Vector2(-6.0, -16.0), foot + Vector2(7.0, -12.0), Color("#3b332d"), 2.0)
+		var sprite := npc.get("sprite") as AnimatedSprite2D
+		if sprite == null:
+			continue
+		var grid_delta: Vector2 = player_grid - npc["grid"]
+		if grid_delta.length_squared() < 0.0001:
+			continue
+		var screen_delta := Vector2(
+			grid_delta.x - grid_delta.y,
+			grid_delta.x + grid_delta.y
+		)
+		var direction := _direction_from_input(screen_delta)
+		var animation_name := "idle_" + direction
+		if sprite.animation != StringName(animation_name):
+			sprite.play(animation_name)
