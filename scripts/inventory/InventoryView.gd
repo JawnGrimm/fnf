@@ -19,6 +19,9 @@ func _populate_slots() -> void:
 	for i in inventory_model.config.slots:
 		var slot_instance: InventorySlot = INVENTORY_SLOT_SCENE.instantiate()
 		slot_instance.name = "Slot_%d" % i
+		# Explicit minimum dimensions ensure FlowContainer lays out visible,
+		# clickable empty slots instead of collapsing them in the scroll area.
+		slot_instance.custom_minimum_size = Vector2(40, 40)
 		slot_instance.slot_clicked.connect(inventory_model._on_slot_clicked)
 		add_child(slot_instance)
 
