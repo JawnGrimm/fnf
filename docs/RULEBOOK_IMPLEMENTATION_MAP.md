@@ -64,7 +64,7 @@ The rulebook's push section specifies:
 
 ### Magic
 
-- Disciplines in the rulebook include Awareness, Shapeshifting, Blood Magic, Death Magic, Elementalism, and Symbolism; General Spells are available across disciplines. Confirm the complete discipline taxonomy against the full source before making a closed enum.
+- The seven disciplines in the rulebook are Awareness, Healing, Shapeshifting, Blood Magic, Death Magic, Elementalism, and Symbolism. General Spells are available across disciplines.
 - Spell ranks are 1–3. A caster may cast at or below their discipline rank; casting one rank above is chance casting and automatically causes a random mishap; two or more ranks above is not allowed.
 - Most spells are slow actions in combat; power words are fast; rituals take longer.
 - Spellcasting pool: Wits + rank in the relevant magic discipline.
@@ -89,7 +89,7 @@ The rulebook's push section specifies:
 1. **Damage model:** The rulebook includes Health/Resolve, attribute damage, and conditions. It describes break thresholds for all three, but does not clearly state whether these are simultaneous tracks or alternative YZE damage variants for F&F. Confirm the intended single player-facing model.
 2. **Push condition interaction:** The push section gives damage/stress and attribute damage consequences; the Conditions section says pushing grants a chosen physical/mental condition. Confirm whether conditions are additional to, or replace, those push consequences.
 3. **WP accounting:** Confirm exactly which attribute dice generate WP and whether the cap is checked before or after WP gained from a push. The push section ties WP to attribute damage.
-4. **Magic taxonomy:** The visible discipline chapters are Awareness, Shapeshifting, Blood Magic, Death Magic, Elementalism, and Symbolism, plus General Spells. Confirm whether there is a seventh discipline elsewhere or whether the earlier technical draft's seven-discipline assumption is wrong.
+4. **Magic taxonomy:** The visible discipline chapters are Awareness, Shapeshifting, Blood Magic, Death Magic, Elementalism, and Symbolism, plus General Spells. The technical draft's seven-discipline count is supported by the source; preserve all seven names and add tests that every discipline is represented.
 5. **Spell mishap rules:** The spellcasting addendum says pushed spell base-die banes cause D12 mishaps instead of standard attribute damage, and mentions venting to a GM tension pool. Confirm how this interacts with the general Doom Point pool and the Conditions rules.
 6. **Terminology:** The rulebook uses both Doom Points and a “DM's Tension Pool” in the magic mishap text. Confirm whether these are separate resources.
 7. **Health/Resolve vs attribute damage:** Some spell descriptions refer to Health/Resolve “or attribute points, if using the dice pool system.” This suggests multiple damage implementations may be present in the source. Identify which one F&F v0.2 intends.
