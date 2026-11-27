@@ -47,3 +47,8 @@ This is the first real building-asset integration, not yet a complete collision 
 ## Character animation integration
 
 The settlement player now uses the sampler's Goblin Brawler classic SpriteFrames resource at `assets/MedievalTownKit/characters/goblin_brawler/godot/goblin_brawler_classic.tres`. The AnimatedSprite2D uses the supplied 112×88 frame art, centered pivot/offset convention (`offset = (0, -28)`), nearest filtering, and the resource's eight compass directions. Movement selects the matching `walk_<direction>` animation; stopping selects `idle_<direction>` while preserving facing. The goblin is a temporary playable art/animation stand-in, not a final protagonist decision. NPCs remain debug placeholders for now; shared actor Y-sorting and their sprite conversion are subsequent work.
+
+
+## Prop collision
+
+The settlement prototype now checks movement against hand-authored logical-grid footprints for the sampler barrels, crate, signpost, lamp post, torch post, well, pine tree, and barricade. Round props use tuned radial blockers; the barricade uses a rectangular footprint. Building footprints remain unchanged. These are prototype movement blockers rather than physics bodies, keeping the current grid-based movement model simple while allowing collision sizes to be tuned independently of the art.
