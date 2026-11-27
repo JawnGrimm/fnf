@@ -6,6 +6,6 @@ var label_path = "res://scripts/tooltip/sections/labels/EquippedSectionLabel.tsc
 func applies_to(_item: Item) -> bool:
 	return true
 
-func append(_item: Item, tooltip: ItemTooltip) -> void:
+func append(_item: Item, tooltip) -> void:
 	if tooltip.equipped_panel.visible:
 		tooltip.add_line("Equipped", label_path)
