@@ -21,6 +21,7 @@ var player_health := 6
 var player_max_health := 10
 var player_attack_cooldown := 0.0
 var combat_message := "F: Attack target • R: Reset dummy"
+var loot_drops: Array[Dictionary] = []
 var combat_targets: Array[Dictionary] = [
 	{"name": "Training Dummy", "kind": "dummy", "grid": Vector2(12.0, 11.0), "hp": 20, "max_hp": 20, "damage": 0, "cooldown": 0.0, "alive": true},
 	{"name": "Frontier Wolf", "kind": "hostile", "grid": Vector2(15.0, 15.0), "hp": 12, "max_hp": 12, "damage": 2, "cooldown": 0.0, "alive": true}
@@ -81,7 +82,7 @@ func _ready() -> void:
 	player_sprite.position = _iso_to_screen(player_grid)
 	player_sprite.play("idle_S")
 	camera.position = _iso_to_screen(player_grid)
-	hint_label.text = "WASD / ARROWS Move   E Talk   I Inventory   F Attack   R Reset dummy"
+	hint_label.text = "WASD / ARROWS Move   E Talk / Loot   I Inventory   F Attack   R Reset dummy"
 	dialogue_label.visible = false
 	_refresh_combat_status()
 	queue_redraw()
@@ -216,11 +217,54 @@ func _attack_nearest_target() -> void:
 	target["hp"] = remaining_hp
 	target["alive"] = remaining_hp > 0
 	combat_targets[target_index] = target
+	if remaining_hp == 0 and str(target["kind"]) == "hostile":
+		_spawn_wolf_loot(target["grid"])
 	combat_message = "Hit %s for %d. %d/%d HP%s" % [
 		str(target["name"]), damage, remaining_hp, int(target["max_hp"]),
 		" — defeated!" if remaining_hp == 0 else ""
 	]
 	queue_redraw()
+
+func _spawn_wolf_loot(grid_position: Vector2) -> void:
+	# A defeated frontier wolf leaves a small coin pouch for the player.
+	loot_drops.append({
+		"grid": grid_position,
+		"item_id": "gold_coin",
+		"quantity": randi_range(3, 5),
+		"label": "Wolf's coin pouch"
+	})
+	combat_message += " Loot dropped — press E nearby."
+	queue_redraw()
+
+func _try_pick_up_nearby_loot() -> bool:
+	var nearest_index := -1
+	var nearest_distance := 1.45
+	for index in range(loot_drops.size()):
+		var drop: Dictionary = loot_drops[index]
+		var distance: float = player_grid.distance_to(drop["grid"])
+		if distance <= nearest_distance:
+			nearest_distance = distance
+			nearest_index = index
+	if nearest_index < 0:
+		return false
+
+	var drop: Dictionary = loot_drops[nearest_index]
+	var player_inventory: InventoryModel = InventorySystem.get_player_inventory()
+	if player_inventory == null:
+		combat_message = "Your pack is unavailable."
+		return true
+	var item_id := str(drop["item_id"])
+	var quantity := int(drop["quantity"])
+	if not player_inventory.can_create_item_by_id(item_id, quantity):
+		combat_message = "Pack is full — make room to collect the loot."
+		return true
+	if player_inventory.create_item_by_id(item_id, quantity):
+		combat_message = "Collected %d gold from the wolf." % quantity
+		loot_drops.remove_at(nearest_index)
+	else:
+		combat_message = "Could not collect the loot."
+	queue_redraw()
+	return true
 
 func _find_nearest_target(max_distance: float) -> int:
 	var best_index := -1
@@ -276,6 +320,12 @@ func _refresh_combat_status() -> void:
 		combat_label.text = "HP %d/%d  •  %s" % [player_health, player_max_health, combat_message]
 
 func _draw() -> void:
+	for drop in loot_drops:
+		var loot_center := _iso_to_screen(drop["grid"]) + Vector2(0, -5)
+		# Simple bright coin pouch marker; inventory uses the actual coin icon.
+		draw_circle(loot_center, 9.0, Color(0.88, 0.67, 0.20))
+		draw_circle(loot_center, 5.0, Color(0.55, 0.36, 0.10))
+		draw_circle(loot_center, 2.5, Color(0.96, 0.83, 0.43))
 	for target in combat_targets:
 		var center := _iso_to_screen(target["grid"])
 		var hp_ratio := float(target["hp"]) / float(target["max_hp"])
@@ -391,6 +441,8 @@ func _is_blocked(grid_position: Vector2) -> bool:
 
 func _update_interaction() -> void:
 	if Input.is_action_just_pressed("interact"):
+		if _try_pick_up_nearby_loot():
+			return
 		_talk_to_nearest_npc()
 
 
