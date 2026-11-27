@@ -16,11 +16,11 @@ The target is a text-rich, party-based, isometric pixel-art RPG: substantial exp
 
 - Install a current **Godot 4.x Standard** editor (GDScript; no .NET requirement at this stage).
 - Import this repository folder in Godot.
-- The project is an early scaffold; no playable main scene has been added yet.
+- The project currently contains an early title-screen scaffold; the settlement prototype is the next playable milestone.
 
 ## Current direction
 
-- Engine: Godot 4.x / GDScript
+- Engine: Godot 4.7.2 stable / GDScript
 - Presentation: pixel-art isometric
 - Experience: classic text-heavy party CRPG
 - Initial milestone: one small frontier settlement, interactive NPC dialogue, party/character inspection, inventory, one tactical encounter, a short wilderness leg, and save/load.
@@ -30,6 +30,8 @@ The target is a text-rich, party-based, isometric pixel-art RPG: substantial exp
 - [Architecture](docs/ARCHITECTURE.md)
 - [Vertical slice](docs/VERTICAL_SLICE.md)
 - [Asset and addon policy](docs/ASSET_POLICY.md)
+- [Visual pipeline standard](docs/VISUAL_PIPELINE.md)
+- [Addon evaluation register](docs/ADDON_EVALUATION.md)
 
 ## Repository status
 
