@@ -4,9 +4,9 @@
 [ext_resource type="PackedScene" path="res://scenes/equipment_slot.tscn" id="2_slot"]
 
 [node name="EquipmentPanel" type="PanelContainer"]
-offset_left = 240.0
+offset_left = 470.0
 offset_top = 0.0
-offset_right = 470.0
+offset_right = 700.0
 offset_bottom = 410.0
 script = ExtResource("1_model")
 id = "player_equipment"
