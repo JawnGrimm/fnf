@@ -1,0 +1,21 @@
+# Godot 4 editor and import cache
+.godot/
+.import/
+
+# Exported builds
+/export.cfg
+/export_presets.cfg
+/build/
+/dist/
+
+# Logs and temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+*.swn
+*.swo
