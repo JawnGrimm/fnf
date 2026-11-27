@@ -1,0 +1,21 @@
+~ start
+Sister Ansel: The soil is stubborn, but it still gives. A little patience, a little rain, and hands willing to work. That's more grace than some days deserve.
+
+- "How are the crops?"
+	Sister Ansel: Poorer than I would like, better than I feared. The ground is tired and the weather has been unkind. We save seed where we can and waste nothing.
+	Sister Ansel: If you travel, take food that will keep. Hunger makes poor counsel of a person.
+	=> start
+
+- "You speak of faith. Does it help?"
+	Sister Ansel: Faith does not fill a waterskin or mend a fence. It reminds me why I should do those things when I'm tired enough to stop.
+	Sister Ansel: A prayer is not a substitute for work. Sometimes it is what gets a person through the work.
+	=> start
+
+- "What does the settlement need most?"
+	Sister Ansel: Water, sound tools, and folk who understand that survival is shared labor. One household can hoard a little and last a little longer. A settlement that hoards will not last.
+	Sister Ansel: If you have strength to spare, use it where it will do the most good.
+	=> start
+
+- "I'll leave you to your work."
+	Sister Ansel: Go with care. May you find a dry place to rest and enough light to see the next step.
+	=> END
