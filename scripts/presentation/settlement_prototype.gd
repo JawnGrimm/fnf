@@ -123,7 +123,7 @@ func _build_npc_sprites() -> void:
 		var frames := SpriteFrames.new()
 		frames.remove_animation("default")
 		for direction in ["s", "sw", "w", "nw", "n", "ne", "e", "se"]:
-			var animation_name := "idle_" + direction.to_upper()
+			var animation_name: String = "idle_" + direction.to_upper()
 			frames.add_animation(animation_name)
 			frames.set_animation_speed(animation_name, 6.0)
 			frames.set_animation_loop(animation_name, true)
@@ -285,6 +285,6 @@ func _update_npc_facing() -> void:
 			grid_delta.x + grid_delta.y
 		)
 		var direction := _direction_from_input(screen_delta)
-		var animation_name := "idle_" + direction
+		var animation_name: String = "idle_" + direction
 		if sprite.animation != StringName(animation_name):
 			sprite.play(animation_name)
