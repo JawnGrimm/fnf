@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://73jm5qjy52vq"]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/presentation/fnf_dialogue_balloon.gd" id="1_36de5"]
 [ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/nodes/dialogue_label/dialogue_label.tscn" id="2_a8ve6"]
