@@ -2,7 +2,7 @@
 
 **Evaluated:** 27 November 2026
 **Engine policy:** Godot 4.x; current development baseline Godot 4.7 (Standard/GDScript, Compatibility renderer).
-**Status:** The Mekai art kit is already in the repository. Dialogue, inventory, quest, and content-database addons remain candidates only.
+**Status:** The Mekai art kit and Dialogue Manager v4.2.0 are in the repository. Dialogue Manager is enabled and connected to the settlement NPCs; inventory, quest, and content-database addons remain candidates only.
 
 ## Engine policy
 
@@ -32,12 +32,14 @@ Do not pin the project to a single 4.x patch. Develop against Godot 4.7 now; whe
 ## Candidate Godot addons
 
 ### Dialogue Manager — Nathan Hoad
+- Repository path: `addons/dialogue_manager/`; imported release: **v4.2.0**; enabled in `project.godot`.
+- Initial integration: three branching NPC conversations in `data/dialogue/`; settlement interaction starts the appropriate resource and pauses player movement while the balloon is active. Runtime/parser validation remains pending in the local Godot editor.
 - Source: https://github.com/nathanhoad/godot_dialogue_manager
 - Store: https://store.godotengine.org/asset/nathanhoad/dialogue-manager/
 - Purpose: branching dialogue authoring/runtime, conditions and mutations, translations, syntax checking, test scene and debugger.
 - License: MIT; verify exact release license at import.
 - Current v4 line targets Godot 4.6+; store listing reports v4.1.0 and marks it unstable.
-- Verdict: **First addon to trial.** Test conditional dialogue, F&F world-state commands, NPC dispositions, and conversation save/resume. F&F remains owner of state and rule checks.
+- Verdict: **Integrated for the settlement prototype.** Next validate parser/runtime behavior, then add conditions and mutations only through explicit F&F state APIs. F&F remains owner of state and rule checks.
 
 ### Quest System — Shomy
 - Source: https://github.com/ShomyKohai/quest-system
@@ -65,7 +67,7 @@ Do not pin the project to a single 4.x patch. Develop against Godot 4.7 now; whe
 ## Integration order
 
 1. Validate the Mekai Free Sampler already in the repo: TileSet resources, atlas references, SpriteFrames, feet anchors, collisions and Y-sort.
-2. Trial Dialogue Manager in a disposable test scene/project.
+2. Validate the imported Dialogue Manager integration in the settlement and expand it through F&F-owned state APIs.
 3. Trial Quest System with event-driven objectives and save/load.
 4. Trial inventory UI, keeping F&F rules and stable IDs outside the addon.
 5. Revisit Pandora only if our content authoring workflow needs it.
