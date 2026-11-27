@@ -210,7 +210,7 @@ func _attack_dummy() -> void:
 func _dummy_strikes_player() -> void:
 	dummy_attack_cooldown = 1.8
 	var equipment: EquipmentModel = InventorySystem.get_equipment()
-	var armor := equipment.get_total_armor() if equipment and equipment.has_method("get_total_armor") else 0
+	var armor: int = equipment.get_total_armor() if equipment and equipment.has_method("get_total_armor") else 0
 	var damage := maxi(0, 2 - armor)
 	player_health = maxi(0, player_health - damage)
 	combat_message = "Dummy hits for %d (%d armor). Health: %d/%d" % [damage, armor, player_health, player_max_health]
