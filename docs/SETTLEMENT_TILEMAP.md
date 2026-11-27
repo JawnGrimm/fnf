@@ -42,3 +42,8 @@ Open the project in Godot 4.7 and run the settlement from the main menu. Check:
 4. Camera follow and dialogue still work.
 
 This is the first real building-asset integration, not yet a complete collision or building-placement pass. The player and NPCs remain temporary drawn placeholders.
+
+
+## Character animation integration
+
+The settlement player now uses the sampler's Goblin Brawler classic SpriteFrames resource at `assets/MedievalTownKit/characters/goblin_brawler/godot/goblin_brawler_classic.tres`. The AnimatedSprite2D uses the supplied 112×88 frame art, centered pivot/offset convention (`offset = (0, -28)`), nearest filtering, and the resource's eight compass directions. Movement selects the matching `walk_<direction>` animation; stopping selects `idle_<direction>` while preserving facing. The goblin is a temporary playable art/animation stand-in, not a final protagonist decision. NPCs remain debug placeholders for now; shared actor Y-sorting and their sprite conversion are subsequent work.
