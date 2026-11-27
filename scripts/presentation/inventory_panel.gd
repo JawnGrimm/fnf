@@ -17,16 +17,16 @@ func _seed_starter_inventory() -> void:
 	if not inventory.items.is_empty():
 		return
 	inventory.create_item_by_id("gold_coin", 12)
-	inventory.create_item_by_id("health_potion", 2)
+	inventory.create_item_by_id("healing_draught", 2)
 	status_label.text = "A few essentials for the road."
 
 func _refresh_summary() -> void:
 	var coins := inventory.get_currency_amount()
-	status_label.text = "%d gold  •  %d / %d slots used" % [
-		coins,
-		inventory.items.size(),
-		inventory.config.slots
-	]
+	var actor := get_tree().current_scene
+	var health := int(actor.get("player_health")) if actor.get("player_health") != null else 0
+	var max_health := int(actor.get("player_max_health")) if actor.get("player_max_health") != null else 0
+	status_label.text = "%d gold  •  Health %d/%d" % [coins, health, max_health]
+	details_label.text = "%d / %d slots used. Left-click to pick up/place; right-click to use; Shift-click to split stacks." % [inventory.items.size(), inventory.config.slots]
 
 func _on_item_used(inventory_item: InventoryItem) -> void:
 	if inventory_item == null or inventory_item.item == null:
