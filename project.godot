@@ -1,0 +1,15 @@
+; Faith & Frontier — Godot 4 project scaffold
+config_version=5
+
+[application]
+
+config/name="Faith & Frontier"
+config/description="A dark-fantasy frontier-survival party CRPG."
+config/features=PackedStringArray("4.3", "GL Compatibility")
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false
+textures/canvas_textures/default_texture_filter=0
