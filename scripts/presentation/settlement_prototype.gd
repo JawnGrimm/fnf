@@ -269,7 +269,7 @@ func _talk_to_nearest_npc() -> void:
 		push_error("Could not load NPC dialogue: " + dialogue_path)
 		return
 
-	active_dialogue_balloon = DialogueManager.show_dialogue_balloon(dialogue_resource, "", [self])
+	active_dialogue_balloon = DialogueManager.show_dialogue_balloon_scene("res://scenes/ui/dialogue_balloon.tscn", dialogue_resource, "", [self])
 
 
 func _iso_to_screen(grid_position: Vector2) -> Vector2:
