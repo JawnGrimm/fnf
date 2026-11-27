@@ -19,6 +19,16 @@ Do not pin the project to a single 4.x patch. Develop against Godot 4.7 now; whe
 - Repository integration issue found: the original TileSet and goblin SpriteFrames referenced paths outside their actual `assets/MedievalTownKit/` location. Those resource paths have been adjusted to the current repo layout. The optional torch-light texture is absent from this repository copy; the helper now checks for it and warns instead of loading a missing path.
 - Verdict: **Primary world-art source.** Use what is already present. Validate resource imports and sorting in Godot before expanding the settlement. Do not add another environment pack yet.
 
+## Already present: Gridwright Isometric Fantasy Villagers — Free Sample
+
+- Repository path: `assets/Gridwright Isometric Fantasy Villagers - Free Sample/`
+- Publisher/source: https://gridwright.store/library/isometric-fantasy-villagers-pixel-art-npcs-8-directions
+- Edition: **Free Sample — 3 of 18 villagers**: Farmer, Town guard, and Innkeeper. Includes eight-direction idle (4 frames), walk (8 frames), and profession animation (6 frames) for each, at 1x/2x/3x, plus sprite sheets, per-character JSON metadata, and shadow art.
+- Integration: settlement NPCs use the 1x individual idle PNG frames at 64 × 64 px, eight directions, 6 fps. Metadata foot anchor is (32, 46); the AnimatedSprite2D offset aligns that anchor with the NPC's logical ground position. Mara uses Innkeeper, Old Jory uses Town guard, and Sister Ansel uses Farmer. Residents turn toward the player using the matching directional idle.
+- License: commercial and personal use and modification permitted; credit required as **“Art by Gridwright”** with a link to https://gridwrightstudio.itch.io. Do not resell, redistribute, or repackage the assets; no AI training or NFTs. Retain `LICENSE.txt`.
+- Attribution must appear in the game's credits or store page before release.
+- Verdict: **Approved for settlement NPC prototype.** Verify import, sprite scale, anchor, and facing in Godot before treating the character scale as final.
+
 ## Candidate Godot addons
 
 ### Dialogue Manager — Nathan Hoad
