@@ -17,7 +17,9 @@ The settlement prototype uses the Medieval Town Kit Free Sampler's Godot TileSet
 
 The prototype fills a 21×21 test area, adds sparse dirt variation, and connects a two-cell-wide cobbled road along one isometric grid axis at rows 13–14. The road is kept clear of the inn footprint. The supplied terrain metadata chooses the cobble edge and corner variants.
 
-The placeholder polygon inn has been replaced with the sampler timber house: buildings atlas source ID `1`, atlas cell `(6, 0)`, custom piece `bld_house2`, footprint metadata `2`. It is placed at logical cell `(7, 6)` on the `Buildings` TileMapLayer. The movement blocker still protects the same footprint. Actors are currently drawn above the building layer; full per-actor/building Y-sorting is a later presentation pass.
+The placeholder polygon inn has been replaced with the sampler timber house: buildings atlas source ID `1`, atlas cell `(6, 0)`, custom piece `bld_house2`, footprint metadata `2`. It is placed at logical cell `(7, 6)` on the `Buildings` TileMapLayer. A goblin hut (`bld_goblin_hut2`, source `1`, atlas cell `(0, 0)`) now sits at `(14, 5)` with its own movement-blocking footprint.
+
+A `Props` TileMapLayer now places sampler props from atlas source `3`: barrels, crate, signpost, lamp post, torch post, barricade, well, and pine tree. Actor rendering is still a placeholder pass drawn above the tile layers; full per-actor/prop/building Y-sorting and individual prop collision are follow-up work.
 
 ## Coordinate convention
 
