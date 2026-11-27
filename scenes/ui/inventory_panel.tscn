@@ -65,6 +65,7 @@ layout_mode = 2
 script = ExtResource("2_model")
 id = "player_inventory"
 config = SubResource("InventoryConfig")
+quantity_selector_path = NodePath("../../../QuantitySelector")
 
 [node name="InventoryMargin" type="MarginContainer" parent="Margin/VBox/PlayerInventory"]
 layout_mode = 2
@@ -99,4 +100,3 @@ autowrap_mode = 3
 
 [node name="QuantitySelector" parent="." instance=ExtResource("4_quantity")]
 visible = false
-groups = ["QuantitySelector"]
