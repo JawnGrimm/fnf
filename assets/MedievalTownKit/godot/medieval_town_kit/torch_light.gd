@@ -15,7 +15,7 @@ var _t := 0.0
 
 func _ready() -> void:
 	if texture == null:
-		var light_texture_path := "res://addons/MedievalTownKit/fx/lights/light_iso_192x96.png"
+		var light_texture_path := "res://assets/MedievalTownKit/fx/lights/light_iso_192x96.png"
 		if ResourceLoader.exists(light_texture_path):
 			texture = load(light_texture_path)
 		else:
