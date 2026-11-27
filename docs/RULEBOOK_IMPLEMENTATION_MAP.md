@@ -1,0 +1,107 @@
+# Rulebook Implementation Map — v0.2
+
+**Authority:** `docs/Faith and Frontier_The Mythic Americas Rulebook v 0_2.txt`
+**Rulebook version:** v0.2 (repository copy)
+**Status:** Initial extraction for digital implementation. This is a transcription/organization aid, not a replacement for the rulebook. Resolve the open questions below before treating disputed mechanics as code requirements.
+
+## Core resolution
+
+### Skill checks
+
+- The four attributes are Strength, Agility, Wits, and Empathy (ratings 1–5).
+- The twelve skills are Force, Melee, Stamina, Marksmanship, Mobility, Stealth, Crafting, Observation, Survival, Healing, Insight, and Persuasion (ratings 0–5).
+- A skill roll's pool is its linked attribute rating + skill rating.
+- Dice should retain their source category: attribute/base dice, skill dice, and gear dice. The rulebook says different colors are useful because pushing consequences distinguish them.
+- A six is a success. One success achieves the goal; extra successes can produce additional effects, and each extra success increases combat damage by one.
+- Modifiers add or remove dice from the pool. Advantage/disadvantage cancel one-for-one where both apply.
+- A character may spend up to 3 WP before a standard roll, gaining +1 base die per WP.
+- A skill roll may be pushed once. Reroll any dice not showing 1; a base-die 1 is a bane and cannot be rerolled. The pushed result replaces the original result.
+- Passive/unaware rolls cannot be pushed. A non-combat action generally gets one attempt; after failure/push, circumstances must change or another approach/person must be used.
+
+### Push consequences and resources
+
+The rulebook's push section specifies:
+- Each push gives the GM one Doom Point.
+- For each bane on attribute/base dice, the character suffers damage (Strength/Agility roll) or stress (Wits/Empathy roll).
+- It separately describes direct damage to the rolled attribute for each bane on attribute dice only.
+- A bane on a gear die reduces that gear's bonus by one step.
+- Each point of attribute damage from pushing generates one WP.
+- Maximum stored WP equals current Wits.
+
+**Important:** Do not collapse these into a generic "one condition per push" rule. The text also contains a Conditions section that describes gaining a chosen physical/mental condition when pushing. See Open rules questions.
+
+### Gear and artifact dice
+
+- Carry limit: twice Strength in regular-item units. Heavy items count as multiple units; light items as fractions.
+- A backpack adds another carry-limit's worth of capacity but applies –2 to Mobility rolls.
+- Consumables may be tracked by Supply ratings. A supply roll rolls D6 equal to the current rating (maximum six dice); each 1 reduces the rating by one; zero means depleted. The interval is consumable-specific.
+- Artifact dice: D8 Mighty, D10 Epic, D12 Legendary. Results of 6+ are successes; 10+ count as two successes. Artifact dice are not lost through wear, but the item is unusable if its gear bonus reaches zero.
+
+### Character state
+
+- Four attributes: Strength, Agility, Wits, Empathy.
+- Starting Health = ceil((Strength + Agility) / 2) + 1.
+- Starting Resolve = ceil((Wits + Empathy) / 2) + 1.
+- Origins: Colonist, Native, Maroon. Classes: Soldier, Spy, Leader, Healer, Scout.
+- The rulebook also defines six conditions: physical (Exhausted, Battered, Wounded) and mental (Angry, Scared, Disheartened).
+- Each physical condition imposes –1 on Strength/Agility skill rolls; each mental condition imposes –1 on Wits/Empathy skill rolls.
+- Four conditions of one type break a character; the rulebook also describes Health/Resolve reaching zero and any attribute reaching zero as break conditions under its different damage-system descriptions.
+- Critical injuries are separate physical and mental tables; some have time limits, lethal effects, and healing times.
+
+### Combat
+
+- Combat is zone-based. A zone may be a room, corridor, or outdoor area; typical upper scale is about 25 m.
+- Zone features include Cluttered, Dimly Lit, and Cramped. Borders can be open or blocked; blocked borders generally block line of sight.
+- Range bands: Engaged, Short, Medium, Long, Extreme.
+- Combat rounds are approximately 5–10 seconds.
+- Initiative is drawn once at combat start from cards 1–10; low number acts first. A d10 roll is an explicit online substitute. Fully surprising attackers may choose any initiative.
+- On a turn: one slow + one fast action, or two fast actions. Free actions do not consume these actions and are limited to the character's turn. Helping costs an action of the same speed and can happen out of turn.
+- Moving one adjacent zone, or between Short and Engaged range in the same zone, costs a fast action. Cluttered-zone entry requires Mobility. Crawling is slow; in Cramped zones crawling is the only movement.
+- Leaving Engaged range from an active enemy without a barrier requires a Mobility retreat roll. Failure still moves the character but grants the enemy an immediate free close-combat attack that cannot be blocked.
+- Close attacks use Melee at Engaged range. A success deals weapon base damage; each extra success adds one damage.
+- Ranged attacks use Marksmanship (thrown weapons use Mobility); drawing is fast and firing is slow. Range and target conditions modify the pool. Aimed fire costs a fast action and gives +2.
+- Armor, cover, critical injuries, and other hazards have dedicated rulebook procedures and must be implemented as separate, testable mechanics.
+
+### Magic
+
+- Disciplines in the rulebook include Awareness, Shapeshifting, Blood Magic, Death Magic, Elementalism, and Symbolism; General Spells are available across disciplines. Confirm the complete discipline taxonomy against the full source before making a closed enum.
+- Spell ranks are 1–3. A caster may cast at or below their discipline rank; casting one rank above is chance casting and automatically causes a random mishap; two or more ranks above is not allowed.
+- Most spells are slow actions in combat; power words are fast; rituals take longer.
+- Spellcasting pool: Wits + rank in the relevant magic discipline.
+- The spellcasting section specifies flat base WP costs of 1/2/3 for ranks 1/2/3. A six succeeds; each extra success beyond the first raises Power Level by one.
+- Additional WP can be spent for +1 die each. Pushing a spell can trigger a D12 magic mishap for each bane on base dice, with a described option to vent mishaps into the GM's tension pool.
+- Chance casting and pushed spell mishaps must remain distinct rules paths.
+
+### Travel and survival
+
+- Travel maps use 10 km hexes.
+- A day typically has four shifts (morning, day, evening, night); a shift is 5–10 hours in the core rules, not a fixed six hours.
+- Each traveler chooses one task per shift. Marching can be combined with one character keeping watch. Tasks include driving, gathering, keeping watch, hunting, fishing, making camp, cooking, resting, and sleeping.
+- Marching: normally two hexes per shift on roads/open terrain; one hex off-road in other terrain. Heavy weather can require Stamina checks; night off-road travel requires Survival; off-road navigation into a new hex requires a Survival roll.
+- Forced marching can use a third shift with Stamina checks; a fourth shift adds a –2 modifier.
+- Foraging and hunting consume a shift and use Survival with terrain modifiers; repeated attempts in the same hex impose cumulative penalties as specified in the rulebook.
+- Weather changes by shift using D6; heavy rain/snow affects visibility, ranged attacks, marching, and driving.
+- Supply ratings represent consumables without unit-by-unit tracking. Depletion occurs on supply-roll banes (1s).
+- Rest, sleep, disease, cold, hypothermia, and camp security have additional procedures; implement only the slice-required subset first.
+
+## Open rules questions before simulation code
+
+1. **Damage model:** The rulebook includes Health/Resolve, attribute damage, and conditions. It describes break thresholds for all three, but does not clearly state whether these are simultaneous tracks or alternative YZE damage variants for F&F. Confirm the intended single player-facing model.
+2. **Push condition interaction:** The push section gives damage/stress and attribute damage consequences; the Conditions section says pushing grants a chosen physical/mental condition. Confirm whether conditions are additional to, or replace, those push consequences.
+3. **WP accounting:** Confirm exactly which attribute dice generate WP and whether the cap is checked before or after WP gained from a push. The push section ties WP to attribute damage.
+4. **Magic taxonomy:** The visible discipline chapters are Awareness, Shapeshifting, Blood Magic, Death Magic, Elementalism, and Symbolism, plus General Spells. Confirm whether there is a seventh discipline elsewhere or whether the earlier technical draft's seven-discipline assumption is wrong.
+5. **Spell mishap rules:** The spellcasting addendum says pushed spell base-die banes cause D12 mishaps instead of standard attribute damage, and mentions venting to a GM tension pool. Confirm how this interacts with the general Doom Point pool and the Conditions rules.
+6. **Terminology:** The rulebook uses both Doom Points and a “DM's Tension Pool” in the magic mishap text. Confirm whether these are separate resources.
+7. **Health/Resolve vs attribute damage:** Some spell descriptions refer to Health/Resolve “or attribute points, if using the dice pool system.” This suggests multiple damage implementations may be present in the source. Identify which one F&F v0.2 intends.
+8. **Travel clock:** Implement shift as a configurable campaign-time unit within the stated 5–10 hour range; do not hardcode six hours without a design decision.
+
+## Digital implementation order
+
+1. Build a dice result model that preserves die categories and individual face values.
+2. Add attribute/skill/gear pools, modifiers, advantage cancellation, and deterministic seeded rolls.
+3. Implement push as a distinct second roll with bane restrictions and a structured consequence result; keep unresolved damage/condition choices configurable until clarified.
+4. Implement character state and derivations with separate value objects for Health, Resolve, attributes, conditions, and injuries.
+5. Implement combat as a zone/action/initiative state machine.
+6. Implement spellcasting after the push/mishap interaction is resolved.
+7. Implement travel shifts, tasks, weather, supply rolls, and recovery as deterministic simulation systems.
+8. Add rulebook-page/source references and tests for each implemented rule.
