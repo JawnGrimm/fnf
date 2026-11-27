@@ -45,11 +45,22 @@ var buildings: Array[Dictionary] = [
 @onready var dialogue_label: Label = $HUD/Dialogue
 
 func _ready() -> void:
+	_add_key_binding("move_up", KEY_W)
+	_add_key_binding("move_down", KEY_S)
+	_add_key_binding("move_left", KEY_A)
+	_add_key_binding("move_right", KEY_D)
 	camera.make_current()
 	camera.position = _iso_to_screen(player_grid)
 	hint_label.text = "WASD / ARROWS  Move     E  Talk     ESC  Close dialogue"
 	dialogue_label.visible = false
 	queue_redraw()
+
+func _add_key_binding(action_name: StringName, key: Key) -> void:
+	if not InputMap.has_action(action_name):
+		InputMap.add_action(action_name)
+	var event := InputEventKey.new()
+	event.physical_keycode = key
+	InputMap.action_add_event(action_name, event)
 
 func _process(delta: float) -> void:
 	_update_movement(delta)
@@ -59,7 +70,7 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 func _update_movement(delta: float) -> void:
-	var screen_input := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	var screen_input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	if screen_input.length_squared() > 0.0:
 		# Convert screen-space cardinal input into the two isometric grid axes.
 		var grid_direction := Vector2(
