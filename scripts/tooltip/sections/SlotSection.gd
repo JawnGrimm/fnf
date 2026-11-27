@@ -6,7 +6,7 @@ var label_path = "res://scripts/tooltip/sections/labels/SlotSectionLabel.tscn"
 func applies_to(item: Item) -> bool:
 	return item.base.slot_type != ItemBase.SlotType.NONE
 
-func append(item: Item, tooltip: ItemTooltip) -> void:
+func append(item: Item, tooltip) -> void:
 	var text = ""
 	match item.base.slot_type:
 		ItemBase.SlotType.HEAD:
