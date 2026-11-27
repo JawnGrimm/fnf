@@ -1,6 +1,6 @@
 # Settlement TileMap Milestone
 
-The settlement prototype now uses the Medieval Town Kit Free Sampler's Godot TileSet for its ground instead of drawing placeholder diamonds in GDScript.
+The settlement prototype uses the Medieval Town Kit Free Sampler's Godot TileSet for its ground.
 
 ## Current implementation
 
@@ -9,11 +9,13 @@ The settlement prototype now uses the Medieval Town Kit Free Sampler's Godot Til
 - TileSet: `assets/MedievalTownKit/godot/medieval_town_kit/medieval_town_tileset.tres`
 - Floor atlas source ID: `0`
 - Ground cell size: `96×48` isometric
-- Grass tile atlas coordinate: `(1, 0)`
-- Dirt tile atlas coordinate: `(0, 0)`
+- Atlas coordinates verified from the sampler resource:
+  - Cobble base tile: `(0, 0)`
+  - Dirt: `(1, 0)`
+  - Grass: `(2, 0)`
 - Cobblestone terrain: terrain set `0`, terrain `1`
 
-The prototype fills a 21×21 test area, adds deterministic dirt variation, and connects a three-cell-wide cobbled road along the settlement's central isometric axis. The terrain metadata in the supplied TileSet chooses the cobble edge and corner variants.
+The prototype fills a 21×21 test area, adds sparse dirt variation, and connects a two-cell-wide cobbled road along one isometric grid axis at rows 13–14. The road is kept clear of the temporary inn footprint. The supplied terrain metadata chooses the cobble edge and corner variants.
 
 ## Coordinate convention
 
@@ -30,9 +32,9 @@ This is intended to align actor feet with the sampler's 96×48 isometric cells. 
 
 Open the project in Godot 4.7 and run the settlement from the main menu. Check:
 
-1. Grass and cobblestone render at the same logical scale.
-2. The road autotiles without gaps or incorrect edge pieces.
+1. The ground is predominantly grass, with only sparse dirt patches.
+2. The cobbled road is continuous, two cells wide, and no longer crosses the inn.
 3. The player and NPC feet align with tile centers.
 4. Camera follow and dialogue still work.
 
-This is a first TileMap integration checkpoint, not yet a complete collision or building-placement pass. The existing placeholder building and actors remain temporary.
+This is a correction to the first TileMap checkpoint, not yet a complete collision or building-placement pass. The existing placeholder building and actors remain temporary.
