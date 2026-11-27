@@ -43,6 +43,7 @@ var npcs: Array[Dictionary] = [
 @onready var ground: TileMapLayer = $Ground
 @onready var building_layer: TileMapLayer = $Buildings
 @onready var props_layer: TileMapLayer = $Props
+@onready var player_sprite: AnimatedSprite2D = $PlayerSprite
 @onready var camera: Camera2D = $Camera2D
 @onready var hint_label: Label = $HUD/Hint
 @onready var dialogue_label: Label = $HUD/Dialogue
@@ -60,6 +61,8 @@ func _ready() -> void:
 	_build_buildings()
 	_build_props()
 	camera.make_current()
+	player_sprite.position = _iso_to_screen(player_grid)
+	player_sprite.play("idle_S")
 	camera.position = _iso_to_screen(player_grid)
 	hint_label.text = "WASD / ARROWS  Move     E  Talk     ESC  Close dialogue"
 	dialogue_label.visible = false
@@ -113,6 +116,7 @@ func _process(delta: float) -> void:
 	_update_movement(delta)
 	_update_interaction()
 	var target := _iso_to_screen(player_grid)
+	player_sprite.position = target
 	camera.position = camera.position.lerp(target, 1.0 - exp(-8.0 * delta))
 	queue_redraw()
 
@@ -129,6 +133,28 @@ func _update_movement(delta: float) -> void:
 		candidate.y = clampf(candidate.y, MAP_MIN, MAP_MAX)
 		if not _is_blocked(candidate):
 			player_grid = candidate
+		_set_player_animation("walk_" + _direction_from_input(screen_input))
+	else:
+		_set_player_animation("idle_" + facing_direction)
+
+var facing_direction := "S"
+
+func _direction_from_input(direction: Vector2) -> String:
+	if absf(direction.x) > absf(direction.y) * 2.0:
+		return "E" if direction.x > 0.0 else "W"
+	if absf(direction.y) > absf(direction.x) * 2.0:
+		return "S" if direction.y > 0.0 else "N"
+	if direction.y < 0.0:
+		return "NE" if direction.x > 0.0 else "NW"
+	return "SE" if direction.x > 0.0 else "SW"
+
+func _set_player_animation(animation_name: String) -> void:
+	if animation_name.begins_with("walk_"):
+		facing_direction = animation_name.trim_prefix("walk_")
+	elif animation_name.begins_with("idle_"):
+		facing_direction = animation_name.trim_prefix("idle_")
+	if player_sprite.animation != StringName(animation_name):
+		player_sprite.play(animation_name)
 
 func _is_blocked(grid_position: Vector2) -> bool:
 	var inn_footprint := Rect2(Vector2(7.05, 5.9), Vector2(2.9, 2.0))
@@ -175,12 +201,6 @@ func _draw() -> void:
 			"data": npc
 		})
 
-	draw_queue.append({
-		"sort_y": _iso_to_screen(player_grid).y,
-		"kind": "player",
-		"data": {}
-	})
-
 	draw_queue.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		return float(a["sort_y"]) < float(b["sort_y"])
 	)
@@ -189,8 +209,6 @@ func _draw() -> void:
 		match item["kind"]:
 			"npc":
 				_draw_actor(item["data"]["grid"], item["data"]["color"], false)
-			"player":
-				_draw_actor(player_grid, Color("#c5a56a"), true)
 
 func _draw_actor(grid_position: Vector2, body_color: Color, is_player: bool) -> void:
 	var foot := _iso_to_screen(grid_position)
