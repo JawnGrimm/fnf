@@ -1,11 +1,10 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/presentation/inventory_panel.gd" id="1_panel"]
 [ext_resource type="Script" path="res://scripts/inventory/InventoryModel.gd" id="2_model"]
 [ext_resource type="Script" path="res://scripts/inventory/InventoryView.gd" id="3_view"]
 [ext_resource type="PackedScene" path="res://scenes/quantity_selector.tscn" id="4_quantity"]
 [ext_resource type="Script" path="res://scripts/inventory/InventoryConfig.gd" id="5_config"]
-[ext_resource type="PackedScene" path="res://scenes/ui/equipment_panel.tscn" id="6_equipment"]
 
 [sub_resource type="Resource" id="InventoryConfig"]
 resource_name = "F&F Player Inventory"
@@ -22,9 +21,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -350.0
+offset_left = -430.0
 offset_top = -205.0
-offset_right = 110.0
+offset_right = -10.0
 offset_bottom = 205.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -102,4 +101,3 @@ autowrap_mode = 3
 [node name="QuantitySelector" parent="." instance=ExtResource("4_quantity")]
 visible = false
 
-[node name="EquipmentPanel" parent="." instance=ExtResource("6_equipment")]
