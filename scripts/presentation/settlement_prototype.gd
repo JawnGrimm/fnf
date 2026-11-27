@@ -5,6 +5,9 @@ const TILE_HALF_HEIGHT := 24.0
 const MAP_MIN := 1.0
 const MAP_MAX := 19.0
 const MOVE_SPEED := 2.8
+const FLOOR_SOURCE_ID := 0
+const GRASS_ATLAS := Vector2i(1, 0)
+const DIRT_ATLAS := Vector2i(0, 0)
 
 var player_grid := Vector2(10.0, 11.0)
 var interact_was_down := false
@@ -40,6 +43,7 @@ var buildings: Array[Dictionary] = [
 	}
 ]
 
+@onready var ground: TileMapLayer = $Ground
 @onready var camera: Camera2D = $Camera2D
 @onready var hint_label: Label = $HUD/Hint
 @onready var dialogue_label: Label = $HUD/Dialogue
@@ -53,11 +57,36 @@ func _ready() -> void:
 	_add_key_binding("move_down", KEY_DOWN)
 	_add_key_binding("move_left", KEY_LEFT)
 	_add_key_binding("move_right", KEY_RIGHT)
+	_build_ground()
 	camera.make_current()
 	camera.position = _iso_to_screen(player_grid)
 	hint_label.text = "WASD / ARROWS  Move     E  Talk     ESC  Close dialogue"
 	dialogue_label.visible = false
 	queue_redraw()
+
+func _build_ground() -> void:
+	# The sampler TileSet uses 96x48 isometric cells and a 96x96 floor atlas.
+	# Fill the playable area with the sampler's plain grass tile first.
+	for x in range(0, 21):
+		for y in range(0, 21):
+			ground.set_cell(Vector2i(x, y), FLOOR_SOURCE_ID, GRASS_ATLAS)
+
+	# A few deterministic bare-earth patches break up the uniform grass.
+	for x in range(0, 21):
+		for y in range(0, 21):
+			if (x * 7 + y * 11) % 37 == 0:
+				ground.set_cell(Vector2i(x, y), FLOOR_SOURCE_ID, DIRT_ATLAS)
+
+	# The road follows the settlement's long isometric axis. The sampler's
+	# terrain metadata selects the correct cobble edge/corner atlas variants.
+	var road_cells: Array[Vector2i] = []
+	for step in range(0, 21):
+		for offset in range(-1, 2):
+			var cell := Vector2i(step + offset, step - offset)
+			if cell.x >= 0 and cell.x <= 20 and cell.y >= 0 and cell.y <= 20:
+				road_cells.append(cell)
+	ground.set_cells_terrain_connect(road_cells, 0, 1, true)
+
 
 func _add_key_binding(action_name: StringName, key: Key) -> void:
 	if not InputMap.has_action(action_name):
@@ -122,7 +151,6 @@ func _iso_to_screen(grid_position: Vector2) -> Vector2:
 	)
 
 func _draw() -> void:
-	_draw_ground()
 	var draw_queue: Array[Dictionary] = []
 
 	for building in buildings:
@@ -158,27 +186,6 @@ func _draw() -> void:
 				_draw_actor(item["data"]["grid"], item["data"]["color"], false)
 			"player":
 				_draw_actor(player_grid, Color("#c5a56a"), true)
-
-func _draw_ground() -> void:
-	for x in range(0, 21):
-		for y in range(0, 21):
-			var center := _iso_to_screen(Vector2(x, y))
-			var diamond := PackedVector2Array([
-				center + Vector2(0.0, -TILE_HALF_HEIGHT),
-				center + Vector2(TILE_HALF_WIDTH, 0.0),
-				center + Vector2(0.0, TILE_HALF_HEIGHT),
-				center + Vector2(-TILE_HALF_WIDTH, 0.0)
-			])
-			var shade := (x * 7 + y * 11) % 5
-			var ground_color := Color("#555448")
-			if shade == 0:
-				ground_color = Color("#5b594b")
-			elif shade == 1:
-				ground_color = Color("#514f44")
-			draw_colored_polygon(diamond, ground_color)
-			draw_polyline(PackedVector2Array([
-				diamond[0], diamond[1], diamond[2], diamond[3], diamond[0]
-			]), Color("#6c6957"), 1.0, true)
 
 func _draw_building(building: Dictionary) -> void:
 	var origin: Vector2 = building["grid"]
