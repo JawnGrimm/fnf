@@ -17,6 +17,8 @@ const DIRT_ATLAS := Vector2i(1, 0)
 
 var player_grid := Vector2(10.0, 11.0)
 var active_dialogue_balloon: Node
+var player_health := 10
+const PLAYER_MAX_HEALTH := 10
 
 var npcs: Array[Dictionary] = [
 	{
@@ -49,6 +51,7 @@ var npcs: Array[Dictionary] = [
 @onready var camera: Camera2D = $Camera2D
 @onready var hint_label: Label = $HUD/Hint
 @onready var dialogue_label: Label = $HUD/Dialogue
+@onready var inventory_panel: Control = $HUD/InventoryPanel
 
 func _ready() -> void:
 	_add_key_binding("move_up", KEY_W)
@@ -60,6 +63,7 @@ func _ready() -> void:
 	_add_key_binding("move_left", KEY_LEFT)
 	_add_key_binding("move_right", KEY_RIGHT)
 	_add_key_binding("interact", KEY_E)
+	_add_key_binding("inventory", KEY_I)
 	_build_ground()
 	_build_buildings()
 	_build_props()
@@ -68,7 +72,7 @@ func _ready() -> void:
 	player_sprite.position = _iso_to_screen(player_grid)
 	player_sprite.play("idle_S")
 	camera.position = _iso_to_screen(player_grid)
-	hint_label.text = "WASD / ARROWS  Move     E  Talk     ENTER / CLICK  Continue"
+	hint_label.text = "WASD / ARROWS  Move     E  Talk     I  Inventory     ENTER / CLICK  Continue"
 	dialogue_label.visible = false
 	queue_redraw()
 
@@ -153,8 +157,11 @@ func _add_key_binding(action_name: StringName, key: Key) -> void:
 func _process(delta: float) -> void:
 	if not is_instance_valid(active_dialogue_balloon):
 		active_dialogue_balloon = null
-		_update_movement(delta)
-		_update_interaction()
+		if Input.is_action_just_pressed("inventory"):
+			inventory_panel.visible = not inventory_panel.visible
+		if not inventory_panel.visible:
+			_update_movement(delta)
+			_update_interaction()
 	_update_npc_facing()
 	var target := _iso_to_screen(player_grid)
 	player_sprite.position = target
@@ -295,3 +302,9 @@ func _update_npc_facing() -> void:
 		var animation_name: String = "idle_" + direction
 		if sprite.animation != StringName(animation_name):
 			sprite.play(animation_name)
+
+
+func apply_healing(amount: int) -> int:
+	var previous_health := player_health
+	player_health = mini(PLAYER_MAX_HEALTH, player_health + max(0, amount))
+	return player_health - previous_health
