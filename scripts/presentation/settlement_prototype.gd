@@ -19,6 +19,12 @@ var player_grid := Vector2(10.0, 11.0)
 var active_dialogue_balloon: Node
 var player_health := 6
 var player_max_health := 10
+var dummy_grid := Vector2(12.0, 11.0)
+var dummy_health := 20
+var dummy_max_health := 20
+var player_attack_cooldown := 0.0
+var dummy_attack_cooldown := 0.0
+var combat_message := "F: Attack training dummy"
 
 var npcs: Array[Dictionary] = [
 	{
@@ -52,6 +58,7 @@ var npcs: Array[Dictionary] = [
 @onready var hint_label: Label = $HUD/Hint
 @onready var dialogue_label: Label = $HUD/Dialogue
 @onready var inventory_panel: Control = $HUD/InventoryPanel
+@onready var combat_label: Label = $HUD/CombatStatus
 
 func _ready() -> void:
 	_add_key_binding("move_up", KEY_W)
@@ -64,6 +71,7 @@ func _ready() -> void:
 	_add_key_binding("move_right", KEY_RIGHT)
 	_add_key_binding("interact", KEY_E)
 	_add_key_binding("inventory", KEY_I)
+	_add_key_binding("attack", KEY_F)
 	_build_ground()
 	_build_buildings()
 	_build_props()
@@ -74,7 +82,9 @@ func _ready() -> void:
 	camera.position = _iso_to_screen(player_grid)
 	hint_label.text = "WASD / ARROWS  Move     E  Talk     I  Inventory     ENTER / CLICK  Continue"
 	dialogue_label.visible = false
+	_refresh_combat_status()
 	queue_redraw()
+
 
 func _build_ground() -> void:
 	# Fill the 21x21 test area with the actual sampler grass tile.
@@ -163,10 +173,61 @@ func _process(delta: float) -> void:
 			_update_movement(delta)
 			_update_interaction()
 	_update_npc_facing()
+	if not inventory_panel.visible and not is_instance_valid(active_dialogue_balloon):
+		_update_combat(delta)
 	var target := _iso_to_screen(player_grid)
 	player_sprite.position = target
 	camera.position = camera.position.lerp(target, 1.0 - exp(-8.0 * delta))
 	queue_redraw()
+
+
+func _update_combat(delta: float) -> void:
+	player_attack_cooldown = maxf(0.0, player_attack_cooldown - delta)
+	dummy_attack_cooldown = maxf(0.0, dummy_attack_cooldown - delta)
+	var distance := player_grid.distance_to(dummy_grid)
+	if Input.is_action_just_pressed("attack"):
+		if dummy_health <= 0:
+			combat_message = "Training dummy defeated!"
+		elif distance > 1.55:
+			combat_message = "Move closer to attack."
+		elif player_attack_cooldown <= 0.0:
+			_attack_dummy()
+	if dummy_health > 0 and distance <= 1.65 and dummy_attack_cooldown <= 0.0:
+		_dummy_strikes_player()
+	_refresh_combat_status()
+
+func _attack_dummy() -> void:
+	player_attack_cooldown = 0.65
+	var equipment: EquipmentModel = InventorySystem.get_equipment()
+	var damage_range := Vector2i(1, 2)
+	if equipment and equipment.has_method("get_weapon_damage_range"):
+		damage_range = equipment.get_weapon_damage_range()
+	var damage := randi_range(damage_range.x, damage_range.y)
+	dummy_health = maxi(0, dummy_health - damage)
+	combat_message = "You hit the dummy for %d damage. Dummy: %d/%d" % [damage, dummy_health, dummy_max_health]
+	queue_redraw()
+
+func _dummy_strikes_player() -> void:
+	dummy_attack_cooldown = 1.8
+	var equipment: EquipmentModel = InventorySystem.get_equipment()
+	var armor := equipment.get_total_armor() if equipment and equipment.has_method("get_total_armor") else 0
+	var damage := maxi(0, 2 - armor)
+	player_health = maxi(0, player_health - damage)
+	combat_message = "Dummy hits for %d (%d armor). Health: %d/%d" % [damage, armor, player_health, player_max_health]
+	if player_health <= 0:
+		combat_message += " — You are down!"
+
+func _refresh_combat_status() -> void:
+	if is_instance_valid(combat_label):
+		combat_label.text = "HP %d/%d  •  %s" % [player_health, player_max_health, combat_message]
+
+func _draw() -> void:
+	var center := _iso_to_screen(dummy_grid)
+	draw_rect(Rect2(center + Vector2(-15, -34), Vector2(30, 34)), Color(0.30, 0.19, 0.12), true)
+	draw_circle(center + Vector2(0, -37), 13.0, Color(0.56, 0.38, 0.22))
+	draw_rect(Rect2(center + Vector2(-20, -60), Vector2(40, 5)), Color(0.12, 0.08, 0.07), true)
+	var ratio := float(dummy_health) / float(dummy_max_health)
+	draw_rect(Rect2(center + Vector2(-19, -59), Vector2(38.0 * ratio, 3)), Color(0.72, 0.20, 0.16), true)
 
 func _update_movement(delta: float) -> void:
 	var screen_input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
