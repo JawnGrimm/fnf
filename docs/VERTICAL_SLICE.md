@@ -14,6 +14,15 @@ Prove the complete F&F experience in a small, polished, replayable slice before 
 6. **Wilderness leg:** a short journey with at least one travel task and a meaningful supply/rest decision.
 7. **Persistence:** save, quit/reload, and verify the world and party state are restored.
 
+## Current progress (2026-11-27)
+
+- **Visual standard documented:** 96 × 48 px, 2:1 isometric source grid; foot-origin sorting; nearest-neighbor; muted frontier dark-fantasy direction. See VISUAL_PIPELINE.md.
+- **Engine target:** Godot 4.7.2 stable, Standard/GDScript. The project configuration already declares Godot 4.7.
+- **Prototype scaffold committed:** main menu can enter a small procedural settlement scene; the scene includes keyboard movement, a follow camera, three interactable placeholder NPCs, one placeholder building, and Y-position draw ordering.
+- **Not yet verified in Godot:** no editor import, runtime launch, or automated test has been run in this environment. The current settlement art is procedural placeholder geometry, not production pixel art.
+- **Asset/addon review documented:** see ADDON_EVALUATION.md. No third-party asset pack or addon has been imported.
+- **Rules integration is blocked on source validation:** the F&F character record is available, but a complete current rulebook was not located in the project files searched. Do not treat the technical draft or isolated character-sheet examples as authoritative rules.
+
 ## Definition of done
 
 - A new player can start, understand the immediate objective, complete the slice, and reach a clear outcome.
@@ -37,3 +46,10 @@ Prove the complete F&F experience in a small, polished, replayable slice before 
 - M3: dice/character rules integrated with one tactical encounter.
 - M4: wilderness travel and survival choices.
 - M5: save/load, test pass, and slice polish.
+
+## Immediate next actions
+
+1. Open the project in Godot 4.7.2 and resolve any parse/import/runtime errors in the settlement prototype.
+2. Run the visual acceptance test with the Mekai free sample before purchasing or importing a larger pack.
+3. Prototype Dialogue Manager and Quest System in isolation; evaluate inventory UI separately.
+4. Locate/provide the current F&F rulebook and reconcile the technical design draft against it before implementing dice, character, combat, magic, or travel mechanics.
