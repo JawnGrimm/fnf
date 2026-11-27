@@ -1,7 +1,7 @@
 ~ start
 Mara Venn: You look road-worn. Sit if you mean to stay, stand if you mean to leave. Either way, don't waste the daylight.
 
-- "What's happened on the eastern road?"
+- "What's happened on the eastern road?" [if can_accept_tracks_quest()]
 	Mara Venn: The last two parties came back light on provisions and heavy on silence. A cart lies abandoned in the mud, and tracks turn off the old stones.
 	Mara Venn: I need someone to find out what happened and bring back the missing supplies. The road is dangerous; I won't dress that up.
 	- "I'll look into it."
