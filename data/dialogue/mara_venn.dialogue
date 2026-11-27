@@ -1,0 +1,21 @@
+~ start
+Mara Venn: You look road-worn. Sit if you mean to stay, stand if you mean to leave. Either way, don't waste the daylight.
+
+- "What's happened on the eastern road?"
+	Mara Venn: The last two parties came back light on provisions and heavy on silence. No clear account. Just a cart left in the mud and tracks that turned off the old stones.
+	Mara Venn: If you go that way, carry water enough for the return. The land does not care how brave you are.
+	=> start
+
+- "Can you use another pair of hands?"
+	Mara Venn: There is always work. Wood to split, stores to count, a roof that complains whenever the wind comes down from the Spine.
+	Mara Venn: I pay in meals and what coin I can spare. I won't promise more than I have.
+	=> start
+
+- "What do you know about this place?"
+	Mara Venn: A settlement is a promise people make to one another. Keep the well clean. Keep the lamps lit. Share what can be spared. That's how we last another night.
+	Mara Venn: Don't mistake a warm room for a safe world, though.
+	=> start
+
+- "I'll let you get back to it."
+	Mara Venn: Sensible. Keep your water close, and if you hear the night go quiet, don't be the fool who goes looking for the reason.
+	=> END
