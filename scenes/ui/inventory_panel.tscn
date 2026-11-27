@@ -1,13 +1,14 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/presentation/inventory_panel.gd" id="1_panel"]
 [ext_resource type="Script" path="res://scripts/inventory/InventoryModel.gd" id="2_model"]
 [ext_resource type="Script" path="res://scripts/inventory/InventoryView.gd" id="3_view"]
 [ext_resource type="PackedScene" path="res://scenes/quantity_selector.tscn" id="4_quantity"]
+[ext_resource type="Script" path="res://scripts/inventory/InventoryConfig.gd" id="5_config"]
 
 [sub_resource type="Resource" id="InventoryConfig"]
 resource_name = "F&F Player Inventory"
-script = ExtResource("2_model")
+script = ExtResource("5_config")
 slots = 20
 autoload = true
 interactable = true
