@@ -5,7 +5,7 @@ The settlement prototype uses the Medieval Town Kit Free Sampler's Godot TileSet
 ## Current implementation
 
 - Scene: `scenes/settlement.tscn`
-- TileMapLayer: `Ground`
+- TileMapLayers: `Ground` and `Buildings`
 - TileSet: `assets/MedievalTownKit/godot/medieval_town_kit/medieval_town_tileset.tres`
 - Floor atlas source ID: `0`
 - Ground cell size: `96×48` isometric
@@ -15,7 +15,7 @@ The settlement prototype uses the Medieval Town Kit Free Sampler's Godot TileSet
   - Grass: `(2, 0)`
 - Cobblestone terrain: terrain set `0`, terrain `1`
 
-The prototype fills a 21×21 test area, adds sparse dirt variation, and connects a two-cell-wide cobbled road along one isometric grid axis at rows 13–14. The road is kept clear of the temporary inn footprint. The supplied terrain metadata chooses the cobble edge and corner variants.
+The prototype fills a 21×21 test area, adds sparse dirt variation, and connects a two-cell-wide cobbled road along one isometric grid axis at rows 13–14. The road is kept clear of the inn footprint. The supplied terrain metadata chooses the cobble edge and corner variants.\n\nThe placeholder polygon inn has been replaced with the sampler timber house: buildings atlas source ID `1`, atlas cell `(6, 0)`, custom piece `bld_house2`, footprint metadata `2`. It is placed at logical cell `(7, 6)` on the `Buildings` TileMapLayer. The movement blocker still protects the same footprint. Actors are currently drawn above the building layer; full per-actor/building Y-sorting is a later presentation pass.
 
 ## Coordinate convention
 
@@ -37,4 +37,4 @@ Open the project in Godot 4.7 and run the settlement from the main menu. Check:
 3. The player and NPC feet align with tile centers.
 4. Camera follow and dialogue still work.
 
-This is a correction to the first TileMap checkpoint, not yet a complete collision or building-placement pass. The existing placeholder building and actors remain temporary.
+This is the first real building-asset integration, not yet a complete collision or building-placement pass. The player and NPCs remain temporary drawn placeholders.
