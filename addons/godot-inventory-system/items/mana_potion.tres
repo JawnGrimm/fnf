@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://bk07m0t3xv003"]
+
+[ext_resource type="Texture2D" uid="uid://c0m1b64iqycmp" path="res://assets/kenney_tiny-dungeon/tile_0116.png" id="1_icon"]
+[ext_resource type="Script" uid="uid://btdia85wgripa" path="res://inventory/Item.gd" id="2_item"]
+
+[resource]
+script = ExtResource("2_item")
+name = "Mana Potion"
+icon = ExtResource("1_icon")
+description = "Restores 30 mana."
+stackable = true
+max_stack = 20
+rarity = 1
+value = 40
+item_type = 0
+attack_bonus = 0
+defense_bonus = 0

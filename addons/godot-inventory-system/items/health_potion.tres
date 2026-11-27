@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://daqhkp3susv2j"]
+
+[ext_resource type="Texture2D" uid="uid://bv0ponlfu50qi" path="res://assets/kenney_tiny-dungeon/tile_0115.png" id="1_icon"]
+[ext_resource type="Script" uid="uid://btdia85wgripa" path="res://inventory/Item.gd" id="2_item"]
+
+[resource]
+script = ExtResource("2_item")
+name = "Health Potion"
+icon = ExtResource("1_icon")
+description = "Restores 50 health."
+stackable = true
+max_stack = 20
+rarity = 0
+value = 25
+item_type = 0
+attack_bonus = 0
+defense_bonus = 0

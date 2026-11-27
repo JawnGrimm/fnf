@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://rqhhav22vkfn"]
+
+[ext_resource type="Texture2D" uid="uid://bwa8qv7m2f75a" path="res://assets/kenney_tiny-dungeon/tile_0129.png" id="1_icon"]
+[ext_resource type="Script" uid="uid://btdia85wgripa" path="res://inventory/Item.gd" id="2_item"]
+
+[resource]
+script = ExtResource("2_item")
+name = "Ember Staff"
+icon = ExtResource("1_icon")
+description = "Warm to the touch. Do not hold it by the top."
+stackable = false
+max_stack = 1
+rarity = 3
+value = 400
+item_type = 1
+attack_bonus = 7
+defense_bonus = 0
