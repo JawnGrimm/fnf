@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemBase" format=3]
+
+[ext_resource type="Texture2D" path="res://example/images/P_Red03.png" id="1_icon"]
+[ext_resource type="Script" path="res://scripts/itemization/ItemBase.gd" id="2_item_base"]
+[ext_resource type="Script" path="res://scripts/presentation/fnf_healing_potion.gd" id="3_use_event"]
+
+[sub_resource type="Resource" id="HealingPotionEvent"]
+script = ExtResource("3_use_event")
+
+[resource]
+script = ExtResource("2_item_base")
+name = "Healing Draught"
+description = "A bitter red tonic. Restores 1–6 Health."
+icon = ExtResource("1_icon")
+stackable = true
+max_stacks = 10
+base_value = 4
+on_use = SubResource("HealingPotionEvent")
