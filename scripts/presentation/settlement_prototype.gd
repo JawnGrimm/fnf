@@ -6,6 +6,8 @@ const MAP_MIN := 1.0
 const MAP_MAX := 19.0
 const MOVE_SPEED := 2.8
 const FLOOR_SOURCE_ID := 0
+const BUILDING_SOURCE_ID := 1
+const INN_ATLAS := Vector2i(6, 0)
 # Atlas coordinates verified against the sampler TileSet:
 # (0, 0) cobble, (1, 0) dirt, (2, 0) grass.
 const GRASS_ATLAS := Vector2i(2, 0)
@@ -46,6 +48,7 @@ var buildings: Array[Dictionary] = [
 ]
 
 @onready var ground: TileMapLayer = $Ground
+@onready var building_layer: TileMapLayer = $Buildings
 @onready var camera: Camera2D = $Camera2D
 @onready var hint_label: Label = $HUD/Hint
 @onready var dialogue_label: Label = $HUD/Dialogue
@@ -60,6 +63,7 @@ func _ready() -> void:
 	_add_key_binding("move_left", KEY_LEFT)
 	_add_key_binding("move_right", KEY_RIGHT)
 	_build_ground()
+	_build_buildings()
 	camera.make_current()
 	camera.position = _iso_to_screen(player_grid)
 	hint_label.text = "WASD / ARROWS  Move     E  Talk     ESC  Close dialogue"
@@ -85,6 +89,11 @@ func _build_ground() -> void:
 		road_cells.append(Vector2i(x, 13))
 		road_cells.append(Vector2i(x, 14))
 	ground.set_cells_terrain_connect(road_cells, 0, 1, true)
+
+func _build_buildings() -> void:
+	# The sampler identifies atlas source 1, cell (6, 0) as bld_house2.
+	# Its footprint metadata is 2; place it on the upper-left footprint cell.
+	building_layer.set_cell(Vector2i(7, 6), BUILDING_SOURCE_ID, INN_ATLAS)
 
 func _add_key_binding(action_name: StringName, key: Key) -> void:
 	if not InputMap.has_action(action_name):
@@ -151,13 +160,6 @@ func _iso_to_screen(grid_position: Vector2) -> Vector2:
 func _draw() -> void:
 	var draw_queue: Array[Dictionary] = []
 
-	for building in buildings:
-		var center: Vector2 = building["grid"] + building["size"] * 0.5
-		draw_queue.append({
-			"sort_y": _iso_to_screen(center).y,
-			"kind": "building",
-			"data": building
-		})
 
 	for npc in npcs:
 		draw_queue.append({
@@ -178,40 +180,10 @@ func _draw() -> void:
 
 	for item in draw_queue:
 		match item["kind"]:
-			"building":
-				_draw_building(item["data"])
 			"npc":
 				_draw_actor(item["data"]["grid"], item["data"]["color"], false)
 			"player":
 				_draw_actor(player_grid, Color("#c5a56a"), true)
-
-func _draw_building(building: Dictionary) -> void:
-	var origin: Vector2 = building["grid"]
-	var size: Vector2 = building["size"]
-	var height: float = building["height"]
-	var p0 := _iso_to_screen(origin)
-	var p1 := _iso_to_screen(origin + Vector2(size.x, 0.0))
-	var p2 := _iso_to_screen(origin + size)
-	var p3 := _iso_to_screen(origin + Vector2(0.0, size.y))
-	var lift := Vector2(0.0, -height)
-
-	# Two visible walls and a pitched roof, anchored to the ground footprint.
-	draw_colored_polygon(PackedVector2Array([p0, p3, p3 + lift, p0 + lift]), Color("#65503c"))
-	draw_colored_polygon(PackedVector2Array([p1, p2, p2 + lift, p1 + lift]), Color("#806047"))
-	draw_colored_polygon(PackedVector2Array([
-		p0 + lift, p1 + lift, p2 + lift, p3 + lift
-	]), Color("#493b32"))
-	draw_colored_polygon(PackedVector2Array([
-		p0 + lift + Vector2(0.0, -8.0),
-		(p0 + p1) * 0.5 + lift + Vector2(0.0, -30.0),
-		p2 + lift + Vector2(0.0, -8.0),
-		p3 + lift + Vector2(0.0, -8.0)
-	]), Color("#70503a"))
-
-	# Door on the near-facing wall.
-	var door_center := (p2 + p3) * 0.5 + Vector2(0.0, -34.0)
-	draw_rect(Rect2(door_center - Vector2(8.0, 15.0), Vector2(16.0, 30.0)), Color("#302820"))
-	draw_circle(door_center + Vector2(4.0, 0.0), 1.5, Color("#c4a46a"))
 
 func _draw_actor(grid_position: Vector2, body_color: Color, is_player: bool) -> void:
 	var foot := _iso_to_screen(grid_position)
