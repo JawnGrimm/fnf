@@ -174,6 +174,8 @@ func _process(delta: float) -> void:
 		active_dialogue_balloon = null
 		if Input.is_action_just_pressed("inventory"):
 			inventory_panel.call("toggle_panel")
+		if Input.is_action_just_pressed("trade") and not vendor_panel.visible:
+			_try_open_vendor()
 		if not inventory_panel.visible and not vendor_panel.visible:
 			_update_movement(delta)
 			_update_interaction()
@@ -443,9 +445,6 @@ func _is_blocked(grid_position: Vector2) -> bool:
 	return barricade_footprint.has_point(grid_position)
 
 func _update_interaction() -> void:
-	if Input.is_action_just_pressed("trade"):
-		_try_open_vendor()
-		return
 	if Input.is_action_just_pressed("interact"):
 		if _try_pick_up_nearby_loot():
 			return
