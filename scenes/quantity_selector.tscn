@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dfo6atm4fkkgd"]
 
-[ext_resource type="Texture2D" uid="uid://bed88bbdomu13" path="res://example/images/P_Red03.png" id="1_bklt7"]
+[ext_resource type="Texture2D" path="res://example/images/P_Red03.png" id="1_bklt7"]
 [ext_resource type="Script" uid="uid://diiv3ifabf2r8" path="res://scripts/inventory/QuantitySelector.gd" id="1_dvwt1"]
 
 [node name="QuantitySelector" type="PanelContainer" unique_id=2020976713 node_paths=PackedStringArray("item_icon", "item_name_label", "quantity_label", "slider", "confirm_button", "cancel_button")]
