@@ -56,6 +56,7 @@ func _ready() -> void:
 	_add_key_binding("move_down", KEY_DOWN)
 	_add_key_binding("move_left", KEY_LEFT)
 	_add_key_binding("move_right", KEY_RIGHT)
+	_add_key_binding("interact", KEY_E)
 	_build_ground()
 	_build_buildings()
 	_build_props()
