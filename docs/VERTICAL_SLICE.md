@@ -18,9 +18,11 @@ Prove the complete F&F experience in a small, polished, replayable slice before 
 
 - **Visual standard documented:** 96 × 48 px, 2:1 isometric source grid; foot-origin sorting; nearest-neighbor; muted frontier dark-fantasy direction. See VISUAL_PIPELINE.md.
 - **Engine policy:** Godot 4.x, with Godot 4.7 as the current development baseline (Standard/GDScript). Re-test before adopting Godot 4.8 stable.
-- **Prototype scaffold committed:** main menu can enter a small procedural settlement scene; the scene includes keyboard movement, a follow camera, three interactable placeholder NPCs, one placeholder building, and Y-position draw ordering.
-- **Not yet verified in Godot:** no editor import, runtime launch, or automated test has been run in this environment. The settlement scene still uses procedural placeholder geometry; the Mekai Medieval Town Kit Free Sampler (83 of 831 pieces) is already present under assets/MedievalTownKit but has not yet been wired into the scene.
-- **Asset/addon review documented:** see ADDON_EVALUATION.md. The Mekai art pack is already vendored under addons/MedievalTownKit; Dialogue Manager, Quest System, Inventory System, and Pandora are not yet imported.
+- **Settlement visual prototype integrated:** the scene uses the Mekai Free Sampler TileSet for grass, dirt, cobbled road, two buildings, and street props. The Goblin Brawler SpriteFrames drive the player character's eight-direction idle/walk animations.
+- **Settlement interaction prototype:** WASD/arrow movement, a follow camera, three placeholder NPCs, proximity dialogue, and hand-authored collision footprints for buildings, props, and residents. Movement resolves axes separately to support sliding along obstacles; blocked movement no longer plays the walk animation.
+- **Known presentation gaps:** NPCs remain placeholder drawings; actors are not yet consistently depth-sorted with individual props/buildings; collision footprints are still hand-authored in the prototype script. These are acceptable prototype limitations, not final architecture.
+- **Not yet verified in Godot:** no editor import, runtime launch, or automated test has been run in this environment. The local developer must run the visual and movement acceptance checks.
+- **Asset/addon review documented:** see ADDON_EVALUATION.md. The Mekai Free Sampler is vendored under assets/MedievalTownKit; Dialogue Manager, Quest System, Inventory System, and Pandora are not yet imported.
 - **Rules source located:** the v0.2 rulebook is in docs/Faith and Frontier_The Mythic Americas Rulebook v 0_2.txt. See RULEBOOK_IMPLEMENTATION_MAP.md for an initial mechanics extraction and unresolved interactions. Do not code the conflicting damage/push models until those are clarified.
 
 ## Definition of done
