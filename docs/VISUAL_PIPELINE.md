@@ -2,7 +2,7 @@
 
 **Status:** Production baseline selected; in-engine validation still required.
 **Engine policy:** Godot 4.x, with 4.7 as the current development baseline. Re-test on 4.8 when stable.
-**Primary art pack:** Mekai Medieval Town Kit, already present in `addons/MedievalTownKit/`.
+**Primary art pack:** Mekai Medieval Town Kit — Free Sampler (83 of 831 pieces), stored in `assets/MedievalTownKit/`.
 
 ## Grid and texture layout
 
@@ -53,16 +53,16 @@ Use explicit visual bands:
 
 ## Current asset state
 
-The kit is already committed at `addons/MedievalTownKit/`, including:
+The Free Sampler is committed at `assets/MedievalTownKit/`, including:
 - `LICENSE.txt` with commercial/non-commercial game-use permission, no royalties, no credit requirement, and restrictions against standalone redistribution/resale and ML training.
 - Godot TileSet resource and floor/building/night-building/prop atlases.
 - Terrain/path metadata, including custom walkability tags.
 - Goblin character sprite sheets and SpriteFrames for idle, walk, run, jump, attack, hurt, and death.
 - Navigation and torch-light helper scripts.
 
-Repository inspection found that the imported Godot resources originally referenced paths such as `res://medieval_town_kit/...` and `res://assets/goblin_brawler/...`, while the files actually live under `res://addons/MedievalTownKit/...`. Those TileSet and SpriteFrames references have been adjusted to the repository layout. The optional torch-light texture is not present in this repository copy; the helper now warns instead of blindly loading a missing file.
+Repository inspection found that the imported Godot resources originally referenced paths such as `res://medieval_town_kit/...` and `res://assets/goblin_brawler/...`, while the files actually live under `res://assets/MedievalTownKit/...`. Those TileSet and SpriteFrames references have been adjusted to the repository layout. The optional torch-light texture is not present in this Free Sampler copy; the helper now warns instead of blindly loading a missing file.
 
-These are path repairs, not a claim that the kit has passed a Godot editor/runtime test. Preserve the vendor license and keep the local path changes documented.
+The sampler includes the complete 47-tile cobbled-path autotile, six ground tiles, one timber house (with mirrored and unlit variants), one goblin hut, street props, chest and barricade states, pickups, and the Goblin Brawler character. It does not include the full kit's additional buildings, interiors, castle, market, water, vehicles, traps, 39 effects, playable demo, sample maps, or expanded character roster. The full kit is a possible future purchase, not a current project dependency. The vendor describes the sampler as sharing the full kit's atlas, Godot TileSet, and Tiled tileset conventions.\n\nThese are path repairs, not a claim that the sampler has passed a Godot editor/runtime test. Preserve the vendor license and keep the local path changes documented.
 
 ## Acceptance test
 
