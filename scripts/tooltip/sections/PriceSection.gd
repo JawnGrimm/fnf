@@ -4,10 +4,7 @@ extends TooltipSection
 var label_path = "res://scripts/tooltip/sections/labels/PriceSectionLabel.tscn"
 
 func applies_to(item: Item) -> bool:
-	if item.get_worth() <= 0:
-		return false
-	var vendor_inventory = InventorySystem.get_inventory("vendor")
-	return vendor_inventory != null and is_instance_valid(vendor_inventory) and vendor_inventory.visible
+	return item.get_worth() > 0 and InventorySystem.get_inventory("vendor").visible
 
 func append(item: Item, tooltip) -> void:
 	tooltip.add_spacer()
