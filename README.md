@@ -16,7 +16,7 @@ The target is a text-rich, party-based, isometric pixel-art RPG: substantial exp
 
 - Install a current **Godot 4.x Standard** editor (GDScript; no .NET requirement at this stage).
 - Import this repository folder in Godot.
-- The project currently contains an early title-screen scaffold; the settlement prototype is the next playable milestone.
+- The project now includes an early procedural settlement prototype. It has not yet been launched or validated in the Godot editor.
 
 ## Current direction
 
