@@ -158,7 +158,7 @@ func _process(delta: float) -> void:
 	if not is_instance_valid(active_dialogue_balloon):
 		active_dialogue_balloon = null
 		if Input.is_action_just_pressed("inventory"):
-			inventory_panel.visible = not inventory_panel.visible
+			inventory_panel.call("toggle_panel")
 		if not inventory_panel.visible:
 			_update_movement(delta)
 			_update_interaction()
