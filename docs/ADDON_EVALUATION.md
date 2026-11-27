@@ -10,13 +10,13 @@ Do not pin the project to a single 4.x patch. Develop against Godot 4.7 now; whe
 
 ## Already present: Mekai Medieval Town Kit
 
-- Repository path: `addons/MedievalTownKit/`
+- Repository path: `assets/MedievalTownKit/`
 - Publisher/source: https://mekai-games.itch.io/medieval-town-kit
-- Includes: floor, building, night-building and prop atlases; Godot TileSet resource; terrain/custom-data metadata; goblin character SpriteFrames and source sheets; navigation and torch-light helper scripts.
+- Edition: **Free Sampler — 83 of 831 pieces (about 10%)**, not the full kit. Includes the complete 47-tile cobbled-path autotile, six ground tiles, one timber house with mirrored/unlit variants, one goblin hut, street props, chest and barricade states, pickups, Goblin Brawler, the Godot TileSet/Tiled tileset conventions, terrain/custom-data metadata, and helper scripts. It does not include the full kit's 790+ additional pieces, 37 buildings, interiors, castle, market, water, vehicles, traps, 39 effects, demo, or sample maps.
 - Logical ground footprint: 96 × 48 px. Godot atlas source regions are 96 × 96 px, with a ground anchor around (48, 72). Do not confuse atlas region size with logical tile footprint.
 - Character frames: goblin SpriteFrames use 112 × 88 px regions and eight directions.
 - License: included `LICENSE.txt` permits commercial and non-commercial game use without royalties; credit is appreciated but not required. It prohibits reselling/re-uploading/sharing/redistributing the assets as a standalone pack or inside another asset pack/template/source bundle, claiming authorship, NFTs/blockchain use, and ML model training/fine-tuning/evaluation. Retain the license.
-- Repository integration issue found: the original TileSet and goblin SpriteFrames referenced paths outside their actual `addons/MedievalTownKit/` location. Those resource paths have been adjusted to the current repo layout. The optional torch-light texture is absent from this repository copy; the helper now checks for it and warns instead of loading a missing path.
+- Repository integration issue found: the original TileSet and goblin SpriteFrames referenced paths outside their actual `assets/MedievalTownKit/` location. Those resource paths have been adjusted to the current repo layout. The optional torch-light texture is absent from this repository copy; the helper now checks for it and warns instead of loading a missing path.
 - Verdict: **Primary world-art source.** Use what is already present. Validate resource imports and sorting in Godot before expanding the settlement. Do not add another environment pack yet.
 
 ## Candidate Godot addons
@@ -54,7 +54,7 @@ Do not pin the project to a single 4.x patch. Develop against Godot 4.7 now; whe
 
 ## Integration order
 
-1. Validate the Mekai kit already in the repo: TileSet resources, atlas references, SpriteFrames, feet anchors, collisions and Y-sort.
+1. Validate the Mekai Free Sampler already in the repo: TileSet resources, atlas references, SpriteFrames, feet anchors, collisions and Y-sort.
 2. Trial Dialogue Manager in a disposable test scene/project.
 3. Trial Quest System with event-driven objectives and save/load.
 4. Trial inventory UI, keeping F&F rules and stable IDs outside the addon.
