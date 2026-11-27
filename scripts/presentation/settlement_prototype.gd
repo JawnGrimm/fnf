@@ -16,7 +16,7 @@ const GRASS_ATLAS := Vector2i(2, 0)
 const DIRT_ATLAS := Vector2i(1, 0)
 
 var player_grid := Vector2(10.0, 11.0)
-var dialogue_text := ""
+var active_dialogue_balloon: Node
 
 var npcs: Array[Dictionary] = [
 	{
@@ -24,21 +24,21 @@ var npcs: Array[Dictionary] = [
 		"grid": Vector2(10.0, 8.0),
 		"character": "innkeeper",
 		"facing": "S",
-		"line": "The road east has gone quiet. Too quiet. If you travel, take water and keep to the old stones."
+		"dialogue": "res://data/dialogue/mara_venn.dialogue"
 	},
 	{
 		"name": "Old Jory",
 		"grid": Vector2(6.0, 10.0),
 		"character": "guard",
 		"facing": "W",
-		"line": "Used to be a proper watch here. Now we take turns with a lantern and a prayer. Welcome to the frontier."
+		"dialogue": "res://data/dialogue/old_jory.dialogue"
 	},
 	{
 		"name": "Sister Ansel",
 		"grid": Vector2(13.0, 12.0),
 		"character": "farmer",
 		"facing": "N",
-		"line": "Faith is easier to keep when the nights are short. Out here, we must choose what we carry."
+		"dialogue": "res://data/dialogue/sister_ansel.dialogue"
 	}
 ]
 
@@ -68,7 +68,7 @@ func _ready() -> void:
 	player_sprite.position = _iso_to_screen(player_grid)
 	player_sprite.play("idle_S")
 	camera.position = _iso_to_screen(player_grid)
-	hint_label.text = "WASD / ARROWS  Move     E  Talk     ESC  Close dialogue"
+	hint_label.text = "WASD / ARROWS  Move     E  Talk     ENTER / CLICK  Continue"
 	dialogue_label.visible = false
 	queue_redraw()
 
@@ -151,8 +151,10 @@ func _add_key_binding(action_name: StringName, key: Key) -> void:
 	InputMap.action_add_event(action_name, event)
 
 func _process(delta: float) -> void:
-	_update_movement(delta)
-	_update_interaction()
+	if not is_instance_valid(active_dialogue_balloon):
+		active_dialogue_balloon = null
+		_update_movement(delta)
+		_update_interaction()
 	_update_npc_facing()
 	var target := _iso_to_screen(player_grid)
 	player_sprite.position = target
@@ -247,8 +249,7 @@ func _is_blocked(grid_position: Vector2) -> bool:
 func _update_interaction() -> void:
 	if Input.is_action_just_pressed("interact"):
 		_talk_to_nearest_npc()
-	if Input.is_action_just_pressed("ui_cancel") or Input.is_key_pressed(KEY_ESCAPE):
-		dialogue_label.visible = false
+
 
 func _talk_to_nearest_npc() -> void:
 	var nearest: Dictionary = {}
@@ -259,11 +260,17 @@ func _talk_to_nearest_npc() -> void:
 			nearest_distance = distance
 			nearest = npc
 
-	if nearest_distance <= 1.65:
-		dialogue_label.text = str(nearest["name"]) + "\n" + str(nearest["line"]) + "\n\n[Esc to close]"
-	else:
-		dialogue_label.text = "No one is close enough to hear you.\nMove closer to a settlement resident."
-	dialogue_label.visible = true
+	if nearest_distance > 1.65:
+		return
+
+	var dialogue_path := str(nearest["dialogue"])
+	var dialogue_resource := load(dialogue_path) as DialogueResource
+	if dialogue_resource == null:
+		push_error("Could not load NPC dialogue: " + dialogue_path)
+		return
+
+	active_dialogue_balloon = DialogueManager.show_dialogue_balloon(dialogue_resource, "", [self])
+
 
 func _iso_to_screen(grid_position: Vector2) -> Vector2:
 	return Vector2(
