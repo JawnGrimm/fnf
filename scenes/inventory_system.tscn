@@ -2,13 +2,13 @@
 
 [ext_resource type="Script" uid="uid://hhainvr0xsdx" path="res://scripts/inventory/InventorySystem.gd" id="1_mvsc6"]
 [ext_resource type="Script" uid="uid://02i7n8gis7pc" path="res://scripts/inventory/InventoryItem.gd" id="2_4jpmu"]
-[ext_resource type="Resource" uid="uid://cr16lbejq16hh" path="res://example/items/gold_coin.tres" id="2_pr0hw"]
+[ext_resource type="Resource" uid="uid://cr16lbejq16hh" path="res://data/items/gold_coin.tres" id="2_pr0hw"]
 
 [node name="InventorySystem" type="Control" unique_id=1876887705 node_paths=PackedStringArray("held_item", "held_item_quantity")]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_mvsc6")
-items_path = "res://example/items/"
+items_path = "res://data/items/"
 default_currency = ExtResource("2_pr0hw")
 held_item = NodePath("HeldItem")
 held_item_quantity = NodePath("HeldItem/MarginContainer/Label")
