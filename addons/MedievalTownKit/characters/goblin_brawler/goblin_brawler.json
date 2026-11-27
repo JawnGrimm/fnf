@@ -1,0 +1,109 @@
+{
+ "asset": "goblin_brawler",
+ "frame_size": [
+  112,
+  88
+ ],
+ "pivot": [
+  56,
+  72
+ ],
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "NW",
+  "W",
+  "SW"
+ ],
+ "pixels_per_unit": 32,
+ "layout": "one sheet per animation: rows = directions (see 'directions'), columns = frames",
+ "variants": {
+  "classic": {
+   "idle": "sheets/classic/goblin_brawler_classic_idle.png",
+   "walk": "sheets/classic/goblin_brawler_classic_walk.png",
+   "run": "sheets/classic/goblin_brawler_classic_run.png",
+   "jump": "sheets/classic/goblin_brawler_classic_jump.png",
+   "attack": "sheets/classic/goblin_brawler_classic_attack.png",
+   "hurt": "sheets/classic/goblin_brawler_classic_hurt.png",
+   "death": "sheets/classic/goblin_brawler_classic_death.png"
+  }
+ },
+ "shadow": {
+  "idle": "sheets/shadow/goblin_brawler_shadow_idle.png",
+  "walk": "sheets/shadow/goblin_brawler_shadow_walk.png",
+  "run": "sheets/shadow/goblin_brawler_shadow_run.png",
+  "jump": "sheets/shadow/goblin_brawler_shadow_jump.png",
+  "attack": "sheets/shadow/goblin_brawler_shadow_attack.png",
+  "hurt": "sheets/shadow/goblin_brawler_shadow_hurt.png",
+  "death": "sheets/shadow/goblin_brawler_shadow_death.png"
+ },
+ "shadow_layout": "one row per animation (same for every direction), columns = frames; draw it UNDER the sprite with the same pivot",
+ "anims": {
+  "idle": {
+   "frames": 8,
+   "fps": 8,
+   "loop": true
+  },
+  "walk": {
+   "frames": 8,
+   "fps": 10,
+   "loop": true
+  },
+  "run": {
+   "frames": 8,
+   "fps": 14,
+   "loop": true
+  },
+  "jump": {
+   "frames": 8,
+   "fps": 12,
+   "loop": false
+  },
+  "attack": {
+   "frames": 8,
+   "fps": 12,
+   "loop": false
+  },
+  "hurt": {
+   "frames": 3,
+   "fps": 10,
+   "loop": false
+  },
+  "death": {
+   "frames": 6,
+   "fps": 8,
+   "loop": false
+  }
+ },
+ "godot": {
+  "res_root": "res://assets/goblin_brawler/",
+  "sprite_frames": {
+   "classic": "godot/goblin_brawler_classic.tres",
+   "shadow": "godot/goblin_brawler_shadow.tres"
+  },
+  "animation_name": "<anim>_<dir> (sprite), <anim> (shadow)",
+  "centered": true,
+  "offset": [
+   0,
+   -28
+  ],
+  "offset_note": "AnimatedSprite2D with centered=true and this offset: the frame pivot is the node origin (same as centered=false, offset=-pivot)",
+  "texture_filter": "TEXTURE_FILTER_NEAREST; import without mipmaps or lossy compression"
+ },
+ "name": "Goblin Brawler",
+ "frame_rect": "x = frame * 112, y = direction_index * 88, w = 112, h = 88",
+ "sheets_with_shadow": {
+  "classic": {
+   "idle": "sheets_with_shadow/classic/goblin_brawler_classic_idle.png",
+   "walk": "sheets_with_shadow/classic/goblin_brawler_classic_walk.png",
+   "run": "sheets_with_shadow/classic/goblin_brawler_classic_run.png",
+   "jump": "sheets_with_shadow/classic/goblin_brawler_classic_jump.png",
+   "attack": "sheets_with_shadow/classic/goblin_brawler_classic_attack.png",
+   "hurt": "sheets_with_shadow/classic/goblin_brawler_classic_hurt.png",
+   "death": "sheets_with_shadow/classic/goblin_brawler_classic_death.png"
+  }
+ }
+}

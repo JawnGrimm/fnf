@@ -1,0 +1,3833 @@
+{
+ "cobble": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 0,
+  "row": 0,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobblestones",
+  "tags": [
+   "walkable"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": null
+ },
+ "dirt": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 1,
+  "row": 0,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Dirt",
+  "tags": [
+   "walkable"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": null
+ },
+ "grass": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 2,
+  "row": 0,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Grass",
+  "tags": [
+   "walkable"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": null
+ },
+ "grass_b": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 3,
+  "row": 0,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Grass, variant B",
+  "tags": [
+   "walkable"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": null
+ },
+ "grass_flowers": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 4,
+  "row": 0,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Grass with flowers",
+  "tags": [
+   "walkable"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": null
+ },
+ "grass_tall": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 5,
+  "row": 0,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Tall grass",
+  "tags": [
+   "walkable"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": null
+ },
+ "path_0000_0000": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 6,
+  "row": 0,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "edges": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "set": "path"
+  }
+ },
+ "path_0001_0000": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 7,
+  "row": 0,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "edges": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "set": "path"
+  }
+ },
+ "path_0010_0000": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 8,
+  "row": 0,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "edges": [
+    0,
+    0,
+    1,
+    0
+   ],
+   "set": "path"
+  }
+ },
+ "path_0011_0000": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 9,
+  "row": 0,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "edges": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "set": "path"
+  }
+ },
+ "path_0011_0001": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 10,
+  "row": 0,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "edges": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "set": "path"
+  }
+ },
+ "path_0100_0000": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 11,
+  "row": 0,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "edges": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "set": "path"
+  }
+ },
+ "path_0101_0000": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 12,
+  "row": 0,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "edges": [
+    0,
+    1,
+    0,
+    1
+   ],
+   "set": "path"
+  }
+ },
+ "path_0110_0000": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 13,
+  "row": 0,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "edges": [
+    0,
+    1,
+    1,
+    0
+   ],
+   "set": "path"
+  }
+ },
+ "path_0110_0010": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 14,
+  "row": 0,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    0,
+    0,
+    1,
+    0
+   ],
+   "edges": [
+    0,
+    1,
+    1,
+    0
+   ],
+   "set": "path"
+  }
+ },
+ "path_0111_0000": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 15,
+  "row": 0,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "edges": [
+    0,
+    1,
+    1,
+    1
+   ],
+   "set": "path"
+  }
+ },
+ "path_0111_0001": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 0,
+  "row": 1,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "edges": [
+    0,
+    1,
+    1,
+    1
+   ],
+   "set": "path"
+  }
+ },
+ "path_0111_0010": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 1,
+  "row": 1,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    0,
+    0,
+    1,
+    0
+   ],
+   "edges": [
+    0,
+    1,
+    1,
+    1
+   ],
+   "set": "path"
+  }
+ },
+ "path_0111_0011": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 2,
+  "row": 1,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "edges": [
+    0,
+    1,
+    1,
+    1
+   ],
+   "set": "path"
+  }
+ },
+ "path_1000_0000": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 3,
+  "row": 1,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "edges": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "set": "path"
+  }
+ },
+ "path_1001_0000": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 4,
+  "row": 1,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "edges": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "set": "path"
+  }
+ },
+ "path_1001_1000": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 5,
+  "row": 1,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "edges": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "set": "path"
+  }
+ },
+ "path_1010_0000": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 6,
+  "row": 1,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "edges": [
+    1,
+    0,
+    1,
+    0
+   ],
+   "set": "path"
+  }
+ },
+ "path_1011_0000": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 7,
+  "row": 1,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "edges": [
+    1,
+    0,
+    1,
+    1
+   ],
+   "set": "path"
+  }
+ },
+ "path_1011_0001": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 8,
+  "row": 1,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "edges": [
+    1,
+    0,
+    1,
+    1
+   ],
+   "set": "path"
+  }
+ },
+ "path_1011_1000": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 9,
+  "row": 1,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "edges": [
+    1,
+    0,
+    1,
+    1
+   ],
+   "set": "path"
+  }
+ },
+ "path_1011_1001": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 10,
+  "row": 1,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "edges": [
+    1,
+    0,
+    1,
+    1
+   ],
+   "set": "path"
+  }
+ },
+ "path_1100_0000": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 11,
+  "row": 1,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "edges": [
+    1,
+    1,
+    0,
+    0
+   ],
+   "set": "path"
+  }
+ },
+ "path_1100_0100": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 12,
+  "row": 1,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "edges": [
+    1,
+    1,
+    0,
+    0
+   ],
+   "set": "path"
+  }
+ },
+ "path_1101_0000": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 13,
+  "row": 1,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "edges": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "set": "path"
+  }
+ },
+ "path_1101_0100": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 14,
+  "row": 1,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "edges": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "set": "path"
+  }
+ },
+ "path_1101_1000": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 15,
+  "row": 1,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "edges": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "set": "path"
+  }
+ },
+ "path_1101_1100": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 0,
+  "row": 2,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    1,
+    1,
+    0,
+    0
+   ],
+   "edges": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "set": "path"
+  }
+ },
+ "path_1110_0000": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 1,
+  "row": 2,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "edges": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "set": "path"
+  }
+ },
+ "path_1110_0010": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 2,
+  "row": 2,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    0,
+    0,
+    1,
+    0
+   ],
+   "edges": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "set": "path"
+  }
+ },
+ "path_1110_0100": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 3,
+  "row": 2,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "edges": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "set": "path"
+  }
+ },
+ "path_1110_0110": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 4,
+  "row": 2,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    0,
+    1,
+    1,
+    0
+   ],
+   "edges": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "set": "path"
+  }
+ },
+ "path_1111_0000": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 5,
+  "row": 2,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "edges": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "set": "path"
+  }
+ },
+ "path_1111_0001": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 6,
+  "row": 2,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "edges": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "set": "path"
+  }
+ },
+ "path_1111_0010": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 7,
+  "row": 2,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    0,
+    0,
+    1,
+    0
+   ],
+   "edges": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "set": "path"
+  }
+ },
+ "path_1111_0011": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 8,
+  "row": 2,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "edges": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "set": "path"
+  }
+ },
+ "path_1111_0100": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 9,
+  "row": 2,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "edges": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "set": "path"
+  }
+ },
+ "path_1111_0101": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 10,
+  "row": 2,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    0,
+    1,
+    0,
+    1
+   ],
+   "edges": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "set": "path"
+  }
+ },
+ "path_1111_0110": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 11,
+  "row": 2,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    0,
+    1,
+    1,
+    0
+   ],
+   "edges": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "set": "path"
+  }
+ },
+ "path_1111_0111": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 12,
+  "row": 2,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    0,
+    1,
+    1,
+    1
+   ],
+   "edges": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "set": "path"
+  }
+ },
+ "path_1111_1000": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 13,
+  "row": 2,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "edges": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "set": "path"
+  }
+ },
+ "path_1111_1001": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 14,
+  "row": 2,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "edges": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "set": "path"
+  }
+ },
+ "path_1111_1010": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 15,
+  "row": 2,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    1,
+    0,
+    1,
+    0
+   ],
+   "edges": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "set": "path"
+  }
+ },
+ "path_1111_1011": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 0,
+  "row": 3,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    1,
+    0,
+    1,
+    1
+   ],
+   "edges": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "set": "path"
+  }
+ },
+ "path_1111_1100": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 1,
+  "row": 3,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    1,
+    1,
+    0,
+    0
+   ],
+   "edges": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "set": "path"
+  }
+ },
+ "path_1111_1101": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 2,
+  "row": 3,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "edges": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "set": "path"
+  }
+ },
+ "path_1111_1110": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 3,
+  "row": 3,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "edges": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "set": "path"
+  }
+ },
+ "path_1111_1111": {
+  "atlas": "medievaltown_floors.png",
+  "cell": 96,
+  "cell_h": 96,
+  "col": 4,
+  "row": 3,
+  "frames": 1,
+  "ms": 200,
+  "loop": true,
+  "module": "town_ground",
+  "kind": "floor",
+  "title": "Cobbled street on grass (auto-tile)",
+  "tags": [
+   "walkable",
+   "autotile"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   96,
+   96
+  ],
+  "anchor": [
+   48,
+   72
+  ],
+  "ground_in_cell": [
+   48,
+   72
+  ],
+  "collision": [],
+  "wang": {
+   "corners": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "edges": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "set": "path"
+  }
+ },
+ "bld_goblin_hut2": {
+  "atlas": "medievaltown_buildings.png",
+  "cell": 224,
+  "cell_h": 336,
+  "col": 0,
+  "row": 0,
+  "frames": 6,
+  "ms": 150,
+  "loop": true,
+  "module": "town",
+  "kind": "block",
+  "title": "Goblin hut: scrap planks, skull totems, green fire (animated)",
+  "tags": [],
+  "foot_tiles": 2,
+  "size": [
+   188,
+   210
+  ],
+  "anchor": [
+   94,
+   162
+  ],
+  "ground_in_cell": [
+   112,
+   288
+  ],
+  "collision": [
+   [
+    [
+     88.32000000000001,
+     24
+    ],
+    [
+     0,
+     68.16
+    ],
+    [
+     -88.32000000000001,
+     24
+    ],
+    [
+     0,
+     -20.160000000000004
+    ]
+   ]
+  ],
+  "wang": null
+ },
+ "bld_house2": {
+  "atlas": "medievaltown_buildings.png",
+  "cell": 224,
+  "cell_h": 336,
+  "col": 6,
+  "row": 0,
+  "frames": 6,
+  "ms": 160,
+  "loop": true,
+  "module": "town",
+  "kind": "block",
+  "title": "Timber house, 2 storeys, slate roof (chimney smoke)",
+  "tags": [],
+  "foot_tiles": 2,
+  "size": [
+   212,
+   325
+  ],
+  "anchor": [
+   106,
+   277
+  ],
+  "ground_in_cell": [
+   112,
+   288
+  ],
+  "collision": [
+   [
+    [
+     88.32000000000001,
+     24
+    ],
+    [
+     0,
+     68.16
+    ],
+    [
+     -88.32000000000001,
+     24
+    ],
+    [
+     0,
+     -20.160000000000004
+    ]
+   ]
+  ],
+  "wang": null
+ },
+ "bld_house2_flip": {
+  "atlas": "medievaltown_buildings.png",
+  "cell": 224,
+  "cell_h": 336,
+  "col": 12,
+  "row": 0,
+  "frames": 6,
+  "ms": 160,
+  "loop": true,
+  "module": "town",
+  "kind": "block",
+  "title": "Timber house, 2 storeys, slate roof (chimney smoke) (mirrored)",
+  "tags": [],
+  "foot_tiles": 2,
+  "size": [
+   212,
+   325
+  ],
+  "anchor": [
+   106,
+   277
+  ],
+  "ground_in_cell": [
+   112,
+   288
+  ],
+  "collision": [
+   [
+    [
+     88.32000000000001,
+     24
+    ],
+    [
+     0,
+     68.16
+    ],
+    [
+     -88.32000000000001,
+     24
+    ],
+    [
+     0,
+     -20.160000000000004
+    ]
+   ]
+  ],
+  "wang": null
+ },
+ "bld_house2_dark": {
+  "atlas": "medievaltown_buildings_night.png",
+  "cell": 224,
+  "cell_h": 336,
+  "col": 0,
+  "row": 0,
+  "frames": 6,
+  "ms": 160,
+  "loop": true,
+  "module": "town",
+  "kind": "block",
+  "title": "Timber house, 2 storeys, slate roof (chimney smoke), lights out",
+  "tags": [
+   "night"
+  ],
+  "foot_tiles": 2,
+  "size": [
+   212,
+   325
+  ],
+  "anchor": [
+   106,
+   277
+  ],
+  "ground_in_cell": [
+   112,
+   288
+  ],
+  "collision": [
+   [
+    [
+     88.32000000000001,
+     24
+    ],
+    [
+     0,
+     68.16
+    ],
+    [
+     -88.32000000000001,
+     24
+    ],
+    [
+     0,
+     -20.160000000000004
+    ]
+   ]
+  ],
+  "wang": null
+ },
+ "barrels": {
+  "atlas": "medievaltown_props.png",
+  "cell": 96,
+  "cell_h": 144,
+  "col": 0,
+  "row": 0,
+  "frames": 1,
+  "ms": 120,
+  "loop": true,
+  "module": "town_street",
+  "kind": "prop",
+  "title": "Group of barrels",
+  "tags": [
+   "cover"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   56,
+   75
+  ],
+  "anchor": [
+   28,
+   51
+  ],
+  "ground_in_cell": [
+   48,
+   120
+  ],
+  "collision": [
+   [
+    [
+     16.3,
+     9.6
+    ],
+    [
+     -19.0,
+     9.6
+    ],
+    [
+     -19.0,
+     -8.1
+    ],
+    [
+     16.3,
+     -8.1
+    ]
+   ]
+  ],
+  "wang": null
+ },
+ "barricade_x": {
+  "atlas": "medievaltown_props.png",
+  "cell": 96,
+  "cell_h": 144,
+  "col": 1,
+  "row": 0,
+  "frames": 1,
+  "ms": 120,
+  "loop": true,
+  "module": "town_game",
+  "kind": "prop",
+  "title": "Wooden barricade along x, intact",
+  "tags": [
+   "cover",
+   "destructible",
+   "state:ok",
+   "low"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   72,
+   71
+  ],
+  "anchor": [
+   36,
+   47
+  ],
+  "ground_in_cell": [
+   48,
+   120
+  ],
+  "collision": [
+   [
+    [
+     29.7,
+     8.7
+    ],
+    [
+     -15.6,
+     8.7
+    ],
+    [
+     -15.6,
+     -13.9
+    ],
+    [
+     29.7,
+     -13.9
+    ]
+   ]
+  ],
+  "wang": null
+ },
+ "barricade_x_broken": {
+  "atlas": "medievaltown_props.png",
+  "cell": 96,
+  "cell_h": 144,
+  "col": 2,
+  "row": 0,
+  "frames": 1,
+  "ms": 120,
+  "loop": true,
+  "module": "town_game",
+  "kind": "prop",
+  "title": "Wooden barricade along x, broken",
+  "tags": [
+   "cover",
+   "destructible",
+   "state:broken"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   80,
+   50
+  ],
+  "anchor": [
+   40,
+   26
+  ],
+  "ground_in_cell": [
+   48,
+   120
+  ],
+  "collision": [
+   [
+    [
+     11.5,
+     15.3
+    ],
+    [
+     -33.7,
+     15.3
+    ],
+    [
+     -33.7,
+     -7.3
+    ],
+    [
+     11.5,
+     -7.3
+    ]
+   ]
+  ],
+  "wang": null
+ },
+ "barricade_x_hit": {
+  "atlas": "medievaltown_props.png",
+  "cell": 96,
+  "cell_h": 144,
+  "col": 3,
+  "row": 0,
+  "frames": 1,
+  "ms": 120,
+  "loop": true,
+  "module": "town_game",
+  "kind": "prop",
+  "title": "Wooden barricade along x, hit",
+  "tags": [
+   "cover",
+   "destructible",
+   "state:hit",
+   "low"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   68,
+   71
+  ],
+  "anchor": [
+   34,
+   47
+  ],
+  "ground_in_cell": [
+   48,
+   120
+  ],
+  "collision": [
+   [
+    [
+     23.1,
+     12.0
+    ],
+    [
+     -22.1,
+     12.0
+    ],
+    [
+     -22.1,
+     -10.6
+    ],
+    [
+     23.1,
+     -10.6
+    ]
+   ]
+  ],
+  "wang": null
+ },
+ "bench_se": {
+  "atlas": "medievaltown_props.png",
+  "cell": 96,
+  "cell_h": 144,
+  "col": 4,
+  "row": 0,
+  "frames": 1,
+  "ms": 120,
+  "loop": true,
+  "module": "town_street",
+  "kind": "prop",
+  "title": "Bench facing SE",
+  "tags": [],
+  "foot_tiles": 1,
+  "size": [
+   52,
+   61
+  ],
+  "anchor": [
+   26,
+   37
+  ],
+  "ground_in_cell": [
+   48,
+   120
+  ],
+  "collision": [
+   [
+    [
+     17.4,
+     8.7
+    ],
+    [
+     -17.4,
+     8.7
+    ],
+    [
+     -17.4,
+     -8.7
+    ],
+    [
+     17.4,
+     -8.7
+    ]
+   ]
+  ],
+  "wang": null
+ },
+ "bench_sw": {
+  "atlas": "medievaltown_props.png",
+  "cell": 96,
+  "cell_h": 144,
+  "col": 5,
+  "row": 0,
+  "frames": 1,
+  "ms": 120,
+  "loop": true,
+  "module": "town_street",
+  "kind": "prop",
+  "title": "Bench facing SW",
+  "tags": [],
+  "foot_tiles": 1,
+  "size": [
+   52,
+   61
+  ],
+  "anchor": [
+   26,
+   37
+  ],
+  "ground_in_cell": [
+   48,
+   120
+  ],
+  "collision": [
+   [
+    [
+     17.4,
+     8.7
+    ],
+    [
+     -17.4,
+     8.7
+    ],
+    [
+     -17.4,
+     -8.7
+    ],
+    [
+     17.4,
+     -8.7
+    ]
+   ]
+  ],
+  "wang": null
+ },
+ "bush": {
+  "atlas": "medievaltown_props.png",
+  "cell": 96,
+  "cell_h": 144,
+  "col": 6,
+  "row": 0,
+  "frames": 1,
+  "ms": 120,
+  "loop": true,
+  "module": "town_street",
+  "kind": "prop",
+  "title": "Bush",
+  "tags": [],
+  "foot_tiles": 1,
+  "size": [
+   44,
+   45
+  ],
+  "anchor": [
+   22,
+   21
+  ],
+  "ground_in_cell": [
+   48,
+   120
+  ],
+  "collision": [
+   [
+    [
+     14.0,
+     7.7
+    ],
+    [
+     -16.1,
+     7.7
+    ],
+    [
+     -16.1,
+     -7.3
+    ],
+    [
+     14.0,
+     -7.3
+    ]
+   ]
+  ],
+  "wang": null
+ },
+ "chest_broken": {
+  "atlas": "medievaltown_props.png",
+  "cell": 96,
+  "cell_h": 144,
+  "col": 7,
+  "row": 0,
+  "frames": 1,
+  "ms": 120,
+  "loop": true,
+  "module": "town_game",
+  "kind": "prop",
+  "title": "Treasure chest, smashed",
+  "tags": [
+   "loot",
+   "state:broken"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   48,
+   60
+  ],
+  "anchor": [
+   24,
+   36
+  ],
+  "ground_in_cell": [
+   48,
+   120
+  ],
+  "collision": [
+   [
+    [
+     10.0,
+     8.8
+    ],
+    [
+     -17.5,
+     8.8
+    ],
+    [
+     -17.5,
+     -4.9
+    ],
+    [
+     10.0,
+     -4.9
+    ]
+   ]
+  ],
+  "wang": null
+ },
+ "chest_locked": {
+  "atlas": "medievaltown_props.png",
+  "cell": 96,
+  "cell_h": 144,
+  "col": 8,
+  "row": 0,
+  "frames": 1,
+  "ms": 120,
+  "loop": true,
+  "module": "town_game",
+  "kind": "prop",
+  "title": "Treasure chest, locked",
+  "tags": [
+   "loot",
+   "interactive",
+   "destructible",
+   "state:locked"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   40,
+   49
+  ],
+  "anchor": [
+   20,
+   25
+  ],
+  "ground_in_cell": [
+   48,
+   120
+  ],
+  "collision": [
+   [
+    [
+     13.7,
+     7.0
+    ],
+    [
+     -14.0,
+     7.0
+    ],
+    [
+     -14.0,
+     -6.8
+    ],
+    [
+     13.7,
+     -6.8
+    ]
+   ]
+  ],
+  "wang": null
+ },
+ "chest_open": {
+  "atlas": "medievaltown_props.png",
+  "cell": 96,
+  "cell_h": 144,
+  "col": 9,
+  "row": 0,
+  "frames": 4,
+  "ms": 160,
+  "loop": true,
+  "module": "town_game",
+  "kind": "prop",
+  "title": "Treasure chest, open (glinting)",
+  "tags": [
+   "loot",
+   "state:open"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   52,
+   63
+  ],
+  "anchor": [
+   26,
+   39
+  ],
+  "ground_in_cell": [
+   48,
+   120
+  ],
+  "collision": [
+   [
+    [
+     13.7,
+     7.0
+    ],
+    [
+     -14.0,
+     7.0
+    ],
+    [
+     -14.0,
+     -6.8
+    ],
+    [
+     13.7,
+     -6.8
+    ]
+   ]
+  ],
+  "wang": null
+ },
+ "crate": {
+  "atlas": "medievaltown_props.png",
+  "cell": 96,
+  "cell_h": 144,
+  "col": 13,
+  "row": 0,
+  "frames": 1,
+  "ms": 120,
+  "loop": true,
+  "module": "town_street",
+  "kind": "prop",
+  "title": "Crate",
+  "tags": [
+   "cover",
+   "destructible"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   40,
+   55
+  ],
+  "anchor": [
+   20,
+   31
+  ],
+  "ground_in_cell": [
+   48,
+   120
+  ],
+  "collision": [
+   [
+    [
+     11.9,
+     5.9
+    ],
+    [
+     -11.9,
+     5.9
+    ],
+    [
+     -11.9,
+     -5.9
+    ],
+    [
+     11.9,
+     -5.9
+    ]
+   ]
+  ],
+  "wang": null
+ },
+ "fence_corner_n": {
+  "atlas": "medievaltown_props.png",
+  "cell": 96,
+  "cell_h": 144,
+  "col": 14,
+  "row": 0,
+  "frames": 1,
+  "ms": 120,
+  "loop": true,
+  "module": "town_street",
+  "kind": "prop",
+  "title": "Wooden fence corner (N)",
+  "tags": [
+   "low",
+   "wall"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   64,
+   65
+  ],
+  "anchor": [
+   32,
+   41
+  ],
+  "ground_in_cell": [
+   48,
+   120
+  ],
+  "collision": [
+   [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     -24.0,
+     0.0
+    ],
+    [
+     -24.0,
+     -12.0
+    ],
+    [
+     0.0,
+     -12.0
+    ]
+   ]
+  ],
+  "wang": null
+ },
+ "fence_x": {
+  "atlas": "medievaltown_props.png",
+  "cell": 96,
+  "cell_h": 144,
+  "col": 15,
+  "row": 0,
+  "frames": 1,
+  "ms": 120,
+  "loop": true,
+  "module": "town_street",
+  "kind": "prop",
+  "title": "Wooden fence along SE-NW (centre of tile)",
+  "tags": [
+   "low",
+   "wall"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   56,
+   65
+  ],
+  "anchor": [
+   28,
+   41
+  ],
+  "ground_in_cell": [
+   48,
+   120
+  ],
+  "collision": [
+   [
+    [
+     22.6,
+     11.3
+    ],
+    [
+     -22.6,
+     11.3
+    ],
+    [
+     -22.6,
+     -11.3
+    ],
+    [
+     22.6,
+     -11.3
+    ]
+   ]
+  ],
+  "wang": null
+ },
+ "fence_y": {
+  "atlas": "medievaltown_props.png",
+  "cell": 96,
+  "cell_h": 144,
+  "col": 16,
+  "row": 0,
+  "frames": 1,
+  "ms": 120,
+  "loop": true,
+  "module": "town_street",
+  "kind": "prop",
+  "title": "Wooden fence along NE-SW (centre of tile)",
+  "tags": [
+   "low",
+   "wall"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   56,
+   65
+  ],
+  "anchor": [
+   28,
+   41
+  ],
+  "ground_in_cell": [
+   48,
+   120
+  ],
+  "collision": [
+   [
+    [
+     22.6,
+     11.3
+    ],
+    [
+     -22.6,
+     11.3
+    ],
+    [
+     -22.6,
+     -11.3
+    ],
+    [
+     22.6,
+     -11.3
+    ]
+   ]
+  ],
+  "wang": null
+ },
+ "grave_stone": {
+  "atlas": "medievaltown_props.png",
+  "cell": 96,
+  "cell_h": 144,
+  "col": 17,
+  "row": 0,
+  "frames": 1,
+  "ms": 120,
+  "loop": true,
+  "module": "town_street",
+  "kind": "prop",
+  "title": "Gravestone, rounded",
+  "tags": [
+   "cover",
+   "low"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   72,
+   51
+  ],
+  "anchor": [
+   36,
+   27
+  ],
+  "ground_in_cell": [
+   48,
+   120
+  ],
+  "collision": [
+   [
+    [
+     4.8,
+     14.4
+    ],
+    [
+     -28.7,
+     14.4
+    ],
+    [
+     -28.7,
+     -2.4
+    ],
+    [
+     4.8,
+     -2.4
+    ]
+   ]
+  ],
+  "wang": null
+ },
+ "haystack": {
+  "atlas": "medievaltown_props.png",
+  "cell": 96,
+  "cell_h": 144,
+  "col": 18,
+  "row": 0,
+  "frames": 1,
+  "ms": 120,
+  "loop": true,
+  "module": "town_street",
+  "kind": "prop",
+  "title": "Haystack",
+  "tags": [],
+  "foot_tiles": 1,
+  "size": [
+   64,
+   84
+  ],
+  "anchor": [
+   32,
+   60
+  ],
+  "ground_in_cell": [
+   48,
+   120
+  ],
+  "collision": [
+   [
+    [
+     21.9,
+     11.0
+    ],
+    [
+     -21.9,
+     11.0
+    ],
+    [
+     -21.9,
+     -11.0
+    ],
+    [
+     21.9,
+     -11.0
+    ]
+   ]
+  ],
+  "wang": null
+ },
+ "item_coin": {
+  "atlas": "medievaltown_props.png",
+  "cell": 96,
+  "cell_h": 144,
+  "col": 19,
+  "row": 0,
+  "frames": 8,
+  "ms": 110,
+  "loop": true,
+  "module": "town_items",
+  "kind": "prop",
+  "title": "Gold coin (spin + bob)",
+  "tags": [
+   "pickup"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   16,
+   51
+  ],
+  "anchor": [
+   8,
+   27
+  ],
+  "ground_in_cell": [
+   48,
+   120
+  ],
+  "collision": [],
+  "wang": null
+ },
+ "item_key": {
+  "atlas": "medievaltown_props.png",
+  "cell": 96,
+  "cell_h": 144,
+  "col": 0,
+  "row": 1,
+  "frames": 8,
+  "ms": 110,
+  "loop": true,
+  "module": "town_items",
+  "kind": "prop",
+  "title": "Golden key (sway + bob)",
+  "tags": [
+   "pickup"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   24,
+   50
+  ],
+  "anchor": [
+   12,
+   26
+  ],
+  "ground_in_cell": [
+   48,
+   120
+  ],
+  "collision": [],
+  "wang": null
+ },
+ "item_potion_health": {
+  "atlas": "medievaltown_props.png",
+  "cell": 96,
+  "cell_h": 144,
+  "col": 8,
+  "row": 1,
+  "frames": 8,
+  "ms": 110,
+  "loop": true,
+  "module": "town_items",
+  "kind": "prop",
+  "title": "Health potion (sway + bob)",
+  "tags": [
+   "pickup"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   12,
+   55
+  ],
+  "anchor": [
+   6,
+   31
+  ],
+  "ground_in_cell": [
+   48,
+   120
+  ],
+  "collision": [],
+  "wang": null
+ },
+ "lamp_post": {
+  "atlas": "medievaltown_props.png",
+  "cell": 96,
+  "cell_h": 144,
+  "col": 16,
+  "row": 1,
+  "frames": 4,
+  "ms": 150,
+  "loop": true,
+  "module": "town_street",
+  "kind": "prop",
+  "title": "Lantern post (flickering)",
+  "tags": [
+   "light"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   40,
+   112
+  ],
+  "anchor": [
+   20,
+   88
+  ],
+  "ground_in_cell": [
+   48,
+   120
+  ],
+  "collision": [
+   [
+    [
+     7.8,
+     3.9
+    ],
+    [
+     -7.8,
+     3.9
+    ],
+    [
+     -7.8,
+     -3.9
+    ],
+    [
+     7.8,
+     -3.9
+    ]
+   ]
+  ],
+  "wang": null
+ },
+ "rocks": {
+  "atlas": "medievaltown_props.png",
+  "cell": 96,
+  "cell_h": 144,
+  "col": 20,
+  "row": 1,
+  "frames": 1,
+  "ms": 120,
+  "loop": true,
+  "module": "town_street",
+  "kind": "prop",
+  "title": "Small rocks",
+  "tags": [],
+  "foot_tiles": 1,
+  "size": [
+   44,
+   35
+  ],
+  "anchor": [
+   22,
+   11
+  ],
+  "ground_in_cell": [
+   48,
+   120
+  ],
+  "collision": [
+   [
+    [
+     18.7,
+     9.3
+    ],
+    [
+     -11.5,
+     9.3
+    ],
+    [
+     -11.5,
+     -5.8
+    ],
+    [
+     18.7,
+     -5.8
+    ]
+   ]
+  ],
+  "wang": null
+ },
+ "signpost": {
+  "atlas": "medievaltown_props.png",
+  "cell": 96,
+  "cell_h": 144,
+  "col": 21,
+  "row": 1,
+  "frames": 1,
+  "ms": 120,
+  "loop": true,
+  "module": "town_street",
+  "kind": "prop",
+  "title": "Signpost with three arrows",
+  "tags": [],
+  "foot_tiles": 1,
+  "size": [
+   52,
+   83
+  ],
+  "anchor": [
+   26,
+   59
+  ],
+  "ground_in_cell": [
+   48,
+   120
+  ],
+  "collision": [
+   [
+    [
+     7.6,
+     6.0
+    ],
+    [
+     -7.6,
+     6.0
+    ],
+    [
+     -7.6,
+     -1.5
+    ],
+    [
+     7.6,
+     -1.5
+    ]
+   ]
+  ],
+  "wang": null
+ },
+ "torch_post": {
+  "atlas": "medievaltown_props.png",
+  "cell": 96,
+  "cell_h": 144,
+  "col": 22,
+  "row": 1,
+  "frames": 4,
+  "ms": 130,
+  "loop": true,
+  "module": "town_street",
+  "kind": "prop",
+  "title": "Torch on a post (animated)",
+  "tags": [
+   "light"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   16,
+   91
+  ],
+  "anchor": [
+   8,
+   67
+  ],
+  "ground_in_cell": [
+   48,
+   120
+  ],
+  "collision": [
+   [
+    [
+     5.7,
+     2.8
+    ],
+    [
+     -5.7,
+     2.8
+    ],
+    [
+     -5.7,
+     -2.8
+    ],
+    [
+     5.7,
+     -2.8
+    ]
+   ]
+  ],
+  "wang": null
+ },
+ "tree_oak": {
+  "atlas": "medievaltown_props.png",
+  "cell": 96,
+  "cell_h": 144,
+  "col": 26,
+  "row": 1,
+  "frames": 1,
+  "ms": 120,
+  "loop": true,
+  "module": "town_street",
+  "kind": "prop",
+  "title": "Oak tree",
+  "tags": [
+   "solid"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   84,
+   133
+  ],
+  "anchor": [
+   42,
+   109
+  ],
+  "ground_in_cell": [
+   48,
+   120
+  ],
+  "collision": [
+   [
+    [
+     20.4,
+     10.2
+    ],
+    [
+     -20.4,
+     10.2
+    ],
+    [
+     -20.4,
+     -10.2
+    ],
+    [
+     20.4,
+     -10.2
+    ]
+   ]
+  ],
+  "wang": null
+ },
+ "tree_pine": {
+  "atlas": "medievaltown_props.png",
+  "cell": 96,
+  "cell_h": 144,
+  "col": 27,
+  "row": 1,
+  "frames": 1,
+  "ms": 120,
+  "loop": true,
+  "module": "town_street",
+  "kind": "prop",
+  "title": "Pine tree",
+  "tags": [
+   "solid"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   68,
+   138
+  ],
+  "anchor": [
+   34,
+   114
+  ],
+  "ground_in_cell": [
+   48,
+   120
+  ],
+  "collision": [
+   [
+    [
+     18.1,
+     9.1
+    ],
+    [
+     -18.1,
+     9.1
+    ],
+    [
+     -18.1,
+     -9.1
+    ],
+    [
+     18.1,
+     -9.1
+    ]
+   ]
+  ],
+  "wang": null
+ },
+ "well": {
+  "atlas": "medievaltown_props.png",
+  "cell": 96,
+  "cell_h": 144,
+  "col": 28,
+  "row": 1,
+  "frames": 1,
+  "ms": 120,
+  "loop": true,
+  "module": "town_street",
+  "kind": "prop",
+  "title": "Stone well with roof and bucket",
+  "tags": [
+   "interactive"
+  ],
+  "foot_tiles": 1,
+  "size": [
+   68,
+   120
+  ],
+  "anchor": [
+   34,
+   96
+  ],
+  "ground_in_cell": [
+   48,
+   120
+  ],
+  "collision": [
+   [
+    [
+     20.5,
+     10.3
+    ],
+    [
+     -19.4,
+     10.3
+    ],
+    [
+     -19.4,
+     -9.7
+    ],
+    [
+     20.5,
+     -9.7
+    ]
+   ]
+  ],
+  "wang": null
+ },
+ "__floors": {
+  "size": [
+   1536,
+   384
+  ],
+  "cell": 96,
+  "cell_h": 96,
+  "cols": 16,
+  "rows": 4
+ },
+ "__buildings": {
+  "size": [
+   5376,
+   336
+  ],
+  "cell": 224,
+  "cell_h": 336,
+  "cols": 24,
+  "rows": 1
+ },
+ "__buildings_night": {
+  "size": [
+   5376,
+   336
+  ],
+  "cell": 224,
+  "cell_h": 336,
+  "cols": 24,
+  "rows": 1
+ },
+ "__props": {
+  "size": [
+   3072,
+   288
+  ],
+  "cell": 96,
+  "cell_h": 144,
+  "cols": 32,
+  "rows": 2
+ }
+}
