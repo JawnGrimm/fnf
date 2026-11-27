@@ -10,6 +10,9 @@ script = ExtResource("1")
 show_behind_parent = true
 tile_set = ExtResource("2")
 
+[node name="Buildings" type="TileMapLayer" parent="."]
+tile_set = ExtResource("2")
+
 [node name="Camera2D" type="Camera2D" parent="."]
 position_smoothing_enabled = false
 zoom = Vector2(0.85, 0.85)
