@@ -17,8 +17,8 @@ const DIRT_ATLAS := Vector2i(1, 0)
 
 var player_grid := Vector2(10.0, 11.0)
 var active_dialogue_balloon: Node
-var player_health := 10
-const PLAYER_MAX_HEALTH := 10
+var player_health := 6
+var player_max_health := 10
 
 var npcs: Array[Dictionary] = [
 	{
@@ -306,5 +306,5 @@ func _update_npc_facing() -> void:
 
 func apply_healing(amount: int) -> int:
 	var previous_health := player_health
-	player_health = mini(PLAYER_MAX_HEALTH, player_health + max(0, amount))
+	player_health = mini(player_max_health, player_health + max(0, amount))
 	return player_health - previous_health
