@@ -41,4 +41,4 @@ An addon is a candidate, not an automatic dependency. Test it in a disposable br
 
 ## Asset catalog
 
-Maintain the project asset register in [ADDON_EVALUATION.md](ADDON_EVALUATION.md) and the visual standard in [VISUAL_PIPELINE.md](VISUAL_PIPELINE.md). The Mekai Medieval Town Kit is already grouped under addons/MedievalTownKit with its license file. Keep third-party material grouped by source and avoid mixing vendor files with original F&F content.
+Maintain the project asset register in [ADDON_EVALUATION.md](ADDON_EVALUATION.md) and the visual standard in [VISUAL_PIPELINE.md](VISUAL_PIPELINE.md). The Mekai Medieval Town Kit is already grouped under assets/MedievalTownKit with its license file. Keep third-party material grouped by source and avoid mixing vendor files with original F&F content. Art packs belong under `assets/`, not Godot's `addons/` directory (which is reserved for editor/runtime plugins and code integrations).
