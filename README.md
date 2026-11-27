@@ -36,7 +36,7 @@ The target is a text-rich, party-based, isometric pixel-art RPG: substantial exp
 
 ## Repository status
 
-The repository includes an early procedural settlement prototype and the Mekai Medieval Town Kit under addons/MedievalTownKit. The rulebook source is in docs/; see the rulebook implementation map for mechanics and unresolved interactions. The project has not yet been validated in the Godot editor/runtime.
+The repository includes an early procedural settlement prototype and the Mekai Medieval Town Kit Free Sampler (83 of 831 pieces) under assets/MedievalTownKit. The rulebook source is in docs/; see the rulebook implementation map for mechanics and unresolved interactions. The project has not yet been validated in the Godot editor/runtime.
 
 ## License
 
