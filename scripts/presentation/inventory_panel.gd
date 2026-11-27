@@ -4,6 +4,7 @@ extends PanelContainer
 @onready var status_label: Label = $Margin/VBox/Status
 @onready var details_label: Label = $Margin/VBox/Details
 @onready var close_button: Button = $Margin/VBox/Header/CloseButton
+@onready var equipment_panel: Control = get_node("../EquipmentPanel")
 
 func _ready() -> void:
 	close_button.pressed.connect(_close)
@@ -13,6 +14,7 @@ func _ready() -> void:
 	_seed_starter_inventory()
 	_refresh_summary()
 	visible = false
+	equipment_panel.visible = false
 
 func _seed_starter_inventory() -> void:
 	# Seed consumables/currency only for a new pack; add test gear to older prototype saves once.
@@ -70,6 +72,7 @@ func toggle_panel() -> void:
 		_close()
 	else:
 		visible = true
+		equipment_panel.visible = true
 
 func _close() -> void:
 	var held_item: Item = InventorySystem.get_held_item()
@@ -79,6 +82,7 @@ func _close() -> void:
 			return
 		InventorySystem.drop_held_item()
 	visible = false
+	equipment_panel.visible = false
 	get_viewport().set_input_as_handled()
 
 func _unhandled_key_input(event: InputEvent) -> void:
