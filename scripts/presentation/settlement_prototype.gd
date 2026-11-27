@@ -6,8 +6,10 @@ const MAP_MIN := 1.0
 const MAP_MAX := 19.0
 const MOVE_SPEED := 2.8
 const FLOOR_SOURCE_ID := 0
-const GRASS_ATLAS := Vector2i(1, 0)
-const DIRT_ATLAS := Vector2i(0, 0)
+# Atlas coordinates verified against the sampler TileSet:
+# (0, 0) cobble, (1, 0) dirt, (2, 0) grass.
+const GRASS_ATLAS := Vector2i(2, 0)
+const DIRT_ATLAS := Vector2i(1, 0)
 
 var player_grid := Vector2(10.0, 11.0)
 var interact_was_down := false
@@ -65,28 +67,24 @@ func _ready() -> void:
 	queue_redraw()
 
 func _build_ground() -> void:
-	# The sampler TileSet uses 96x48 isometric cells and a 96x96 floor atlas.
-	# Fill the playable area with the sampler's plain grass tile first.
+	# Fill the 21x21 test area with the actual sampler grass tile.
 	for x in range(0, 21):
 		for y in range(0, 21):
 			ground.set_cell(Vector2i(x, y), FLOOR_SOURCE_ID, GRASS_ATLAS)
 
-	# A few deterministic bare-earth patches break up the uniform grass.
+	# Sparse bare-earth patches; these are deliberately placed before the road.
 	for x in range(0, 21):
 		for y in range(0, 21):
 			if (x * 7 + y * 11) % 37 == 0:
 				ground.set_cell(Vector2i(x, y), FLOOR_SOURCE_ID, DIRT_ATLAS)
 
-	# The road follows the settlement's long isometric axis. The sampler's
-	# terrain metadata selects the correct cobble edge/corner atlas variants.
+	# A two-cell-wide road follows one isometric grid axis, below the inn.
+	# Terrain metadata chooses the cobblestone edge and corner variants.
 	var road_cells: Array[Vector2i] = []
-	for step in range(0, 21):
-		for offset in range(-1, 2):
-			var cell := Vector2i(step + offset, step - offset)
-			if cell.x >= 0 and cell.x <= 20 and cell.y >= 0 and cell.y <= 20:
-				road_cells.append(cell)
+	for x in range(0, 21):
+		road_cells.append(Vector2i(x, 13))
+		road_cells.append(Vector2i(x, 14))
 	ground.set_cells_terrain_connect(road_cells, 0, 1, true)
-
 
 func _add_key_binding(action_name: StringName, key: Key) -> void:
 	if not InputMap.has_action(action_name):
