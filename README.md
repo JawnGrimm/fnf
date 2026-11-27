@@ -36,7 +36,7 @@ The target is a text-rich, party-based, isometric pixel-art RPG: substantial exp
 
 ## Repository status
 
-The repository includes an early procedural settlement prototype and the Mekai Medieval Town Kit Free Sampler (83 of 831 pieces) under assets/MedievalTownKit. The rulebook source is in docs/; see the rulebook implementation map for mechanics and unresolved interactions. The project has not yet been validated in the Godot editor/runtime.
+The repository includes an early procedural settlement prototype, the Mekai Medieval Town Kit Free Sampler (83 of 831 pieces) under assets/MedievalTownKit, and Gridwright's Isometric Fantasy Villagers Free Sample (3 of 18 characters) under assets/Gridwright Isometric Fantasy Villagers - Free Sample. Gridwright attribution is required in the shipped game's credits or store page. The rulebook source is in docs/; see the rulebook implementation map for mechanics and unresolved interactions. The project has not yet been validated in the Godot editor/runtime.
 
 ## License
 
