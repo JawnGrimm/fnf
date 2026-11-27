@@ -16,6 +16,12 @@ func _gui_input(event):
 		slot_clicked.emit(self, event.button_index, event.ctrl_pressed, event.shift_pressed)
 
 func set_item(inventory_item: InventoryItem) -> void:
+	# InventoryItem is a TextureRect; give it the slot's full rect or its
+	# texture can exist with a zero-sized control and appear invisible.
+	inventory_item.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	inventory_item.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	inventory_item.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	inventory_item.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	add_child(inventory_item)
 	move_child(inventory_item, 0)
 	var item = inventory_item.get_item()
