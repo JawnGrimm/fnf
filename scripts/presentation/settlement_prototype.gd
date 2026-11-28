@@ -25,7 +25,7 @@ var loot_drops: Array[Dictionary] = []
 var tracks_quest: Quest = preload("res://data/quests/tracks_beyond_palisade.tres")
 var combat_targets: Array[Dictionary] = [
 	{"name": "Training Dummy", "kind": "dummy", "grid": Vector2(12.0, 11.0), "hp": 20, "max_hp": 20, "damage": 0, "cooldown": 0.0, "alive": true},
-	{"name": "Frontier Wolf", "kind": "hostile", "grid": Vector2(15.0, 15.0), "hp": 12, "max_hp": 12, "damage": 2, "cooldown": 0.0, "alive": true}
+	{"name": "Frontier Wolf", "kind": "hostile", "grid": Vector2(19.0, 19.0), "hp": 12, "max_hp": 12, "damage": 2, "cooldown": 0.0, "alive": true, "spawned": false, "aggroed": false}
 ]
 
 var npcs: Array[Dictionary] = [
@@ -208,25 +208,29 @@ func _build_combat_target_sprites() -> void:
 	var asset_root := "res://Admurin's Freebies/Enemy_Galore_I/Canines/"
 	for index in range(combat_targets.size()):
 		var target: Dictionary = combat_targets[index]
-		if str(target["kind"]) != "hostile":
+		if str(target["kind"]) != "hostile" or not bool(target.get("spawned", true)):
 			continue
-		var actor := AnimatedSprite2D.new()
-		actor.name = "FrontierCanine"
-		actor.centered = true
-		actor.position = _iso_to_screen(target["grid"])
-		actor.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		actor.scale = Vector2(1.35, 1.35)
-		actor.sprite_frames = _make_canine_frames(asset_root)
-		# Keep the sprite origin at its feet so Y-sorting follows ground contact,
-		# while the artwork itself extends upward from that point.
-		var first_frame := actor.sprite_frames.get_frame_texture("idle", 0)
-		if first_frame != null:
-			actor.offset = Vector2(0.0, -first_frame.get_size().y * actor.scale.y * 0.5)
-		actor.play("idle")
-		actor.animation_finished.connect(_on_canine_animation_finished.bind(actor))
+		var actor := _create_canine_sprite(target["grid"])
 		world_sort.add_child(actor)
 		target["sprite"] = actor
 		combat_targets[index] = target
+
+func _create_canine_sprite(grid_position: Vector2) -> AnimatedSprite2D:
+	var asset_root := "res://Admurin's Freebies/Enemy_Galore_I/Canines/"
+	var actor := AnimatedSprite2D.new()
+	actor.name = "FrontierCanine"
+	actor.centered = true
+	actor.position = _iso_to_screen(grid_position)
+	actor.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	actor.scale = Vector2(1.35, 1.35)
+	actor.sprite_frames = _make_canine_frames(asset_root)
+	# Keep the sprite origin at its feet so Y-sorting follows ground contact.
+	var first_frame := actor.sprite_frames.get_frame_texture("idle", 0)
+	if first_frame != null:
+		actor.offset = Vector2(0.0, -first_frame.get_size().y * actor.scale.y * 0.5)
+	actor.play("idle")
+	actor.animation_finished.connect(_on_canine_animation_finished.bind(actor))
+	return actor
 
 
 func _make_canine_frames(asset_root: String) -> SpriteFrames:
@@ -267,6 +271,9 @@ func _update_combat_target_sprites() -> void:
 			continue
 		var actor := target["sprite"] as AnimatedSprite2D
 		if not is_instance_valid(actor):
+			continue
+		if not bool(target.get("spawned", true)):
+			actor.visible = false
 			continue
 		actor.position = _iso_to_screen(target["grid"])
 		if not bool(target["alive"]):
@@ -359,7 +366,7 @@ func _update_combat(delta: float) -> void:
 	for index in range(combat_targets.size()):
 		var target: Dictionary = combat_targets[index]
 		target["cooldown"] = maxf(0.0, float(target["cooldown"]) - delta)
-		if not bool(target["alive"]):
+		if not bool(target["alive"]) or (str(target["kind"]) == "hostile" and not bool(target.get("spawned", true))):
 			continue
 		if str(target["kind"]) == "hostile":
 			_update_hostile_target(index, delta)
@@ -452,7 +459,7 @@ func _find_nearest_target(max_distance: float) -> int:
 	var best_distance := max_distance
 	for index in range(combat_targets.size()):
 		var target: Dictionary = combat_targets[index]
-		if not bool(target["alive"]):
+		if not bool(target["alive"]) or (str(target["kind"]) == "hostile" and not bool(target.get("spawned", true))):
 			continue
 		var distance: float = player_grid.distance_to(target["grid"])
 		if distance <= best_distance:
@@ -460,10 +467,32 @@ func _find_nearest_target(max_distance: float) -> int:
 			best_index = index
 	return best_index
 
+func _spawn_quest_wolf() -> void:
+	for index in range(combat_targets.size()):
+		var target: Dictionary = combat_targets[index]
+		if str(target["kind"]) != "hostile" or bool(target.get("spawned", false)):
+			continue
+		target["grid"] = Vector2(19.0, 19.0)
+		target["spawned"] = true
+		target["aggroed"] = false
+		var actor := _create_canine_sprite(target["grid"])
+		world_sort.add_child(actor)
+		target["sprite"] = actor
+		combat_targets[index] = target
+		return
+
+
 func _update_hostile_target(index: int, delta: float) -> void:
 	var target: Dictionary = combat_targets[index]
+	if not bool(target.get("spawned", true)):
+		return
 	var enemy_grid: Vector2 = target["grid"]
 	var distance := enemy_grid.distance_to(player_grid)
+	if not bool(target.get("aggroed", false)):
+		if distance > 3.0:
+			return
+		target["aggroed"] = true
+		combat_message = "The frontier wolf catches your scent and charges!"
 	if distance > 1.25:
 		var direction := (player_grid - enemy_grid).normalized()
 		var next_grid := enemy_grid + direction * minf(1.35 * delta, distance - 1.0)
@@ -527,6 +556,8 @@ func _draw() -> void:
 		draw_circle(loot_center, 5.0, Color(0.55, 0.36, 0.10))
 		draw_circle(loot_center, 2.5, Color(0.96, 0.83, 0.43))
 	for target in combat_targets:
+		if str(target["kind"]) == "hostile" and not bool(target.get("spawned", true)):
+			continue
 		var center := _iso_to_screen(target["grid"])
 		var hp_ratio := float(target["hp"]) / float(target["max_hp"])
 		if str(target["kind"]) == "dummy":
@@ -666,7 +697,8 @@ func _try_interact_quest_site() -> bool:
 	var stage := int(tracks_quest.get("stage"))
 	if stage == 0 and player_grid.distance_to(Vector2(17.0, 15.0)) <= 1.55:
 		tracks_quest.call("advance_to", 1)
-		combat_message = "You find torn harness straps and deep claw marks. Something large dragged the travelers off the road."
+		_spawn_quest_wolf()
+		combat_message = "You find torn harness straps and deep claw marks. Something large dragged the travelers off the road. A growl answers from the eastern tree line."
 		_refresh_quest_journal()
 		return true
 	if stage == 2 and player_grid.distance_to(Vector2(18.0, 15.0)) <= 1.55:
