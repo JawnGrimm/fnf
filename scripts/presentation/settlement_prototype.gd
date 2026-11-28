@@ -21,6 +21,20 @@ var player_character_state: FNFCharacterState
 var player_ability_system: AbilitySystemComponent
 var player_attack_cooldown := 0.0
 var combat_message := "F: Attack target • R: Reset dummy"
+var combat_encounter: FNFCombatEncounter
+var combat_dice_pool: FNFDicePool
+var combat_ai_delay := 0.0
+var gm_doom_points := 0
+var pending_player_roll: Dictionary = {}
+var pending_push_result: Dictionary = {}
+var pending_push_actor_id := ""
+var pending_damage_resolution: Dictionary = {}
+var pending_enemy_attack: Dictionary = {}
+var push_dialog: AcceptDialog
+var push_condition_option: OptionButton
+var push_resilient_checkbox: CheckBox
+var damage_condition_dialog: AcceptDialog
+var damage_condition_option: OptionButton
 var loot_drops: Array[Dictionary] = []
 var tracks_quest: Quest = preload("res://data/quests/tracks_beyond_palisade.tres")
 var combat_targets: Array[Dictionary] = [
@@ -86,6 +100,10 @@ func _ready() -> void:
 	_add_key_binding("inventory", KEY_I)
 	_add_key_binding("attack", KEY_F)
 	_add_key_binding("reset_dummy", KEY_R)
+	_add_key_binding("combat_end_turn", KEY_SPACE)
+	_add_key_binding("combat_push", KEY_P)
+	_add_key_binding("combat_block", KEY_B)
+	_add_key_binding("combat_confirm", KEY_ENTER)
 	_add_key_binding("trade", KEY_T)
 	_setup_world_sorting()
 	_build_ground()
@@ -94,6 +112,9 @@ func _ready() -> void:
 	_build_npc_sprites()
 	_build_combat_target_sprites()
 	_setup_player_ability_system()
+	_setup_combatant_states()
+	_setup_combat_encounter()
+	_build_combat_dialogs()
 	camera.make_current()
 	player_sprite.position = _iso_to_screen(player_grid)
 	player_sprite.play("idle_S")
@@ -130,6 +151,10 @@ func _setup_player_ability_system() -> void:
 		"Wits": 3,
 		"Empathy": 3
 	}
+	player_character_state.skills["Melee"] = 1
+	player_character_state.skills["Mobility"] = 1
+	player_character_state.skills["Stamina"] = 1
+	player_character_state.skills["Marksmanship"] = 1
 	player_character_state.initialize_derived_tracks()
 
 	var fnf_attributes := FNFAttributeSet.new()
@@ -337,74 +362,549 @@ func _process(delta: float) -> void:
 		return
 	if not is_instance_valid(active_dialogue_balloon):
 		active_dialogue_balloon = null
-		if Input.is_action_just_pressed("inventory"):
+		if Input.is_action_just_pressed("inventory") and not _is_combat_active():
 			inventory_panel.call("toggle_panel")
-		if Input.is_action_just_pressed("trade") and not vendor_panel.visible:
+		if Input.is_action_just_pressed("trade") and not vendor_panel.visible and not _is_combat_active():
 			_try_open_vendor()
 		if not inventory_panel.visible and not vendor_panel.visible:
-			_update_movement(delta)
-			_update_interaction()
+			if _is_combat_active():
+				_update_turn_based_combat(delta)
+			else:
+				_update_movement(delta)
+				_update_interaction()
+				if Input.is_action_just_pressed("reset_dummy"):
+					_reset_training_dummy()
+				_check_hostility()
 	_update_npc_facing()
 	_update_combat_target_sprites()
-	if not inventory_panel.visible and not vendor_panel.visible and not is_instance_valid(active_dialogue_balloon):
-		_update_combat(delta)
 	var target := _iso_to_screen(player_grid)
 	player_sprite.position = target
 	camera.position = camera.position.lerp(target, 1.0 - exp(-8.0 * delta))
 	queue_redraw()
 
 
-func _update_combat(delta: float) -> void:
-	player_attack_cooldown = maxf(0.0, player_attack_cooldown - delta)
+func _is_combat_active() -> bool:
+	return combat_encounter != null and combat_encounter.active
+
+
+func _setup_combatant_states() -> void:
 	for index in range(combat_targets.size()):
 		var target: Dictionary = combat_targets[index]
-		target["cooldown"] = maxf(0.0, float(target["cooldown"]) - delta)
+		var state := FNFCharacterState.new()
+		state.character_name = str(target["name"])
+		if str(target["kind"]) == "hostile":
+			state.attributes = {"Strength": 2, "Agility": 2, "Wits": 1, "Empathy": 1}
+			state.skills["Melee"] = 1
+			state.skills["Mobility"] = 1
+		else:
+			state.attributes = {"Strength": 1, "Agility": 1, "Wits": 1, "Empathy": 1}
+		state.initialize_derived_tracks()
+		state.health_max = int(target["max_hp"])
+		state.health_current = int(target["hp"])
+		target["state"] = state
+		combat_targets[index] = target
+
+
+func _setup_combat_encounter() -> void:
+	combat_encounter = FNFCombatEncounter.new()
+	combat_dice_pool = FNFDicePool.new()
+	combat_encounter.state_changed.connect(_refresh_combat_status)
+	combat_encounter.turn_started.connect(_on_combat_turn_started)
+	combat_encounter.encounter_ended.connect(_on_combat_encounter_ended)
+
+
+func _build_combat_dialogs() -> void:
+	push_dialog = AcceptDialog.new()
+	push_dialog.title = "Push Consequences"
+	push_dialog.dialog_text = "Choose the Condition caused by pushing."
+	push_dialog.confirmed.connect(_on_push_dialog_confirmed)
+	push_condition_option = OptionButton.new()
+	for condition_name in FNFCharacterState.PHYSICAL_CONDITIONS:
+		push_condition_option.add_item(condition_name)
+	push_dialog.add_child(push_condition_option)
+	push_resilient_checkbox = CheckBox.new()
+	push_resilient_checkbox.text = "Use Resilient Mind (Colonist)"
+	push_resilient_checkbox.visible = player_character_state.origin == "Colonist"
+	push_dialog.add_child(push_resilient_checkbox)
+	add_child(push_dialog)
+
+	damage_condition_dialog = AcceptDialog.new()
+	damage_condition_dialog.title = "Choose Wound"
+	damage_condition_dialog.dialog_text = "Choose one physical Condition to apply for each point of damage."
+	damage_condition_dialog.confirmed.connect(_on_damage_condition_confirmed)
+	damage_condition_option = OptionButton.new()
+	for condition_name in FNFCharacterState.PHYSICAL_CONDITIONS:
+		damage_condition_option.add_item(condition_name)
+	damage_condition_dialog.add_child(damage_condition_option)
+	add_child(damage_condition_dialog)
+
+
+func _on_combat_turn_started(combatant_id: String) -> void:
+	if combatant_id == "player":
+		combat_message = "Your turn — one Slow + one Fast, or two Fast actions."
+		if player_ability_system != null:
+			player_ability_system.advance_turn()
+	else:
+		var entry := combat_encounter.get_combatant(combatant_id)
+		combat_message = "%s is acting." % str(entry.get("name", "Enemy"))
+		combat_ai_delay = 0.45
+	_refresh_combat_status()
+
+
+func _on_combat_encounter_ended(reason: String) -> void:
+	pending_player_roll.clear()
+	pending_push_result.clear()
+	pending_enemy_attack.clear()
+	pending_damage_resolution.clear()
+	if is_instance_valid(push_dialog):
+		push_dialog.hide()
+	if is_instance_valid(damage_condition_dialog):
+		damage_condition_dialog.hide()
+	combat_message = reason
+	hint_label.text = "WASD / ARROWS Move   E Talk / Loot   T Trade   I Inventory   F Engage   R Reset dummy   ESC Pause"
+	_refresh_combat_status()
+	_update_combat_target_sprites()
+
+
+func _check_hostility() -> void:
+	if _is_combat_active():
+		return
+	for index in range(combat_targets.size()):
+		var target: Dictionary = combat_targets[index]
+		if str(target["kind"]) != "hostile" or not bool(target["alive"]):
+			continue
+		if player_grid.distance_to(target["grid"]) <= 4.5:
+			_begin_combat_with_target(index)
+			return
+
+
+func _begin_combat_with_target(target_index: int) -> void:
+	if _is_combat_active() or target_index < 0 or target_index >= combat_targets.size():
+		return
+	var selected: Dictionary = combat_targets[target_index]
+	if not bool(selected["alive"]):
+		return
+	player_grid = player_grid.round()
+	var entries: Array[Dictionary] = [{
+		"id": "player",
+		"name": player_character_state.character_name,
+		"side": "player",
+		"is_player": true,
+		"state": player_character_state,
+		"grid": player_grid
+	}]
+	for index in range(combat_targets.size()):
+		var target: Dictionary = combat_targets[index]
 		if not bool(target["alive"]):
 			continue
-		if str(target["kind"]) == "hostile":
-			_update_hostile_target(index, delta)
-	if Input.is_action_just_pressed("reset_dummy"):
-		_reset_training_dummy()
-	if Input.is_action_just_pressed("attack"):
-		_attack_nearest_target()
+		var include_target := index == target_index
+		if str(selected["kind"]) == "hostile" and str(target["kind"]) == "hostile":
+			include_target = include_target or player_grid.distance_to(target["grid"]) <= 8.0
+		if not include_target:
+			continue
+		entries.append({
+			"id": "target_%d" % index,
+			"name": str(target["name"]),
+			"side": "enemy",
+			"is_player": false,
+			"state": target["state"],
+			"grid": target["grid"],
+			"target_index": index,
+			"kind": str(target["kind"])
+		})
+	if not combat_encounter.start_encounter(entries):
+		combat_message = "Could not begin encounter (initiative supports up to ten combatants)."
+		_refresh_combat_status()
+		return
+	hint_label.text = "Combat: WASD Move   F Attack   B Block   P Push   ENTER Keep / End Turn   SPACE End Turn"
+	combat_message = "Hostility! Initiative is set for this encounter."
 	_refresh_combat_status()
-	queue_redraw()
 
-func _attack_nearest_target() -> void:
-	var target_index := _find_nearest_target(1.55)
-	if target_index < 0:
-		combat_message = "No living target in reach."
+
+func _update_turn_based_combat(delta: float) -> void:
+	if not _is_combat_active():
 		return
-	if player_attack_cooldown > 0.0:
+	if not pending_push_result.is_empty() or not pending_damage_resolution.is_empty():
 		return
-	player_attack_cooldown = 0.65
-	var target: Dictionary = combat_targets[target_index]
+	if not pending_enemy_attack.is_empty():
+		if Input.is_action_just_pressed("combat_block"):
+			_resolve_pending_enemy_attack(true)
+		elif Input.is_action_just_pressed("combat_confirm") or Input.is_action_just_pressed("combat_end_turn"):
+			_resolve_pending_enemy_attack(false)
+		return
+	if not pending_player_roll.is_empty():
+		if Input.is_action_just_pressed("combat_push"):
+			_push_pending_player_roll()
+		elif Input.is_action_just_pressed("combat_confirm") or Input.is_action_just_pressed("combat_end_turn"):
+			_finalize_pending_player_roll()
+		return
+
+	var current_id := combat_encounter.get_current_combatant_id()
+	if current_id == "player":
+		_handle_player_combat_input()
+	else:
+		combat_ai_delay = maxf(0.0, combat_ai_delay - delta)
+		if combat_ai_delay <= 0.0:
+			_perform_enemy_turn(current_id)
+	_refresh_combat_status()
+
+
+func _handle_player_combat_input() -> void:
+	if Input.is_action_just_pressed("attack"):
+		_start_player_melee_attack()
+		return
+	if Input.is_action_just_pressed("move_up") or Input.is_action_just_pressed("move_down") or Input.is_action_just_pressed("move_left") or Input.is_action_just_pressed("move_right"):
+		_move_player_in_combat()
+		return
+	if Input.is_action_just_pressed("combat_end_turn") or Input.is_action_just_pressed("combat_confirm"):
+		combat_encounter.finish_turn()
+
+
+func _move_player_in_combat() -> void:
+	if not combat_encounter.can_spend_action("player", FNFCombatEncounter.FAST):
+		combat_message = "No Fast Action remaining."
+		return
+	var screen_direction := Vector2.ZERO
+	if Input.is_action_just_pressed("move_left"):
+		screen_direction.x -= 1.0
+	if Input.is_action_just_pressed("move_right"):
+		screen_direction.x += 1.0
+	if Input.is_action_just_pressed("move_up"):
+		screen_direction.y -= 1.0
+	if Input.is_action_just_pressed("move_down"):
+		screen_direction.y += 1.0
+	var grid_direction := Vector2(
+		screen_direction.x + screen_direction.y,
+		screen_direction.y - screen_direction.x
+	).normalized()
+	var step := Vector2(signf(grid_direction.x), signf(grid_direction.y))
+	if step == Vector2.ZERO:
+		return
+	if not combat_encounter.spend_action("player", FNFCombatEncounter.FAST):
+		return
+	var next_grid := (player_grid + step).round()
+	if not _is_blocked(next_grid):
+		player_grid = next_grid
+		combat_encounter.set_position("player", player_grid)
+		player_sprite.position = _iso_to_screen(player_grid)
+		combat_message = "Moved one zone."
+	else:
+		combat_message = "The way is blocked; the movement action is spent."
+	_finish_player_turn_if_spent()
+
+
+func _start_player_melee_attack() -> void:
+	if not combat_encounter.can_spend_action("player", FNFCombatEncounter.SLOW):
+		combat_message = "No Slow Action remaining."
+		return
+	var target_id := _find_engaged_enemy()
+	if target_id.is_empty():
+		combat_message = "No enemy at Engaged range. Move closer first."
+		return
+	if not combat_encounter.spend_action("player", FNFCombatEncounter.SLOW):
+		return
 	var equipment: EquipmentModel = InventorySystem.get_equipment()
-	var damage_range := Vector2i(1, 2)
-	if equipment and equipment.has_method("get_weapon_damage_range"):
-		damage_range = equipment.get_weapon_damage_range()
-	var damage := randi_range(damage_range.x, damage_range.y)
-	var remaining_hp := maxi(0, int(target["hp"]) - damage)
-	if target.has("sprite"):
-		var target_actor := target["sprite"] as AnimatedSprite2D
-		if remaining_hp == 0:
-			target_actor.play("death")
+	var gear_bonus := equipment.get_weapon_bonus() if equipment != null and equipment.has_method("get_weapon_bonus") else 0
+	var result := combat_dice_pool.roll_skill(player_character_state, "Melee", {"gear_bonus": gear_bonus})
+	if not bool(result.get("ok", false)):
+		combat_message = str(result.get("error", "Attack roll failed."))
+		return
+	pending_player_roll = {"result": result, "target_id": target_id}
+	combat_message = "Melee: %d success(es). Press P to push, or ENTER to keep this roll." % int(result["successes"])
+	_refresh_combat_status()
+
+
+func _find_engaged_enemy() -> String:
+	for combatant_id in combat_encounter.initiative_order:
+		if combatant_id == "player":
+			continue
+		var entry := combat_encounter.get_combatant(combatant_id)
+		var state := entry.get("state") as FNFCharacterState
+		if not bool(entry.get("alive", true)) or (state != null and state.is_broken):
+			continue
+		if player_grid.distance_to(entry.get("grid", player_grid)) <= 1.25:
+			return combatant_id
+	return ""
+
+
+func _push_pending_player_roll() -> void:
+	var previous: Dictionary = pending_player_roll.get("result", {})
+	var pushed := combat_dice_pool.push_result(previous)
+	if not bool(pushed.get("ok", false)):
+		combat_message = str(pushed.get("error", "Could not push this roll."))
+		return
+	pending_player_roll["result"] = pushed
+	_finalize_pending_player_roll()
+
+
+func _finalize_pending_player_roll() -> void:
+	if pending_player_roll.is_empty():
+		return
+	var result: Dictionary = pending_player_roll["result"]
+	var target_id := str(pending_player_roll["target_id"])
+	pending_player_roll.clear()
+	_resolve_melee_result(target_id, result)
+	if bool(result.get("pushed", false)):
+		pending_push_result = result
+		pending_push_actor_id = "player"
+		push_condition_option.clear()
+		for condition_name in FNFCharacterState.PHYSICAL_CONDITIONS:
+			push_condition_option.add_item(condition_name)
+		push_resilient_checkbox.visible = player_character_state.origin == "Colonist"
+		push_resilient_checkbox.button_pressed = false
+		push_dialog.popup_centered(Vector2i(380, 210))
+	else:
+		_finish_player_turn_if_spent()
+
+
+func _resolve_melee_result(target_id: String, result: Dictionary) -> void:
+	var successes := int(result.get("successes", 0))
+	if successes <= 0:
+		combat_message = "Your attack misses."
+		return
+	var equipment: EquipmentModel = InventorySystem.get_equipment()
+	var damage_range := equipment.get_weapon_damage_range() if equipment != null and equipment.has_method("get_weapon_damage_range") else Vector2i(1, 1)
+	var base_damage := damage_range.y
+	var damage := base_damage + maxi(0, successes - 1)
+	var target_entry := combat_encounter.get_combatant(target_id)
+	var target_state := target_entry.get("state") as FNFCharacterState
+	if target_state == null:
+		return
+	var armor_result := combat_dice_pool.roll_pool(0, 0, 0, {"active": false})
+	var target_index := int(target_entry.get("target_index", -1))
+	if target_index >= 0:
+		var target: Dictionary = combat_targets[target_index]
+		var armor_rating := int(target.get("armor", 0))
+		if armor_rating > 0:
+			armor_result = combat_dice_pool.roll_pool(armor_rating, 0, 0, {"active": false})
+	_apply_combat_damage(target_id, damage, successes, armor_result)
+	combat_message = "Hit %s for %d base damage (%d success(es))." % [str(target_entry.get("name", "target")), damage, successes]
+
+
+func _apply_combat_damage(target_id: String, incoming_damage: int, attack_successes: int, armor_result: Dictionary) -> void:
+	var entry := combat_encounter.get_combatant(target_id)
+	var state := entry.get("state") as FNFCharacterState
+	if state == null:
+		return
+	var armor_successes := int(armor_result.get("successes", 0))
+	var penetrating_damage := maxi(0, incoming_damage - armor_successes)
+	var critical_required := attack_successes >= 2
+	if target_id == "player":
+		if penetrating_damage > 0:
+			state.apply_health_damage(penetrating_damage, true)
+		pending_damage_resolution = {
+			"target_id": target_id,
+			"condition_count": penetrating_damage,
+			"attack_successes": attack_successes,
+			"critical_required": critical_required
+		}
+		if penetrating_damage > 0:
+			damage_condition_option.select(0)
+			damage_condition_dialog.dialog_text = "Choose a physical Condition to apply %d time(s)." % penetrating_damage
+			damage_condition_dialog.popup_centered(Vector2i(360, 180))
 		else:
-			target_actor.play("hit")
-	target["hp"] = remaining_hp
-	target["alive"] = remaining_hp > 0
+			_complete_player_damage_conditions(FNFCharacterState.PHYSICAL_CONDITIONS[0])
+	else:
+		if penetrating_damage > 0:
+			state.apply_health_damage(penetrating_damage, true)
+			for _point in range(penetrating_damage):
+				state.add_condition("physical", "Wounded", true)
+		if state.health_current <= 0 or state.get_active_condition_count("physical") > 3 or critical_required:
+			state.critical_injury_required.emit("physical")
+		_sync_combat_target_state(target_id)
+
+
+func _on_damage_condition_confirmed() -> void:
+	if pending_damage_resolution.is_empty():
+		return
+	_complete_player_damage_conditions(damage_condition_option.get_item_text(damage_condition_option.selected))
+
+
+func _complete_player_damage_conditions(condition_name: String) -> void:
+	if pending_damage_resolution.is_empty():
+		return
+	var count := int(pending_damage_resolution.get("condition_count", 0))
+	for _point in range(count):
+		player_character_state.add_condition("physical", condition_name, true)
+	var critical_required := bool(pending_damage_resolution.get("critical_required", false))
+	if player_character_state.health_current <= 0 or player_character_state.get_active_condition_count("physical") > 3 or critical_required:
+		player_character_state.critical_injury_required.emit("physical")
+	pending_damage_resolution.clear()
+	if _is_combat_active():
+		combat_encounter.set_alive("player", true)
+	_finish_player_turn_if_spent()
+	_refresh_combat_status()
+
+
+func _on_push_dialog_confirmed() -> void:
+	if pending_push_result.is_empty() or pending_push_actor_id != "player":
+		return
+	var condition_name := push_condition_option.get_item_text(push_condition_option.selected)
+	var use_resilient_mind := push_resilient_checkbox.button_pressed
+	var applied := combat_dice_pool.apply_push_consequences(player_character_state, pending_push_result, condition_name, use_resilient_mind)
+	if bool(applied.get("ok", false)):
+		gm_doom_points += int(applied.get("doom_points_generated", 0))
+		var equipment: EquipmentModel = InventorySystem.get_equipment()
+		if equipment != null and equipment.has_method("degrade_weapon_bonus"):
+			equipment.degrade_weapon_bonus(int(applied.get("gear_bonus_loss", 0)))
+		combat_message = "Push costs: %d Health/Resolve, %d trauma, %d WP gained. Doom +%d." % [
+			int(applied.get("track_damage", 0)),
+			int(applied.get("attribute_trauma", 0)),
+			int(applied.get("willpower_gained", 0)),
+			int(applied.get("doom_points_generated", 0))
+		]
+	pending_push_result.clear()
+	pending_push_actor_id = ""
+	if _is_combat_active():
+		combat_encounter.set_alive("player", true)
+	_finish_player_turn_if_spent()
+	_refresh_combat_status()
+
+
+func _finish_player_turn_if_spent() -> void:
+	if not _is_combat_active() or combat_encounter.get_current_combatant_id() != "player":
+		return
+	if int(combat_encounter.get_remaining_actions("player").get("total", 0)) <= 0:
+		combat_encounter.finish_turn()
+
+
+func _perform_enemy_turn(combatant_id: String) -> void:
+	if not _is_combat_active() or combat_encounter.get_current_combatant_id() != combatant_id:
+		return
+	var entry := combat_encounter.get_combatant(combatant_id)
+	if str(entry.get("kind", "")) == "dummy":
+		combat_encounter.finish_turn()
+		return
+	var enemy_grid: Vector2 = entry.get("grid", Vector2.ZERO)
+	for _action_index in range(2):
+		var distance := enemy_grid.distance_to(player_grid)
+		if distance <= 1.25:
+			if combat_encounter.can_spend_action(combatant_id, FNFCombatEncounter.SLOW):
+				combat_encounter.spend_action(combatant_id, FNFCombatEncounter.SLOW)
+				pending_enemy_attack = {"attacker_id": combatant_id, "defender_id": "player"}
+				combat_message = "%s attacks! Press B to block or ENTER to take the hit." % str(entry.get("name", "Enemy"))
+				if not combat_encounter.can_spend_action("player", FNFCombatEncounter.FAST, true):
+					_resolve_pending_enemy_attack(false)
+				return
+			break
+		if not combat_encounter.can_spend_action(combatant_id, FNFCombatEncounter.FAST):
+			break
+		if not combat_encounter.spend_action(combatant_id, FNFCombatEncounter.FAST):
+			break
+		var step := _grid_step_toward(enemy_grid, player_grid)
+		var next_grid := (enemy_grid + step).round()
+		if not _is_blocked(next_grid):
+			enemy_grid = next_grid
+			entry["grid"] = enemy_grid
+			combat_encounter.set_position(combatant_id, enemy_grid)
+			var target_index := int(entry.get("target_index", -1))
+			if target_index >= 0:
+				var target: Dictionary = combat_targets[target_index]
+				target["grid"] = enemy_grid
+				combat_targets[target_index] = target
+	_refresh_combat_target_sprites()
+	combat_encounter.finish_turn()
+
+
+func _grid_step_toward(from_grid: Vector2, to_grid: Vector2) -> Vector2:
+	var difference := to_grid - from_grid
+	if absf(difference.x) >= absf(difference.y):
+		return Vector2(signf(difference.x), 0.0)
+	return Vector2(0.0, signf(difference.y))
+
+
+func _resolve_pending_enemy_attack(try_block: bool) -> void:
+	if pending_enemy_attack.is_empty():
+		return
+	var attacker_id := str(pending_enemy_attack["attacker_id"])
+	var attacker_entry := combat_encounter.get_combatant(attacker_id)
+	var attacker_state := attacker_entry.get("state") as FNFCharacterState
+	var block_successes := 0
+	if try_block:
+		if not combat_encounter.spend_action("player", FNFCombatEncounter.FAST, true):
+			combat_message = "No Fast Action remains to block."
+			return
+		var block_result := combat_dice_pool.roll_skill(player_character_state, "Melee")
+		block_successes = int(block_result.get("successes", 0))
+	var attack_result := combat_dice_pool.roll_skill(attacker_state, "Melee")
+	var attack_successes := maxi(0, int(attack_result.get("successes", 0)) - block_successes)
+	if attack_successes > 0:
+		var incoming_damage := 2 + maxi(0, attack_successes - 1)
+		var armor_rating := 0
+		var equipment: EquipmentModel = InventorySystem.get_equipment()
+		if equipment != null and equipment.has_method("get_total_armor"):
+			armor_rating = equipment.get_total_armor()
+		var armor_result := combat_dice_pool.roll_pool(armor_rating, 0, 0, {"active": false})
+		_apply_combat_damage("player", incoming_damage, attack_successes, armor_result)
+		combat_message = "%s hits for %d damage after blocking." % [str(attacker_entry.get("name", "Enemy")), maxi(0, incoming_damage - int(armor_result.get("successes", 0)))]
+	else:
+		combat_message = "You block %s's attack." % str(attacker_entry.get("name", "Enemy"))
+	pending_enemy_attack.clear()
+	if pending_damage_resolution.is_empty() and _is_combat_active():
+		combat_encounter.finish_turn()
+
+
+func _sync_combat_target_state(combatant_id: String) -> void:
+	var entry := combat_encounter.get_combatant(combatant_id)
+	var target_index := int(entry.get("target_index", -1))
+	if target_index < 0:
+		return
+	var target: Dictionary = combat_targets[target_index]
+	var state := entry.get("state") as FNFCharacterState
+	target["hp"] = state.health_current
+	target["alive"] = state.health_current > 0
 	combat_targets[target_index] = target
-	if remaining_hp == 0 and str(target["kind"]) == "hostile":
-		_spawn_wolf_loot(target["grid"])
-		if QuestSystem.is_quest_active(tracks_quest) and int(tracks_quest.get("stage")) == 1:
-			tracks_quest.call("advance_to", 2)
-			combat_message += " The road is clear — recover the supplies."
-			_refresh_quest_journal()
-	combat_message = "Hit %s for %d. %d/%d HP%s" % [
-		str(target["name"]), damage, remaining_hp, int(target["max_hp"]),
-		" — defeated!" if remaining_hp == 0 else ""
+	if not bool(target["alive"]):
+		var actor := target.get("sprite") as AnimatedSprite2D
+		if actor != null:
+			actor.play("death")
+		if str(target["kind"]) == "hostile":
+			_spawn_wolf_loot(target["grid"])
+			if QuestSystem.is_quest_active(tracks_quest) and int(tracks_quest.get("stage")) == 1:
+				tracks_quest.call("advance_to", 2)
+				_refresh_quest_journal()
+	combat_encounter.set_alive(combatant_id, bool(target["alive"]))
+
+
+func _refresh_combat_status() -> void:
+	if not is_instance_valid(combat_label):
+		return
+	var status := "HP %d/%d  RES %d/%d  •  %s" % [
+		player_character_state.health_current,
+		player_character_state.health_max,
+		player_character_state.resolve_current,
+		player_character_state.resolve_max,
+		combat_message
 	]
-	queue_redraw()
+	if _is_combat_active():
+		var current := combat_encounter.get_current_combatant()
+		status = "ROUND %d  INIT %d  •  %s  •  %s" % [
+			combat_encounter.round_number,
+			int(current.get("initiative", 0)),
+			str(current.get("name", "Combat")),
+			status
+		]
+	status += "  •  DOOM %d" % gm_doom_points
+	combat_label.text = status
+
+
+func _reset_training_dummy() -> void:
+	for index in range(combat_targets.size()):
+		var target: Dictionary = combat_targets[index]
+		if str(target["kind"]) == "dummy":
+			target["hp"] = target["max_hp"]
+			target["alive"] = true
+			var state := target.get("state") as FNFCharacterState
+			if state != null:
+				state.health_current = state.health_max
+				state.is_broken = false
+				state.break_reason = ""
+			combat_targets[index] = target
+			combat_message = "Training dummy reset."
+			_refresh_combat_status()
+			queue_redraw()
+			return
+
 
 func _spawn_wolf_loot(grid_position: Vector2) -> void:
 	# A defeated frontier wolf leaves a small coin pouch for the player.
@@ -499,15 +999,6 @@ func _reset_training_dummy() -> void:
 			queue_redraw()
 			return
 
-func _refresh_combat_status() -> void:
-	if is_instance_valid(combat_label):
-		combat_label.text = "HP %d/%d  RES %d/%d  •  %s" % [
-			player_character_state.health_current,
-			player_character_state.health_max,
-			player_character_state.resolve_current,
-			player_character_state.resolve_max,
-			combat_message
-		]
 
 func _draw() -> void:
 	if QuestSystem.is_quest_active(tracks_quest):
