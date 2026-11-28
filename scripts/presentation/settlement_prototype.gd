@@ -96,7 +96,7 @@ func _ready() -> void:
 	player_sprite.position = _iso_to_screen(player_grid)
 	player_sprite.play("idle_S")
 	camera.position = _iso_to_screen(player_grid)
-	hint_label.text = "WASD / ARROWS Move   E Talk / Loot / Investigate   T Trade with Mara   I Inventory   F Attack   R Reset dummy"
+	hint_label.text = "WASD / ARROWS Move   E Talk / Loot / Investigate   T Trade with Mara   I Inventory   ESC Pause   F Attack   R Reset dummy"
 	dialogue_label.visible = false
 	_refresh_combat_status()
 	QuestSystem.mark_quest_as_available(tracks_quest)
