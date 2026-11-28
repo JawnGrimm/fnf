@@ -128,6 +128,19 @@ func apply_resolve_damage(amount: int) -> int:
 	state_changed.emit()
 	return applied
 
+func set_health_current(value: int) -> void:
+	health_current = clampi(value, 0, health_max)
+	if health_current <= 0:
+		_break_character("Health reduced to zero")
+	state_changed.emit()
+
+
+func set_resolve_current(value: int) -> void:
+	resolve_current = clampi(value, 0, resolve_max)
+	if resolve_current <= 0:
+		_break_character("Resolve reduced to zero")
+	state_changed.emit()
+
 ## Caller explicitly selects the condition; this method never guesses which one.
 func apply_external_physical_damage(amount: int, condition_name: String, damage_causes_condition: bool) -> int:
 	var applied := apply_health_damage(amount)
