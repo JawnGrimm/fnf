@@ -205,7 +205,6 @@ func _build_props() -> void:
 
 
 func _build_combat_target_sprites() -> void:
-	var asset_root := "res://Admurin's Freebies/Enemy_Galore_I/Canines/"
 	for index in range(combat_targets.size()):
 		var target: Dictionary = combat_targets[index]
 		if str(target["kind"]) != "hostile" or not bool(target.get("spawned", true)):
@@ -492,6 +491,7 @@ func _update_hostile_target(index: int, delta: float) -> void:
 		if distance > 3.0:
 			return
 		target["aggroed"] = true
+		combat_targets[index] = target
 		combat_message = "The frontier wolf catches your scent and charges!"
 	if distance > 1.25:
 		var direction := (player_grid - enemy_grid).normalized()
