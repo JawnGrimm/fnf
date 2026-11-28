@@ -626,7 +626,7 @@ func _move_player_in_combat() -> void:
 	if not combat_encounter.spend_action("player", FNFCombatEncounter.FAST):
 		return
 	var next_grid := (player_grid + step).round()
-	if not _is_blocked(next_grid):
+	if not _is_blocked(next_grid) and not _is_combatant_cell_occupied(next_grid, "player"):
 		player_grid = next_grid
 		combat_encounter.set_position("player", player_grid)
 		player_sprite.position = _iso_to_screen(player_grid)
@@ -862,7 +862,11 @@ func _perform_enemy_turn(combatant_id: String) -> void:
 			break
 		var step := _grid_step_toward(enemy_grid, player_grid)
 		var next_grid := (enemy_grid + step).round()
-		if not _is_blocked(next_grid):
+		if next_grid.distance_to(player_grid) < 0.25:
+			var difference := player_grid - enemy_grid
+			step = Vector2(signf(difference.x), 0.0) if absf(difference.x) >= absf(difference.y) else Vector2(0.0, signf(difference.y))
+			next_grid = (enemy_grid + step).round()
+		if not _is_blocked(next_grid) and not _is_combatant_cell_occupied(next_grid, combatant_id):
 			enemy_grid = next_grid
 			entry["grid"] = enemy_grid
 			combat_encounter.set_position(combatant_id, enemy_grid)
@@ -873,6 +877,21 @@ func _perform_enemy_turn(combatant_id: String) -> void:
 				combat_targets[target_index] = target
 	_refresh_combat_target_sprites()
 	combat_encounter.finish_turn()
+
+
+func _is_combatant_cell_occupied(grid_position: Vector2, ignored_combatant_id: String) -> bool:
+	if not _is_combat_active():
+		return false
+	for combatant_id in combat_encounter.initiative_order:
+		if combatant_id == ignored_combatant_id:
+			continue
+		var entry := combat_encounter.get_combatant(combatant_id)
+		var state := entry.get("state") as FNFCharacterState
+		if not bool(entry.get("alive", true)) or (state != null and state.is_broken):
+			continue
+		if grid_position.distance_to(entry.get("grid", grid_position)) < 0.25:
+			return true
+	return false
 
 
 func _grid_step_toward(from_grid: Vector2, to_grid: Vector2) -> Vector2:
@@ -979,6 +998,7 @@ func _refresh_combat_status() -> void:
 					str(row["name"]),
 					int(row["actions_remaining"]),
 					slow_state,
+					fast_state,
 					int(row["fast_spent"])
 				]
 			combat_tracker_label.text = tracker_text
