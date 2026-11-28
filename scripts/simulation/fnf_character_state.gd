@@ -227,6 +227,7 @@ func restore_resolve(amount: int) -> int:
 ## caller-selected Condition(s). Pass two names for a Colonist in a secured
 ## Colonial Inn or Haven; otherwise pass one.
 func recover_rest_shift(condition_category: String, condition_names: Array[String], broken_track: String = "Health") -> Dictionary:
+	var was_broken := is_broken
 	for condition in ["Starving", "Dehydrated", "Hypothermic"]:
 		if int(environmental_conditions.get(condition, 0)) > 0:
 			return {"ok": false, "reason": "Environmental hardship prevents natural recovery."}
@@ -238,7 +239,7 @@ func recover_rest_shift(condition_category: String, condition_names: Array[Strin
 			cleared += 1
 	var health_restored := 0
 	var resolve_restored := 0
-	if is_broken:
+	if was_broken:
 		if broken_track == "Health":
 			health_restored = heal_health(1)
 		elif broken_track == "Resolve":
