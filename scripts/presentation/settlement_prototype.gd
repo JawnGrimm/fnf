@@ -702,6 +702,9 @@ func _apply_combat_damage(target_id: String, incoming_damage: int, attack_succes
 	if target_id == "player":
 		if penetrating_damage > 0:
 			state.apply_health_damage(penetrating_damage, true)
+			var equipment: EquipmentModel = InventorySystem.get_equipment()
+			if equipment != null and equipment.has_method("degrade_armor"):
+				equipment.degrade_armor(_count_ones(armor_result.get("final_dice", {}).get("attribute", [])))
 		pending_damage_resolution = {
 			"target_id": target_id,
 			"condition_count": penetrating_damage,
@@ -723,6 +726,14 @@ func _apply_combat_damage(target_id: String, incoming_damage: int, attack_succes
 			state.critical_injury_required.emit("physical")
 			combat_message = "%s suffers a critical injury!" % str(entry.get("name", "Target"))
 		_sync_combat_target_state(target_id)
+
+
+func _count_ones(dice: Array) -> int:
+	var count := 0
+	for die in dice:
+		if int(die) == 1:
+			count += 1
+	return count
 
 
 func _on_damage_condition_confirmed() -> void:
@@ -836,7 +847,8 @@ func _resolve_pending_enemy_attack(try_block: bool) -> void:
 	var block_successes := 0
 	if try_block:
 		var equipment: EquipmentModel = InventorySystem.get_equipment()
-		var has_sturdy_weapon := equipment != null and equipment.get_item_at(ItemBase.SlotType.WEAPON) != null
+		var equipped_weapon: Item = equipment.get_item_at(ItemBase.SlotType.WEAPON) if equipment != null else null
+		var has_sturdy_weapon := equipped_weapon != null and not equipped_weapon.is_broken
 		if not has_sturdy_weapon:
 			combat_message = "You need a sturdy weapon or tool to block an animal's attack."
 			return
