@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dd1fc76jsnach"]
+
+[ext_resource type="Script" path="res://addons/maaacks_menus_template/base/nodes/utilities/pause_menu_controller.gd" id="1_cn0aj"]
+[ext_resource type="PackedScene" path="res://assets/scenes/windows/pause_menu.tscn" id="2_7yykc"]
+[ext_resource type="Script" path="res://addons/maaacks_game_template/extras/scripts/level_loader.gd" id="3_ou7hg"]
+[ext_resource type="Script" path="res://assets/scripts/level_and_state_manager.gd" id="4_bcxjq"]
+[ext_resource type="PackedScene" path="res://assets/scenes/windows/game_won_window.tscn" id="5_453kb"]
+[ext_resource type="PackedScene" path="res://assets/scenes/windows/level_lost_window.tscn" id="6_twnwj"]
+[ext_resource type="PackedScene" path="res://assets/scenes/windows/level_won_window.tscn" id="7_m7g7k"]
+[ext_resource type="Script" path="res://addons/maaacks_game_template/extras/scripts/scene_lister.gd" id="8_a667j"]
+[ext_resource type="PackedScene" path="res://assets/scenes/loading_screens/level_loading_screen.tscn" id="9_1onu7"]
+
+[node name="Game" type="Node" unique_id=1262092417]
+
+[node name="BackgroundMusicPlayer" type="AudioStreamPlayer" parent="." unique_id=986713811]
+process_mode = 3
+autoplay = true
+bus = &"Music"
+
+[node name="PauseMenuController" type="Node" parent="." unique_id=1685173287]
+script = ExtResource("1_cn0aj")
+pause_menu_packed = ExtResource("2_7yykc")
+
+[node name="LevelLoader" type="Node" parent="." unique_id=1364778615 node_paths=PackedStringArray("level_container", "level_loading_screen")]
+script = ExtResource("3_ou7hg")
+level_container = NodePath("../LevelContainer")
+level_loading_screen = NodePath("../LevelLoadingScreen")
+
+[node name="LevelManager" type="Node" parent="." unique_id=1350972375 node_paths=PackedStringArray("level_loader", "scene_lister")]
+script = ExtResource("4_bcxjq")
+level_loader = NodePath("../LevelLoader")
+starting_level_path = "res://assets/scenes/game/levels/level_1.tscn"
+scene_lister = NodePath("SceneLister")
+game_won_scene = ExtResource("5_453kb")
+level_lost_scene = ExtResource("6_twnwj")
+level_won_scene = ExtResource("7_m7g7k")
+
+[node name="SceneLister" type="Node" parent="LevelManager" unique_id=673614733]
+script = ExtResource("8_a667j")
+files = Array[String](["res://assets/scenes/game/levels/level_1.tscn", "res://assets/scenes/game/levels/level_2.tscn", "res://assets/scenes/game/levels/level_3.tscn"])
+directory = "res://assets/scenes/game/levels"
+
+[node name="LevelContainer" type="Node" parent="." unique_id=437554331]
+
+[node name="LevelLoadingScreen" parent="." unique_id=816430938 instance=ExtResource("9_1onu7")]
+visible = false

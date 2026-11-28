@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://y0rpaxias4i6"]
+
+[ext_resource type="PackedScene" path="res://addons/maaacks_menus_template/base/nodes/windows/popup_window_scene_container.tscn" id="1_hik3y"]
+[ext_resource type="Script" path="res://assets/scenes/windows/main_menu_credits_window.gd" id="2_vklxt"]
+[ext_resource type="PackedScene" path="res://assets/scenes/credits/scrollable_credits.tscn" id="3_e13uw"]
+
+[node name="MainMenuCreditsWindow" unique_id=1453761674 instance=ExtResource("1_hik3y")]
+anchors_preset = 15
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+script = ExtResource("2_vklxt")
+packed_scene = ExtResource("3_e13uw")
+
+[node name="CloseButton" parent="ContentContainer/BoxContainer/MenuButtonsMargin/MenuButtons" parent_id_path=PackedInt32Array(1371114575) index="0" unique_id=314526102]
+size_flags_horizontal = 0
+text = "Back"

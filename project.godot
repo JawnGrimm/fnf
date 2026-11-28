@@ -12,8 +12,12 @@ config_version=5
 
 config/name="Faith & Frontier"
 config/description="A dark-fantasy frontier-survival party CRPG."
-run/main_scene="res://scenes/main.tscn"
+run/main_scene="res://assets/scenes/opening/opening.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[audio]
+
+buses/default_bus_layout="uid://pfg4o34lb802"
 
 [autoload]
 
@@ -23,14 +27,68 @@ AffixPool="*res://scenes/affix_pool.tscn"
 ItemTooltip="*res://scenes/item_tooltip.tscn"
 QuestSystem="*uid://b77kvbliweux5"
 GameplayCueManager="*uid://bh6ixabs0w700"
+SceneLoader="*uid://cpehcs7n5c62p"
+UISoundController="*uid://cc37235kj4384"
+MusicController="*uid://r5t485lr3p7t"
+
+[clean_copy_examples]
+
+examples_paths=Array[String](["res://addons/maaacks_scene_loader/examples/", "res://addons/maaacks_game_template/examples/", "res://addons/maaacks_menus_template/examples/"])
+replace_strings=Dictionary[String, String]({
+"StateExample": "State"
+})
+copy_path="res://assets/"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/GodotGAS/plugin.cfg", "res://addons/dialogue_manager/plugin.cfg", "res://addons/quest_system/plugin.cfg")
+enabled=PackedStringArray("res://addons/GodotGAS/plugin.cfg", "res://addons/dialogue_manager/plugin.cfg", "res://addons/maaacks_game_template/plugin.cfg", "res://addons/maaacks_menus_template/plugin.cfg", "res://addons/maaacks_music_controller/plugin.cfg", "res://addons/maaacks_scene_loader/plugin.cfg", "res://addons/maaacks_ui_sound_controller/plugin.cfg", "res://addons/plugin_updater/plugin.cfg", "res://addons/quest_system/plugin.cfg")
+
+[gui]
+
+theme/custom="res://assets/resources/themes/expedition.tres"
 
 [internationalization]
 
+locale/translations=PackedStringArray("res://addons/maaacks_game_template/base/translations/menus_translations.en.translation", "res://addons/maaacks_game_template/base/translations/menus_translations.fr.translation", "res://addons/maaacks_game_template/base/translations/menus_translations.zh_CN.translation", "res://addons/maaacks_game_template/base/translations/menus_translations.zh_TW.translation", "res://addons/maaacks_menus_template/base/translations/menus_translations.en.translation", "res://addons/maaacks_menus_template/base/translations/menus_translations.fr.translation", "res://addons/maaacks_menus_template/base/translations/menus_translations.zh_CN.translation", "res://addons/maaacks_menus_template/base/translations/menus_translations.zh_TW.translation")
 locale/translations_pot_files=PackedStringArray("res://data/dialogue/mara_venn.dialogue", "res://data/dialogue/old_jory.dialogue", "res://data/dialogue/sister_ansel.dialogue")
+
+[maaacks_game_template]
+
+disable_install_wizard=true
+main_menu_scene_path="res://addons/maaacks_game_template/examples/scenes/menus/main_menu/main_menu.tscn"
+game_scene_path="res://addons/maaacks_game_template/examples/scenes/game/game.tscn"
+ending_scene_path="res://addons/maaacks_game_template/examples/scenes/end_credits/end_credits.tscn"
+
+[maaacks_menus_template]
+
+disable_install_wizard=true
+main_menu_scene_path="res://assets/scenes/menus/main_menu/main_menu.tscn"
+game_scene_path=""
+ending_scene_path="res://assets/scenes/end_credits/end_credits.tscn"
+copy_path="res://assets/"
+
+[maaacks_music_controller]
+
+disable_install_audio_busses=true
+
+[maaacks_scene_loader]
+
+loading_scene_path="res://addons/maaacks_scene_loader/examples/scenes/loading_screens/loading_screen.tscn"
+
+[maaacks_ui_sound_controller]
+
+disable_install_audio_busses=true
+
+[plugin_updater]
+
+plugins={
+"res://addons/maaacks_game_template/": "https://github.com/Maaack/Godot-Game-Template",
+"res://addons/maaacks_menus_template/": "https://github.com/Maaack/Godot-Menus-Template",
+"res://addons/maaacks_music_controller/": "https://github.com/Maaack/Godot-Music-Controller",
+"res://addons/maaacks_scene_loader/": "https://github.com/Maaack/Godot-Scene-Loader",
+"res://addons/maaacks_ui_sound_controller/": "https://github.com/Maaack/Godot-UI-Sound-Controller",
+"res://addons/plugin_updater/": "https://github.com/Maaack/Godot-Plugin-Updater"
+}
 
 [rendering]
 

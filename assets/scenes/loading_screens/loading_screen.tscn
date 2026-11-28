@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://yu52b0yelwn2"]
+
+[ext_resource type="PackedScene" path="res://addons/maaacks_scene_loader/base/nodes/loading_screen/loading_screen.tscn" id="1_tms3f"]
+[ext_resource type="Script" path="res://assets/scenes/loading_screens/loading_screen.gd" id="2_vk23v"]
+
+[node name="LoadingScreen" unique_id=179842335 instance=ExtResource("1_tms3f")]
+script = ExtResource("2_vk23v")

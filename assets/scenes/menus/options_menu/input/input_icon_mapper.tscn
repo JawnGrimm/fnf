@@ -1,0 +1,1399 @@
+[gd_scene format=3 uid="uid://ddtkjoc3tf5ba"]
+
+[ext_resource type="PackedScene" uid="uid://qoexj4ptqt8a" path="res://addons/maaacks_menus_template/base/nodes/menus/options_menu/input/input_icon_mapper.tscn" id="1_7volr"]
+[ext_resource type="Texture2D" uid="uid://b144ka7j60c07" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard.svg" id="2_4ibcp"]
+[ext_resource type="Texture2D" uid="uid://v8d8koyul8k7" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_0.svg" id="3_8rt22"]
+[ext_resource type="Texture2D" uid="uid://dd4bs3fuis6id" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_1.svg" id="4_i4x6v"]
+[ext_resource type="Texture2D" uid="uid://bd2dgy6g40vq4" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_2.svg" id="5_pvdm1"]
+[ext_resource type="Texture2D" uid="uid://jbtiipvqhr4f" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_3.svg" id="6_s2xyt"]
+[ext_resource type="Texture2D" uid="uid://br5coam5lpdmr" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_4.svg" id="7_npeun"]
+[ext_resource type="Texture2D" uid="uid://6ey41djyc56s" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_5.svg" id="8_e4tvq"]
+[ext_resource type="Texture2D" uid="uid://d0m08uxlvi1hj" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_6.svg" id="9_6qi7f"]
+[ext_resource type="Texture2D" uid="uid://b6x4rlqby26ni" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_7.svg" id="10_8y4yk"]
+[ext_resource type="Texture2D" uid="uid://dw6ksihghn6td" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_8.svg" id="11_hmv83"]
+[ext_resource type="Texture2D" uid="uid://d121s6b20xdk0" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_9.svg" id="12_32s5k"]
+[ext_resource type="Texture2D" uid="uid://brveygkiori8n" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_a.svg" id="13_rnk27"]
+[ext_resource type="Texture2D" uid="uid://b5l4j04eh36dm" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_alt.svg" id="14_kus6e"]
+[ext_resource type="Texture2D" uid="uid://nf4l4x2ovop4" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_any.svg" id="15_isvjw"]
+[ext_resource type="Texture2D" uid="uid://cd70xpvurossf" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_apostrophe.svg" id="16_ajjb2"]
+[ext_resource type="Texture2D" uid="uid://duvk18q6d0koc" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_arrow_down.svg" id="17_2g7hn"]
+[ext_resource type="Texture2D" uid="uid://dgpied2mbotdm" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_arrow_left.svg" id="18_xb2bo"]
+[ext_resource type="Texture2D" uid="uid://bloh4d5kwo8mh" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_arrow_right.svg" id="19_nnxkh"]
+[ext_resource type="Texture2D" uid="uid://cy5ugmoleja6j" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_arrow_up.svg" id="20_p8lwl"]
+[ext_resource type="Texture2D" uid="uid://b3iths0xbwsyt" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_arrows.svg" id="21_gk5b7"]
+[ext_resource type="Texture2D" uid="uid://cm53do810ofq8" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_arrows_all.svg" id="22_dotyd"]
+[ext_resource type="Texture2D" uid="uid://dgpdlsuyymvml" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_arrows_down.svg" id="23_pk0er"]
+[ext_resource type="Texture2D" uid="uid://buwev2x4muvao" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_arrows_horizontal.svg" id="24_46bop"]
+[ext_resource type="Texture2D" uid="uid://cwosu4xsjf2mt" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_arrows_left.svg" id="25_d56os"]
+[ext_resource type="Texture2D" uid="uid://buvp3qv2pgavg" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_arrows_none.svg" id="26_hscvu"]
+[ext_resource type="Texture2D" uid="uid://d02iajvbdp3hp" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_arrows_right.svg" id="27_oxx33"]
+[ext_resource type="Texture2D" uid="uid://csq0ed1wqkt6y" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_arrows_up.svg" id="28_ak4qe"]
+[ext_resource type="Texture2D" uid="uid://r444kvc6llf2" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_arrows_vertical.svg" id="29_88ijl"]
+[ext_resource type="Texture2D" uid="uid://bo37g8ibx4528" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_asterisk.svg" id="30_j811d"]
+[ext_resource type="Texture2D" uid="uid://besbxu2auvko1" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_b.svg" id="31_pafhy"]
+[ext_resource type="Texture2D" uid="uid://ctxxix84vyf02" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_backspace.svg" id="32_2ctuq"]
+[ext_resource type="Texture2D" uid="uid://dwin1d56ep4a" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_backspace_icon.svg" id="33_sskqb"]
+[ext_resource type="Texture2D" uid="uid://cjvcqc6ampbru" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_backspace_icon_alternative.svg" id="34_d4voo"]
+[ext_resource type="Texture2D" uid="uid://dt4bffaggbegn" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_bracket_close.svg" id="35_aydam"]
+[ext_resource type="Texture2D" uid="uid://0v33s6vqr0g3" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_bracket_greater.svg" id="36_2n40n"]
+[ext_resource type="Texture2D" uid="uid://b2rac3oc361hr" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_bracket_less.svg" id="37_oboo1"]
+[ext_resource type="Texture2D" uid="uid://g5l3ipvuqmh6" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_bracket_open.svg" id="38_t2p1a"]
+[ext_resource type="Texture2D" uid="uid://bjeb1uaa5u105" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_c.svg" id="39_ddkqp"]
+[ext_resource type="Texture2D" uid="uid://c6jronqva1q7t" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_capslock.svg" id="40_falax"]
+[ext_resource type="Texture2D" uid="uid://bawmlkj2qssg6" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_capslock_icon.svg" id="41_j0i0h"]
+[ext_resource type="Texture2D" uid="uid://bgur2s1iclhak" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_caret.svg" id="42_rpnpi"]
+[ext_resource type="Texture2D" uid="uid://dmybaackky0ky" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_colon.svg" id="43_80i87"]
+[ext_resource type="Texture2D" uid="uid://83vodmau8e3a" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_comma.svg" id="44_21env"]
+[ext_resource type="Texture2D" uid="uid://bnl8sshgjs6w6" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_command.svg" id="45_nvwwg"]
+[ext_resource type="Texture2D" uid="uid://dk1ihxi1gj0fj" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_ctrl.svg" id="46_5500v"]
+[ext_resource type="Texture2D" uid="uid://dfpn08qdv25t4" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_d.svg" id="47_8b288"]
+[ext_resource type="Texture2D" uid="uid://i2d031b3ol7h" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_delete.svg" id="48_pa258"]
+[ext_resource type="Texture2D" uid="uid://cjj8lnfan7sbi" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_e.svg" id="49_8qnp0"]
+[ext_resource type="Texture2D" uid="uid://dnps3qmis2flx" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_end.svg" id="50_7gwni"]
+[ext_resource type="Texture2D" uid="uid://8hkis1bomel8" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_enter.svg" id="51_n8lg8"]
+[ext_resource type="Texture2D" uid="uid://4e2u7ph2vv7k" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_equals.svg" id="52_fetts"]
+[ext_resource type="Texture2D" uid="uid://bajneu7f3pqsi" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_escape.svg" id="53_ujrqw"]
+[ext_resource type="Texture2D" uid="uid://c8ne1jnjkl8u6" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_exclamation.svg" id="54_rpho2"]
+[ext_resource type="Texture2D" uid="uid://bx4qyaagp5eat" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_f.svg" id="55_b7dn7"]
+[ext_resource type="Texture2D" uid="uid://c1y13upxp03dq" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_f1.svg" id="56_xbimt"]
+[ext_resource type="Texture2D" uid="uid://b5rl45iuidv6f" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_f10.svg" id="57_gqv4f"]
+[ext_resource type="Texture2D" uid="uid://dg5kh78x4fevq" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_f11.svg" id="58_xyr8e"]
+[ext_resource type="Texture2D" uid="uid://44kej2f1qbh8" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_f12.svg" id="59_hjs0d"]
+[ext_resource type="Texture2D" uid="uid://l5xedhvimli4" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_f2.svg" id="60_dvxm7"]
+[ext_resource type="Texture2D" uid="uid://cw75mbff6mhi" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_f3.svg" id="61_irpfq"]
+[ext_resource type="Texture2D" uid="uid://gfu46mh101mf" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_f4.svg" id="62_sedgd"]
+[ext_resource type="Texture2D" uid="uid://cs57kds1b0kjr" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_f5.svg" id="63_5766i"]
+[ext_resource type="Texture2D" uid="uid://xcuuflclcifw" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_f6.svg" id="64_y5xqu"]
+[ext_resource type="Texture2D" uid="uid://358fnodibk1t" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_f7.svg" id="65_oom5u"]
+[ext_resource type="Texture2D" uid="uid://nu4xuv8h0by" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_f8.svg" id="66_hiocr"]
+[ext_resource type="Texture2D" uid="uid://cbnjo81se66qy" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_f9.svg" id="67_2hdk2"]
+[ext_resource type="Texture2D" uid="uid://c3eqa1v8qkk0w" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_function.svg" id="68_iul8f"]
+[ext_resource type="Texture2D" uid="uid://yc3scftfa3h2" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_g.svg" id="69_x3po6"]
+[ext_resource type="Texture2D" uid="uid://drjcwr2baeelk" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_h.svg" id="70_2sn6m"]
+[ext_resource type="Texture2D" uid="uid://cblkhc6cv4s7e" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_home.svg" id="71_bw5xg"]
+[ext_resource type="Texture2D" uid="uid://chpyhi4d8t8r" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_i.svg" id="72_gnpxk"]
+[ext_resource type="Texture2D" uid="uid://bosg1rwbjpr8m" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_insert.svg" id="73_hh6tm"]
+[ext_resource type="Texture2D" uid="uid://dwor0esri12t5" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_j.svg" id="74_crcw8"]
+[ext_resource type="Texture2D" uid="uid://dnvm1m4uxmq4g" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_k.svg" id="75_yxbmf"]
+[ext_resource type="Texture2D" uid="uid://c5bqhxcel6vlw" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_l.svg" id="76_qpn11"]
+[ext_resource type="Texture2D" uid="uid://d1hhws158b6yx" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_m.svg" id="77_60dra"]
+[ext_resource type="Texture2D" uid="uid://bbi8eh7yxb81a" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_minus.svg" id="78_am8jt"]
+[ext_resource type="Texture2D" uid="uid://coevg0cjbsgv8" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_n.svg" id="79_pmnb3"]
+[ext_resource type="Texture2D" uid="uid://e27iatn2y30x" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_numlock.svg" id="80_1xv0g"]
+[ext_resource type="Texture2D" uid="uid://cbvia7nhc1tq1" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_numpad_enter.svg" id="81_tp146"]
+[ext_resource type="Texture2D" uid="uid://dnl20ub0fxfxe" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_numpad_plus.svg" id="82_m0kqo"]
+[ext_resource type="Texture2D" uid="uid://cecg217enbi8y" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_o.svg" id="83_xfe5e"]
+[ext_resource type="Texture2D" uid="uid://b8xtc7beasxx3" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_option.svg" id="84_lywis"]
+[ext_resource type="Texture2D" uid="uid://dm8y2yhf14x54" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_p.svg" id="85_g2kou"]
+[ext_resource type="Texture2D" uid="uid://dgsbwm1j0meix" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_page_down.svg" id="86_ve0rb"]
+[ext_resource type="Texture2D" uid="uid://cr1gkxx6fkf48" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_page_up.svg" id="87_8utsm"]
+[ext_resource type="Texture2D" uid="uid://j434kdcpqmlj" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_pause.svg" id="88_tbcik"]
+[ext_resource type="Texture2D" uid="uid://cnflhbh13dr6e" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_pause_break.svg" id="89_dvmda"]
+[ext_resource type="Texture2D" uid="uid://cocguj52v5o2h" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_period.svg" id="90_kou0b"]
+[ext_resource type="Texture2D" uid="uid://3sqp073ga7un" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_plus.svg" id="91_4600m"]
+[ext_resource type="Texture2D" uid="uid://sdnru1b3gpnu" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_printscreen.svg" id="92_1hpry"]
+[ext_resource type="Texture2D" uid="uid://chpifyg2wa5vh" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_q.svg" id="93_o0c1t"]
+[ext_resource type="Texture2D" uid="uid://4xqmu7vplyuj" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_question.svg" id="94_nsr6r"]
+[ext_resource type="Texture2D" uid="uid://bjv81lepwr17l" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_quote.svg" id="95_tb3l6"]
+[ext_resource type="Texture2D" uid="uid://docf4j5no8s0h" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_r.svg" id="96_y1bva"]
+[ext_resource type="Texture2D" uid="uid://ldgeb0owwxly" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_return.svg" id="97_vx3uw"]
+[ext_resource type="Texture2D" uid="uid://c6y6hbg4t0nm1" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_s.svg" id="98_fjefk"]
+[ext_resource type="Texture2D" uid="uid://bm5k7ndlql4sn" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_scroll_lock.svg" id="99_r7lu0"]
+[ext_resource type="Texture2D" uid="uid://c7pho217te1ft" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_semicolon.svg" id="100_kik6o"]
+[ext_resource type="Texture2D" uid="uid://bwcbevqjp5sq3" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_shift.svg" id="101_rs6ey"]
+[ext_resource type="Texture2D" uid="uid://bjpxqaggdtlt" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_shift_icon.svg" id="102_fl58m"]
+[ext_resource type="Texture2D" uid="uid://ba1y2ed84yb3e" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_slash_back.svg" id="103_a0351"]
+[ext_resource type="Texture2D" uid="uid://b21231vsyjf5u" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_slash_forward.svg" id="104_xak27"]
+[ext_resource type="Texture2D" uid="uid://qhjnecfwira3" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_space.svg" id="105_hunfr"]
+[ext_resource type="Texture2D" uid="uid://cp1mf7rfirwvs" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_space_icon.svg" id="106_dbahc"]
+[ext_resource type="Texture2D" uid="uid://dcy1dga8xff0b" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_t.svg" id="107_dbhov"]
+[ext_resource type="Texture2D" uid="uid://52t3a01lo4ch" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_tab.svg" id="108_fql8h"]
+[ext_resource type="Texture2D" uid="uid://chw6enagn02ga" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_tab_icon.svg" id="109_mj8uo"]
+[ext_resource type="Texture2D" uid="uid://dk811kxvr3kll" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_tab_icon_alternative.svg" id="110_016kl"]
+[ext_resource type="Texture2D" uid="uid://ghlgbemy2nuu" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_tilde.svg" id="111_bp3ga"]
+[ext_resource type="Texture2D" uid="uid://cvnx06271hy57" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_u.svg" id="112_qiwr4"]
+[ext_resource type="Texture2D" uid="uid://dvf57vjflmrhl" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_underscore.svg" id="113_h3xkl"]
+[ext_resource type="Texture2D" uid="uid://cl2pbck6kdexk" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_v.svg" id="114_08ipx"]
+[ext_resource type="Texture2D" uid="uid://b1geoi1g7c52d" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_w.svg" id="115_h2fse"]
+[ext_resource type="Texture2D" uid="uid://b1u3emhnnngb6" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_win.svg" id="116_vqujj"]
+[ext_resource type="Texture2D" uid="uid://dbtjiano8oqcf" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_x.svg" id="117_s2wj6"]
+[ext_resource type="Texture2D" uid="uid://dceq0qr3oexow" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_y.svg" id="118_bg8rx"]
+[ext_resource type="Texture2D" uid="uid://1h4y6e4w3vo4" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_z.svg" id="119_cisho"]
+[ext_resource type="Texture2D" uid="uid://cgkspg6h6rdhv" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/mouse.svg" id="120_pvk7o"]
+[ext_resource type="Texture2D" uid="uid://c7vs6yc7l2tx0" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/mouse_horizontal.svg" id="121_t7dp8"]
+[ext_resource type="Texture2D" uid="uid://ck3hawud4elwo" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/mouse_left.svg" id="122_1nvpa"]
+[ext_resource type="Texture2D" uid="uid://hqltloktcpya" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/mouse_move.svg" id="123_i61dv"]
+[ext_resource type="Texture2D" uid="uid://dlf6cc4fv0ora" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/mouse_right.svg" id="124_b7q0g"]
+[ext_resource type="Texture2D" uid="uid://bo6spvv02ncdq" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/mouse_scroll.svg" id="125_m3rrw"]
+[ext_resource type="Texture2D" uid="uid://cv3wt7ba4lq" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/mouse_scroll_down.svg" id="126_hu31u"]
+[ext_resource type="Texture2D" uid="uid://g3wqa2b1m6e8" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/mouse_scroll_up.svg" id="127_s113t"]
+[ext_resource type="Texture2D" uid="uid://dv0sf66ex0sdo" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/mouse_scroll_vertical.svg" id="128_tscyi"]
+[ext_resource type="Texture2D" uid="uid://ci74d5g5xvfhu" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/mouse_side.svg" id="129_wg7x3"]
+[ext_resource type="Texture2D" uid="uid://cgmh5uakfovhw" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/mouse_side_back.svg" id="130_xlleu"]
+[ext_resource type="Texture2D" uid="uid://d2y7kne43p3mw" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/mouse_side_forward.svg" id="131_82omr"]
+[ext_resource type="Texture2D" uid="uid://cj1f5ovw20ktl" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/mouse_small.svg" id="132_rrhr3"]
+[ext_resource type="Texture2D" uid="uid://cp8cfqrjtuvxk" path="res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/mouse_vertical.svg" id="133_12d3j"]
+[ext_resource type="Texture2D" uid="uid://ctl67nui83si0" path="res://assets/assets/kenney_input-prompts/Generic/Vector/generic_button.svg" id="134_2577f"]
+[ext_resource type="Texture2D" uid="uid://ctxwvbk311i6b" path="res://assets/assets/kenney_input-prompts/Generic/Vector/generic_button_circle.svg" id="135_7nfw1"]
+[ext_resource type="Texture2D" uid="uid://d07355oc2o145" path="res://assets/assets/kenney_input-prompts/Generic/Vector/generic_button_circle_fill.svg" id="136_lln38"]
+[ext_resource type="Texture2D" uid="uid://irfj4c8gvnsw" path="res://assets/assets/kenney_input-prompts/Generic/Vector/generic_button_finger.svg" id="137_mv7yk"]
+[ext_resource type="Texture2D" uid="uid://d2ydnpljskaxo" path="res://assets/assets/kenney_input-prompts/Generic/Vector/generic_button_finger_pressed.svg" id="138_x0eew"]
+[ext_resource type="Texture2D" uid="uid://d2sp3iwk4hppv" path="res://assets/assets/kenney_input-prompts/Generic/Vector/generic_button_pressed.svg" id="139_c6amy"]
+[ext_resource type="Texture2D" uid="uid://b172wclbt1wdl" path="res://assets/assets/kenney_input-prompts/Generic/Vector/generic_button_square.svg" id="140_6iwxc"]
+[ext_resource type="Texture2D" uid="uid://pt0e8msqj00i" path="res://assets/assets/kenney_input-prompts/Generic/Vector/generic_button_square_fill.svg" id="141_ielwd"]
+[ext_resource type="Texture2D" uid="uid://b5upxr8t8g0kn" path="res://assets/assets/kenney_input-prompts/Generic/Vector/generic_button_trigger_a.svg" id="142_j4jop"]
+[ext_resource type="Texture2D" uid="uid://cyb43v62qylj2" path="res://assets/assets/kenney_input-prompts/Generic/Vector/generic_button_trigger_a_fill.svg" id="143_wrf4v"]
+[ext_resource type="Texture2D" uid="uid://cgus1jb8b4cm0" path="res://assets/assets/kenney_input-prompts/Generic/Vector/generic_button_trigger_b.svg" id="144_uirii"]
+[ext_resource type="Texture2D" uid="uid://b3qttitm6kblt" path="res://assets/assets/kenney_input-prompts/Generic/Vector/generic_button_trigger_b_fill.svg" id="145_6c6yd"]
+[ext_resource type="Texture2D" uid="uid://bsk2fybixl5jt" path="res://assets/assets/kenney_input-prompts/Generic/Vector/generic_button_trigger_c.svg" id="146_pe1u6"]
+[ext_resource type="Texture2D" uid="uid://bthf0jxo6ts3i" path="res://assets/assets/kenney_input-prompts/Generic/Vector/generic_button_trigger_c_fill.svg" id="147_cr7lm"]
+[ext_resource type="Texture2D" uid="uid://b0td6tmueivbu" path="res://assets/assets/kenney_input-prompts/Generic/Vector/generic_joystick.svg" id="148_6i2vg"]
+[ext_resource type="Texture2D" uid="uid://1tnt6fftjesh" path="res://assets/assets/kenney_input-prompts/Generic/Vector/generic_joystick_horizontal.svg" id="149_5fq7g"]
+[ext_resource type="Texture2D" uid="uid://b4bu68tf540x2" path="res://assets/assets/kenney_input-prompts/Generic/Vector/generic_joystick_left.svg" id="150_g8s4q"]
+[ext_resource type="Texture2D" uid="uid://c88gpb8tnbb27" path="res://assets/assets/kenney_input-prompts/Generic/Vector/generic_joystick_red.svg" id="151_2dalu"]
+[ext_resource type="Texture2D" uid="uid://c7ptpjy8f1cpy" path="res://assets/assets/kenney_input-prompts/Generic/Vector/generic_joystick_red_horizontal.svg" id="152_gxwb3"]
+[ext_resource type="Texture2D" uid="uid://6cioomvr0qde" path="res://assets/assets/kenney_input-prompts/Generic/Vector/generic_joystick_red_left.svg" id="153_hhifm"]
+[ext_resource type="Texture2D" uid="uid://dasxhf1qtncwf" path="res://assets/assets/kenney_input-prompts/Generic/Vector/generic_joystick_red_right.svg" id="154_idsl7"]
+[ext_resource type="Texture2D" uid="uid://bh430cttx4s6g" path="res://assets/assets/kenney_input-prompts/Generic/Vector/generic_joystick_right.svg" id="155_ydet0"]
+[ext_resource type="Texture2D" uid="uid://v3gd84a0or55" path="res://assets/assets/kenney_input-prompts/Generic/Vector/generic_stick.svg" id="156_gh644"]
+[ext_resource type="Texture2D" uid="uid://d07k77oykukkm" path="res://assets/assets/kenney_input-prompts/Generic/Vector/generic_stick_down.svg" id="157_0cb63"]
+[ext_resource type="Texture2D" uid="uid://cm41tnewnwg8m" path="res://assets/assets/kenney_input-prompts/Generic/Vector/generic_stick_horizontal.svg" id="158_wlfyo"]
+[ext_resource type="Texture2D" uid="uid://buwedjstinkau" path="res://assets/assets/kenney_input-prompts/Generic/Vector/generic_stick_left.svg" id="159_imb5j"]
+[ext_resource type="Texture2D" uid="uid://c8l1l27mfud7l" path="res://assets/assets/kenney_input-prompts/Generic/Vector/generic_stick_press.svg" id="160_vh4dg"]
+[ext_resource type="Texture2D" uid="uid://kyjyp02673qj" path="res://assets/assets/kenney_input-prompts/Generic/Vector/generic_stick_right.svg" id="161_ftvkk"]
+[ext_resource type="Texture2D" uid="uid://cwth0nqpkhpfe" path="res://assets/assets/kenney_input-prompts/Generic/Vector/generic_stick_side.svg" id="162_55tio"]
+[ext_resource type="Texture2D" uid="uid://4upxtb37jsr" path="res://assets/assets/kenney_input-prompts/Generic/Vector/generic_stick_up.svg" id="163_gkopo"]
+[ext_resource type="Texture2D" uid="uid://dced6sf2qp0h0" path="res://assets/assets/kenney_input-prompts/Generic/Vector/generic_stick_vertical.svg" id="164_ma14a"]
+[ext_resource type="Texture2D" uid="uid://djhdmpfif2w1h" path="res://assets/assets/kenney_input-prompts/Generic/Vector/switch_stick_side.svg" id="165_aalww"]
+[ext_resource type="Texture2D" uid="uid://le68qciqno8g" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/controller_xbox360.svg" id="166_3ipo4"]
+[ext_resource type="Texture2D" uid="uid://dqw7ldi3e81av" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/controller_xbox_adaptive.svg" id="167_wurgy"]
+[ext_resource type="Texture2D" uid="uid://ch7at2dyp76ux" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/controller_xboxone.svg" id="168_t3um6"]
+[ext_resource type="Texture2D" uid="uid://bxa1n2r12oapi" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/controller_xboxseries.svg" id="169_f27pk"]
+[ext_resource type="Texture2D" uid="uid://r56lfetqv2hr" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_button_a.svg" id="170_dmrgm"]
+[ext_resource type="Texture2D" uid="uid://u7mxtru8tsay" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_button_b.svg" id="171_f7l6u"]
+[ext_resource type="Texture2D" uid="uid://d4lgko3pp3it" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_button_back.svg" id="172_2chas"]
+[ext_resource type="Texture2D" uid="uid://7cqrtx15itex" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_button_back_icon.svg" id="173_gxbky"]
+[ext_resource type="Texture2D" uid="uid://cj5qaarsbhhx" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_button_menu.svg" id="174_xw8rq"]
+[ext_resource type="Texture2D" uid="uid://w8m7ufg6h2yo" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_button_share.svg" id="175_2uede"]
+[ext_resource type="Texture2D" uid="uid://be35afsu5pekj" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_button_start.svg" id="176_xaogb"]
+[ext_resource type="Texture2D" uid="uid://cyb3h0anvqh2h" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_button_start_icon.svg" id="177_12wxy"]
+[ext_resource type="Texture2D" uid="uid://c45oamxtnm06q" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_button_view.svg" id="178_ma5hd"]
+[ext_resource type="Texture2D" uid="uid://becsqvs16ua5q" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_button_x.svg" id="179_nqa11"]
+[ext_resource type="Texture2D" uid="uid://clash1twrh00v" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_button_y.svg" id="180_655co"]
+[ext_resource type="Texture2D" uid="uid://dr31jmxle5c5" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_dpad.svg" id="181_sqo3e"]
+[ext_resource type="Texture2D" uid="uid://l752huheb1rw" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_dpad_all.svg" id="182_v1riw"]
+[ext_resource type="Texture2D" uid="uid://d317oyu5iusbj" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_dpad_down.svg" id="183_wd2jo"]
+[ext_resource type="Texture2D" uid="uid://bw4q1fc5314eh" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_dpad_horizontal.svg" id="184_07rtd"]
+[ext_resource type="Texture2D" uid="uid://b31ubycksyeja" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_dpad_left.svg" id="185_wvgks"]
+[ext_resource type="Texture2D" uid="uid://clhxv436lnatx" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_dpad_none.svg" id="186_kjdu8"]
+[ext_resource type="Texture2D" uid="uid://b0evgp0od0ey8" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_dpad_right.svg" id="187_ux3r3"]
+[ext_resource type="Texture2D" uid="uid://r7n8o3bgn7l6" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_dpad_round.svg" id="188_jabfh"]
+[ext_resource type="Texture2D" uid="uid://qrpoe88ng38a" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_dpad_round_all.svg" id="189_1i0pi"]
+[ext_resource type="Texture2D" uid="uid://cwnxqabjjt1dn" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_dpad_round_down.svg" id="190_njypc"]
+[ext_resource type="Texture2D" uid="uid://dx08p23n7n4a2" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_dpad_round_horizontal.svg" id="191_6efip"]
+[ext_resource type="Texture2D" uid="uid://d1csg28u6jut4" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_dpad_round_left.svg" id="192_loeee"]
+[ext_resource type="Texture2D" uid="uid://oohcvigoxyi8" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_dpad_round_right.svg" id="193_ocpwp"]
+[ext_resource type="Texture2D" uid="uid://cg76c4cfdut4u" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_dpad_round_up.svg" id="194_nqb6f"]
+[ext_resource type="Texture2D" uid="uid://d15wklmvgfytl" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_dpad_round_vertical.svg" id="195_7ud0p"]
+[ext_resource type="Texture2D" uid="uid://h017r6ilosld" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_dpad_up.svg" id="196_oy863"]
+[ext_resource type="Texture2D" uid="uid://r8synvq5y6yu" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_dpad_vertical.svg" id="197_4m8id"]
+[ext_resource type="Texture2D" uid="uid://cw2bvybp3bvff" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_elite_paddle_bottom_left.svg" id="198_1w60c"]
+[ext_resource type="Texture2D" uid="uid://bq6votxwlsiv5" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_elite_paddle_bottom_right.svg" id="199_448pv"]
+[ext_resource type="Texture2D" uid="uid://d1ee1wh3p8tpo" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_elite_paddle_top_left.svg" id="200_xkqv4"]
+[ext_resource type="Texture2D" uid="uid://dec3s61h7wj8s" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_elite_paddle_top_right.svg" id="201_yt8xa"]
+[ext_resource type="Texture2D" uid="uid://c0ouhjrl7stgb" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_guide.svg" id="202_ojppp"]
+[ext_resource type="Texture2D" uid="uid://c4w1wxpl5w050" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_lb.svg" id="203_kq0vg"]
+[ext_resource type="Texture2D" uid="uid://biw4ob6iqwcji" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_ls.svg" id="204_o3rfv"]
+[ext_resource type="Texture2D" uid="uid://m1f7ohuhifa6" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_lt.svg" id="205_vwcev"]
+[ext_resource type="Texture2D" uid="uid://cmk2h67b2fc3p" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_rb.svg" id="206_s01yg"]
+[ext_resource type="Texture2D" uid="uid://bvswvxae4u51d" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_rs.svg" id="207_rwyfv"]
+[ext_resource type="Texture2D" uid="uid://da2gwswm8xjp6" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_rt.svg" id="208_g1ey7"]
+[ext_resource type="Texture2D" uid="uid://b4vcn8giflk6l" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_stick_l.svg" id="209_ys1wy"]
+[ext_resource type="Texture2D" uid="uid://ckui51depe5ud" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_stick_l_down.svg" id="210_t0iat"]
+[ext_resource type="Texture2D" uid="uid://cry31d14qnjdx" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_stick_l_horizontal.svg" id="211_4h73x"]
+[ext_resource type="Texture2D" uid="uid://dle4w6tl8l23b" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_stick_l_left.svg" id="212_qxems"]
+[ext_resource type="Texture2D" uid="uid://c7lqasprv2yki" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_stick_l_press.svg" id="213_s1yw1"]
+[ext_resource type="Texture2D" uid="uid://d3iy7gdm1oait" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_stick_l_right.svg" id="214_8q15w"]
+[ext_resource type="Texture2D" uid="uid://24ptb8eprcay" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_stick_l_up.svg" id="215_hak0w"]
+[ext_resource type="Texture2D" uid="uid://cmgqqkc8urvhv" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_stick_l_vertical.svg" id="216_52n54"]
+[ext_resource type="Texture2D" uid="uid://rud877vbuup5" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_stick_r.svg" id="217_0hyfx"]
+[ext_resource type="Texture2D" uid="uid://ddvafeg0yapdh" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_stick_r_down.svg" id="218_fr72w"]
+[ext_resource type="Texture2D" uid="uid://lo3etpwpoxa1" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_stick_r_horizontal.svg" id="219_4ufdo"]
+[ext_resource type="Texture2D" uid="uid://djfptyhki4fem" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_stick_r_left.svg" id="220_gryyu"]
+[ext_resource type="Texture2D" uid="uid://d3ltxara56u58" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_stick_r_press.svg" id="221_qb4x8"]
+[ext_resource type="Texture2D" uid="uid://l5mermxob4vp" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_stick_r_right.svg" id="222_e8nxh"]
+[ext_resource type="Texture2D" uid="uid://btxmf60tmv0yi" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_stick_r_up.svg" id="223_hove1"]
+[ext_resource type="Texture2D" uid="uid://b2ibmdyvvu4vk" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_stick_r_vertical.svg" id="224_ylum7"]
+[ext_resource type="Texture2D" uid="uid://dwcwfhgy0s8ko" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_stick_side_l.svg" id="225_bgisd"]
+[ext_resource type="Texture2D" uid="uid://b46mircp1oubb" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_stick_side_r.svg" id="226_x03e2"]
+[ext_resource type="Texture2D" uid="uid://d2jajnsm5mhdm" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_stick_top_l.svg" id="227_sci13"]
+[ext_resource type="Texture2D" uid="uid://bcomg2ofvn5q8" path="res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_stick_top_r.svg" id="228_vgrdp"]
+[ext_resource type="Texture2D" uid="uid://bnoyvo2r8medo" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/controller_playstation1.svg" id="229_qwd6x"]
+[ext_resource type="Texture2D" uid="uid://cff1kh6bmfqre" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/controller_playstation2.svg" id="230_4j26f"]
+[ext_resource type="Texture2D" uid="uid://bpkljo2se73yf" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/controller_playstation3.svg" id="231_j7qxf"]
+[ext_resource type="Texture2D" uid="uid://6eba7nxvwfj" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/controller_playstation4.svg" id="232_qddca"]
+[ext_resource type="Texture2D" uid="uid://c5ymrpb4wdjls" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/controller_playstation5.svg" id="233_nmpnf"]
+[ext_resource type="Texture2D" uid="uid://cnujbu71hoevc" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation3_button_select.svg" id="234_bmw31"]
+[ext_resource type="Texture2D" uid="uid://d05labtdtovca" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation3_button_start.svg" id="235_2ueut"]
+[ext_resource type="Texture2D" uid="uid://cag58sj6osl7j" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation4_button_options.svg" id="236_qj034"]
+[ext_resource type="Texture2D" uid="uid://p4y8tdvo3uug" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation4_button_share.svg" id="237_3rdgt"]
+[ext_resource type="Texture2D" uid="uid://leup4bg7xl2q" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation4_touchpad.svg" id="238_c8x3u"]
+[ext_resource type="Texture2D" uid="uid://bfqu44abqaxxm" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation4_touchpad_grid.svg" id="239_qxuka"]
+[ext_resource type="Texture2D" uid="uid://begjwphy4e8d8" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation4_touchpad_press.svg" id="240_qrb3a"]
+[ext_resource type="Texture2D" uid="uid://bbmd1wykptvku" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation4_touchpad_press_center.svg" id="241_0amsb"]
+[ext_resource type="Texture2D" uid="uid://cgqyxqdssgbp0" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation4_touchpad_press_left.svg" id="242_sjc0r"]
+[ext_resource type="Texture2D" uid="uid://uvn2ta5vccmf" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation4_touchpad_press_right.svg" id="243_lgpm1"]
+[ext_resource type="Texture2D" uid="uid://c61ae37l882if" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation4_touchpad_selected.svg" id="244_o4i1d"]
+[ext_resource type="Texture2D" uid="uid://cpbtmcugm2nmg" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation4_touchpad_swipe_down.svg" id="245_tajrf"]
+[ext_resource type="Texture2D" uid="uid://di8aroyrunwg4" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation4_touchpad_swipe_horizontal.svg" id="246_8osje"]
+[ext_resource type="Texture2D" uid="uid://ct7ey0bbiqap6" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation4_touchpad_swipe_left.svg" id="247_i4f5y"]
+[ext_resource type="Texture2D" uid="uid://cjfconit2uymr" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation4_touchpad_swipe_right.svg" id="248_58ust"]
+[ext_resource type="Texture2D" uid="uid://cbmjikoigj05u" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation4_touchpad_swipe_up.svg" id="249_5k2vj"]
+[ext_resource type="Texture2D" uid="uid://cxcngfrnh3m33" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation4_touchpad_swipe_vertical.svg" id="250_a2m7i"]
+[ext_resource type="Texture2D" uid="uid://d0xrjor02d3fg" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation4_touchpad_touch.svg" id="251_f3myv"]
+[ext_resource type="Texture2D" uid="uid://cs25qbuc5e3nc" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_button_create.svg" id="252_46gsh"]
+[ext_resource type="Texture2D" uid="uid://cq6npk0ff3447" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_button_create_alternative.svg" id="253_81w0p"]
+[ext_resource type="Texture2D" uid="uid://dhf7b2xvwjux4" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_button_mute.svg" id="254_6re75"]
+[ext_resource type="Texture2D" uid="uid://bin1lqq8vh2rw" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_button_options.svg" id="255_x81w6"]
+[ext_resource type="Texture2D" uid="uid://cuwrhnlr6ceyi" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_button_options_alternative.svg" id="256_vwkw7"]
+[ext_resource type="Texture2D" uid="uid://d1uwki0ddq5tu" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_elite_fn_l.svg" id="257_at67v"]
+[ext_resource type="Texture2D" uid="uid://dsu5c6bi7wqrg" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_elite_fn_r.svg" id="258_ypd2s"]
+[ext_resource type="Texture2D" uid="uid://cl0hpi5065o1v" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_elite_lb.svg" id="259_akbyx"]
+[ext_resource type="Texture2D" uid="uid://bjcmd3ygthdht" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_elite_rb.svg" id="260_vk304"]
+[ext_resource type="Texture2D" uid="uid://ceuxvq73sre70" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_touchpad.svg" id="261_1rf0f"]
+[ext_resource type="Texture2D" uid="uid://biltrqulibsx2" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_touchpad_press.svg" id="262_d5mq7"]
+[ext_resource type="Texture2D" uid="uid://dvr74nq7prtrn" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_touchpad_press_center.svg" id="263_ltpvv"]
+[ext_resource type="Texture2D" uid="uid://cj0mvgsx3cef7" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_touchpad_press_left.svg" id="264_b36dk"]
+[ext_resource type="Texture2D" uid="uid://cy20axawbp5r7" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_touchpad_press_right.svg" id="265_0p0qc"]
+[ext_resource type="Texture2D" uid="uid://cv2xf0bgr6sae" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_touchpad_selected.svg" id="266_aascq"]
+[ext_resource type="Texture2D" uid="uid://bvsb6oa0h4ujp" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_touchpad_swipe_down.svg" id="267_q4w1j"]
+[ext_resource type="Texture2D" uid="uid://dn72h8f1iako8" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_touchpad_swipe_horizontal.svg" id="268_ajs58"]
+[ext_resource type="Texture2D" uid="uid://cxlwide3rwmm2" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_touchpad_swipe_left.svg" id="269_r4vki"]
+[ext_resource type="Texture2D" uid="uid://bs0hq50wkheab" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_touchpad_swipe_right.svg" id="270_r5uj7"]
+[ext_resource type="Texture2D" uid="uid://c4o4prwtykcqe" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_touchpad_swipe_up.svg" id="271_q7ax4"]
+[ext_resource type="Texture2D" uid="uid://d2hbbplruqp05" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_touchpad_swipe_vertical.svg" id="272_u2g1g"]
+[ext_resource type="Texture2D" uid="uid://durxrf60e1as5" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_touchpad_touch.svg" id="273_f03x5"]
+[ext_resource type="Texture2D" uid="uid://dg0viq5x50j2a" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_button_analog.svg" id="274_otkhb"]
+[ext_resource type="Texture2D" uid="uid://r8r4w6wdchv5" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_button_circle.svg" id="275_6fcfs"]
+[ext_resource type="Texture2D" uid="uid://cyuyf0l216i0x" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_button_cross.svg" id="276_734l3"]
+[ext_resource type="Texture2D" uid="uid://cflsjor2hs65y" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_button_l3.svg" id="277_b4ai1"]
+[ext_resource type="Texture2D" uid="uid://8dvf4e7c307w" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_button_r3.svg" id="278_0sy50"]
+[ext_resource type="Texture2D" uid="uid://rwalron1osig" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_button_square.svg" id="279_k3k8r"]
+[ext_resource type="Texture2D" uid="uid://bjj1hbui17his" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_button_triangle.svg" id="280_ej0nx"]
+[ext_resource type="Texture2D" uid="uid://1algfv6ykk5k" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_dpad.svg" id="281_3he8q"]
+[ext_resource type="Texture2D" uid="uid://bhf7nlmub486t" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_dpad_all.svg" id="282_aaiqf"]
+[ext_resource type="Texture2D" uid="uid://ddg2wmyfn1dl2" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_dpad_down.svg" id="283_b15ya"]
+[ext_resource type="Texture2D" uid="uid://dr6ybn1lugsfd" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_dpad_horizontal.svg" id="284_3ted2"]
+[ext_resource type="Texture2D" uid="uid://b2rbiv2ak50qg" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_dpad_left.svg" id="285_s1ngj"]
+[ext_resource type="Texture2D" uid="uid://321h7kwn5b13" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_dpad_none.svg" id="286_60os0"]
+[ext_resource type="Texture2D" uid="uid://b5rmuqawc2p2r" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_dpad_right.svg" id="287_ievrl"]
+[ext_resource type="Texture2D" uid="uid://cyv750qrbux6q" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_dpad_up.svg" id="288_quuvo"]
+[ext_resource type="Texture2D" uid="uid://cppts77mvge86" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_dpad_vertical.svg" id="289_1hlr0"]
+[ext_resource type="Texture2D" uid="uid://p53au1bulypt" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_stick_l.svg" id="290_n3qqm"]
+[ext_resource type="Texture2D" uid="uid://djiwvvmiotgsh" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_stick_l_down.svg" id="291_mxh75"]
+[ext_resource type="Texture2D" uid="uid://p1qmx366sijy" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_stick_l_horizontal.svg" id="292_mil83"]
+[ext_resource type="Texture2D" uid="uid://7epbsem27ui0" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_stick_l_left.svg" id="293_e8od3"]
+[ext_resource type="Texture2D" uid="uid://bnvx1vqrcc0v3" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_stick_l_press.svg" id="294_as6u2"]
+[ext_resource type="Texture2D" uid="uid://xwos0wblv7m3" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_stick_l_right.svg" id="295_nhaqh"]
+[ext_resource type="Texture2D" uid="uid://bn67cx2mdk2ow" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_stick_l_up.svg" id="296_7paka"]
+[ext_resource type="Texture2D" uid="uid://yk64ln0f0ha0" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_stick_l_vertical.svg" id="297_spljw"]
+[ext_resource type="Texture2D" uid="uid://ciyirdvwj1x4p" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_stick_r.svg" id="298_jad18"]
+[ext_resource type="Texture2D" uid="uid://ddwcojvhcbted" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_stick_r_down.svg" id="299_jk4wp"]
+[ext_resource type="Texture2D" uid="uid://deswbojrmtwd8" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_stick_r_horizontal.svg" id="300_iiq42"]
+[ext_resource type="Texture2D" uid="uid://duupvrxk74mu6" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_stick_r_left.svg" id="301_va5gr"]
+[ext_resource type="Texture2D" uid="uid://51faw2rybmnt" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_stick_r_press.svg" id="302_jj0g1"]
+[ext_resource type="Texture2D" uid="uid://mjptoo758eg8" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_stick_r_right.svg" id="303_c0pwp"]
+[ext_resource type="Texture2D" uid="uid://c33uyrhw2xsux" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_stick_r_up.svg" id="304_hjy64"]
+[ext_resource type="Texture2D" uid="uid://bru87xxlij5ai" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_stick_r_vertical.svg" id="305_k67t3"]
+[ext_resource type="Texture2D" uid="uid://bswfepq53hhju" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_stick_side_l.svg" id="306_e0cnw"]
+[ext_resource type="Texture2D" uid="uid://dui8w5p4uh1nd" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_stick_side_r.svg" id="307_ypabh"]
+[ext_resource type="Texture2D" uid="uid://5xibue514mag" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_stick_top_l.svg" id="308_4dtqd"]
+[ext_resource type="Texture2D" uid="uid://cf70wf7a185pw" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_stick_top_r.svg" id="309_gi84d"]
+[ext_resource type="Texture2D" uid="uid://dbidru3phffk6" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_trigger_l1.svg" id="310_tak8r"]
+[ext_resource type="Texture2D" uid="uid://bebmy743xywfl" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_trigger_l1_alternative.svg" id="311_osb55"]
+[ext_resource type="Texture2D" uid="uid://capp4xwru32oo" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_trigger_l2.svg" id="312_onm7r"]
+[ext_resource type="Texture2D" uid="uid://l2tow81urw5t" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_trigger_l2_alternative.svg" id="313_cy6n6"]
+[ext_resource type="Texture2D" uid="uid://4jptue2ncj7f" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_trigger_r1.svg" id="314_micvt"]
+[ext_resource type="Texture2D" uid="uid://deufuy7sdxdf1" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_trigger_r1_alternative.svg" id="315_vvg54"]
+[ext_resource type="Texture2D" uid="uid://c21oxmihskeio" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_trigger_r2.svg" id="316_caar2"]
+[ext_resource type="Texture2D" uid="uid://cs32ql23d0ay8" path="res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_trigger_r2_alternative.svg" id="317_ju20n"]
+[ext_resource type="Texture2D" uid="uid://cp7e6pw4m7nqw" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/controller_switch.svg" id="318_b31uw"]
+[ext_resource type="Texture2D" uid="uid://cqchwsmmposne" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/controller_switch_joycon_down.svg" id="319_7auei"]
+[ext_resource type="Texture2D" uid="uid://eio04fetuave" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/controller_switch_joycon_up.svg" id="320_hmsyb"]
+[ext_resource type="Texture2D" uid="uid://bf866xane33nu" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/controller_switch_pro.svg" id="321_powor"]
+[ext_resource type="Texture2D" uid="uid://7amedx7vwj0i" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_button_a.svg" id="322_lsmem"]
+[ext_resource type="Texture2D" uid="uid://bskn3i01eu8wq" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_button_b.svg" id="323_x2hvy"]
+[ext_resource type="Texture2D" uid="uid://bbsyalj1avv40" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_button_home.svg" id="324_6e31l"]
+[ext_resource type="Texture2D" uid="uid://bxim62l6cwxty" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_button_l.svg" id="325_3fb75"]
+[ext_resource type="Texture2D" uid="uid://dsdbbtw2rlcfe" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_button_minus.svg" id="326_sxiia"]
+[ext_resource type="Texture2D" uid="uid://bbsaoa5anqe2g" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_button_plus.svg" id="327_bip11"]
+[ext_resource type="Texture2D" uid="uid://ccjjnnjc5ldfr" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_button_r.svg" id="328_c8vgs"]
+[ext_resource type="Texture2D" uid="uid://jeajy0cgha0y" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_button_sl.svg" id="329_a7cxy"]
+[ext_resource type="Texture2D" uid="uid://bp0ra55ulniab" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_button_sr.svg" id="330_tm8s1"]
+[ext_resource type="Texture2D" uid="uid://l7f0ycaotaj0" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_button_sync.svg" id="331_6qcr6"]
+[ext_resource type="Texture2D" uid="uid://dngerto5mryc8" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_button_x.svg" id="332_56iex"]
+[ext_resource type="Texture2D" uid="uid://dubrow01ege06" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_button_y.svg" id="333_h3tsf"]
+[ext_resource type="Texture2D" uid="uid://10qv8mb4tqpy" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_button_zl.svg" id="334_5bt8k"]
+[ext_resource type="Texture2D" uid="uid://boeekewnwo1ux" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_button_zr.svg" id="335_kci4p"]
+[ext_resource type="Texture2D" uid="uid://c4i0p6mxqikh7" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_buttons.svg" id="336_m88xd"]
+[ext_resource type="Texture2D" uid="uid://bjs5kudj3bu7" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_buttons_all.svg" id="337_rfc70"]
+[ext_resource type="Texture2D" uid="uid://dfv3helsm1qny" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_buttons_down.svg" id="338_v6hw3"]
+[ext_resource type="Texture2D" uid="uid://324v7mfofdhr" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_buttons_horizontal.svg" id="339_5lja4"]
+[ext_resource type="Texture2D" uid="uid://dju8rfbfgamdm" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_buttons_left.svg" id="340_3ofsg"]
+[ext_resource type="Texture2D" uid="uid://durc47pspk7wi" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_buttons_none.svg" id="341_kg6cv"]
+[ext_resource type="Texture2D" uid="uid://c740ggobo5t7g" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_buttons_right.svg" id="342_kjloh"]
+[ext_resource type="Texture2D" uid="uid://cvqbx5s7j0jxy" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_buttons_up.svg" id="343_yfs1n"]
+[ext_resource type="Texture2D" uid="uid://7lll5b3fg8b4" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_buttons_vertical.svg" id="344_8qygc"]
+[ext_resource type="Texture2D" uid="uid://bcwfsbtyukban" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_down.svg" id="345_3b4uf"]
+[ext_resource type="Texture2D" uid="uid://bkmumq3ouwhcs" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_dpad.svg" id="346_gfbdv"]
+[ext_resource type="Texture2D" uid="uid://bnocidb7tk3hs" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_dpad_all.svg" id="347_8tli1"]
+[ext_resource type="Texture2D" uid="uid://30ymgtw27qqd" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_dpad_down.svg" id="348_sj8ha"]
+[ext_resource type="Texture2D" uid="uid://c72omq4cma4h6" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_dpad_horizontal.svg" id="349_226yo"]
+[ext_resource type="Texture2D" uid="uid://knagxr4fgi8n" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_dpad_left.svg" id="350_6ysu7"]
+[ext_resource type="Texture2D" uid="uid://c11nmn6sg26c" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_dpad_none.svg" id="351_tna32"]
+[ext_resource type="Texture2D" uid="uid://cv43x3a1wvx2v" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_dpad_right.svg" id="352_7bgi8"]
+[ext_resource type="Texture2D" uid="uid://b4ngukrihaeiq" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_dpad_up.svg" id="353_x571r"]
+[ext_resource type="Texture2D" uid="uid://djawaiipcu3mi" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_dpad_vertical.svg" id="354_70sf3"]
+[ext_resource type="Texture2D" uid="uid://bh2cqupkspcv0" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_joycon.svg" id="355_hyufy"]
+[ext_resource type="Texture2D" uid="uid://cmycyckcycs8g" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_joycon_left.svg" id="356_cys4c"]
+[ext_resource type="Texture2D" uid="uid://dlmqs15nbjfnf" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_joycon_left_diagonal.svg" id="357_vhm5f"]
+[ext_resource type="Texture2D" uid="uid://8wxv2kgag01g" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_joycon_left_horizontal.svg" id="358_j1x3x"]
+[ext_resource type="Texture2D" uid="uid://e42vi0omsje3" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_joycon_left_rotate.svg" id="359_8vald"]
+[ext_resource type="Texture2D" uid="uid://wmcuc8gperid" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_joycon_left_vertical.svg" id="360_h062v"]
+[ext_resource type="Texture2D" uid="uid://bldpv63w27xbt" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_joycon_right.svg" id="361_l77dx"]
+[ext_resource type="Texture2D" uid="uid://dqrjrewsgmih5" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_joycon_right_diagonal.svg" id="362_mg447"]
+[ext_resource type="Texture2D" uid="uid://doyyqmt1cngf1" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_joycon_right_horizontal.svg" id="363_0ipv5"]
+[ext_resource type="Texture2D" uid="uid://cx55ttrm3ekuq" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_joycon_right_rotate.svg" id="364_dat3e"]
+[ext_resource type="Texture2D" uid="uid://8yk4mj68cv7" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_joycon_right_vertical.svg" id="365_bnw24"]
+[ext_resource type="Texture2D" uid="uid://crrmk5fl0qyk2" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_left.svg" id="366_710ca"]
+[ext_resource type="Texture2D" uid="uid://bp57q7ar5qwam" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_right.svg" id="367_b8xp7"]
+[ext_resource type="Texture2D" uid="uid://c621ca2yfpkx0" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_stick_l.svg" id="368_y6kgm"]
+[ext_resource type="Texture2D" uid="uid://bk6bocmf6c0xm" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_stick_l_down.svg" id="369_iqec6"]
+[ext_resource type="Texture2D" uid="uid://bc43ip5pv6y43" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_stick_l_horizontal.svg" id="370_yia8v"]
+[ext_resource type="Texture2D" uid="uid://cfrkebkxfu4um" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_stick_l_left.svg" id="371_kcdvn"]
+[ext_resource type="Texture2D" uid="uid://bb5kt3tu8j47t" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_stick_l_press.svg" id="372_uosn2"]
+[ext_resource type="Texture2D" uid="uid://3ugh6hda4oo7" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_stick_l_right.svg" id="373_vabvt"]
+[ext_resource type="Texture2D" uid="uid://d0irxke5lgc1y" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_stick_l_up.svg" id="374_tuj7b"]
+[ext_resource type="Texture2D" uid="uid://ca5s4pot1y1yn" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_stick_l_vertical.svg" id="375_xc7td"]
+[ext_resource type="Texture2D" uid="uid://bb0vgfb4726k6" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_stick_r.svg" id="376_bthi1"]
+[ext_resource type="Texture2D" uid="uid://ct0w78a1n6o2w" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_stick_r_down.svg" id="377_clf5o"]
+[ext_resource type="Texture2D" uid="uid://cn5wn2ply6s8s" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_stick_r_horizontal.svg" id="378_wtrjk"]
+[ext_resource type="Texture2D" uid="uid://dm0kt25wv7b0s" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_stick_r_left.svg" id="379_vck6s"]
+[ext_resource type="Texture2D" uid="uid://bjguvl8bj815" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_stick_r_press.svg" id="380_t1ydt"]
+[ext_resource type="Texture2D" uid="uid://capaibvba55sn" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_stick_r_right.svg" id="381_stwsr"]
+[ext_resource type="Texture2D" uid="uid://cpr5idiwtjab1" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_stick_r_up.svg" id="382_4f2rk"]
+[ext_resource type="Texture2D" uid="uid://dtft07ao5r0gu" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_stick_r_vertical.svg" id="383_nlf1t"]
+[ext_resource type="Texture2D" uid="uid://c8fyyk1ay6bgu" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_stick_side_l.svg" id="384_4ujg8"]
+[ext_resource type="Texture2D" uid="uid://csntfodxxbi6c" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_stick_side_r.svg" id="385_tryq7"]
+[ext_resource type="Texture2D" uid="uid://dybgngkdr1epm" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_stick_top_l.svg" id="386_lvlrr"]
+[ext_resource type="Texture2D" uid="uid://dm1gkmrvdckob" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_stick_top_r.svg" id="387_ujbrb"]
+[ext_resource type="Texture2D" uid="uid://cmhq8dy2w230c" path="res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_up.svg" id="388_ipm7q"]
+[ext_resource type="Texture2D" uid="uid://tcebvqiu8gn7" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/controller_steamdeck.svg" id="389_p2skl"]
+[ext_resource type="Texture2D" uid="uid://62jkadnd1b1e" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_button_a.svg" id="390_5n150"]
+[ext_resource type="Texture2D" uid="uid://bin6imxs6udf1" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_button_b.svg" id="391_x4nfn"]
+[ext_resource type="Texture2D" uid="uid://dn4whvsq8owpf" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_button_guide.svg" id="392_tfoy3"]
+[ext_resource type="Texture2D" uid="uid://ck8kd5td7fv56" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_button_l1.svg" id="393_mtqua"]
+[ext_resource type="Texture2D" uid="uid://dr4ve6423ba6u" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_button_l2.svg" id="394_720oo"]
+[ext_resource type="Texture2D" uid="uid://beqplywq5dt6b" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_button_l4.svg" id="395_hcxcu"]
+[ext_resource type="Texture2D" uid="uid://ca88yxkc1w70e" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_button_l5.svg" id="396_ekahl"]
+[ext_resource type="Texture2D" uid="uid://cmuc8aaxdyw2k" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_button_options.svg" id="397_i8jhk"]
+[ext_resource type="Texture2D" uid="uid://cgrxyxyjv73jf" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_button_quickaccess.svg" id="398_8eqja"]
+[ext_resource type="Texture2D" uid="uid://colnwf7g4kcnc" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_button_r1.svg" id="399_lndqr"]
+[ext_resource type="Texture2D" uid="uid://dq7liv1xcpcag" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_button_r2.svg" id="400_5hgrm"]
+[ext_resource type="Texture2D" uid="uid://cokvbl8aer0t8" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_button_r4.svg" id="401_l2oh3"]
+[ext_resource type="Texture2D" uid="uid://486eysbwmra6" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_button_r5.svg" id="402_tfoy6"]
+[ext_resource type="Texture2D" uid="uid://bpfl7o7qk56rq" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_button_view.svg" id="403_oe7fx"]
+[ext_resource type="Texture2D" uid="uid://oqa01qcd6yl7" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_button_x.svg" id="404_htouv"]
+[ext_resource type="Texture2D" uid="uid://cystw1yd8lqpq" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_button_y.svg" id="405_6iq61"]
+[ext_resource type="Texture2D" uid="uid://qewaym6lqp6b" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_dpad.svg" id="406_q80r7"]
+[ext_resource type="Texture2D" uid="uid://dbcipcd1c25et" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_dpad_all.svg" id="407_d8kdv"]
+[ext_resource type="Texture2D" uid="uid://ctmop23ovu0m5" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_dpad_down.svg" id="408_suaxd"]
+[ext_resource type="Texture2D" uid="uid://bi6dlkqoyicfc" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_dpad_horizontal.svg" id="409_jfmp1"]
+[ext_resource type="Texture2D" uid="uid://cmc1ocqn2aw6g" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_dpad_left.svg" id="410_ps3v5"]
+[ext_resource type="Texture2D" uid="uid://wyvq0fhllmi" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_dpad_none.svg" id="411_usd2q"]
+[ext_resource type="Texture2D" uid="uid://b81rgu18ebw11" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_dpad_right.svg" id="412_gmsnx"]
+[ext_resource type="Texture2D" uid="uid://7vqu2a5k2rv4" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_dpad_up.svg" id="413_a1qos"]
+[ext_resource type="Texture2D" uid="uid://kuu0df73pgcu" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_dpad_vertical.svg" id="414_gqxyh"]
+[ext_resource type="Texture2D" uid="uid://dgqtnudcj00i6" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_stick_l.svg" id="415_41sf2"]
+[ext_resource type="Texture2D" uid="uid://bcytxwda6a4jn" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_stick_l_down.svg" id="416_8gqlf"]
+[ext_resource type="Texture2D" uid="uid://bm6lsmsbdpyc0" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_stick_l_horizontal.svg" id="417_ly6p3"]
+[ext_resource type="Texture2D" uid="uid://ddshqoppfw33e" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_stick_l_left.svg" id="418_d4dwp"]
+[ext_resource type="Texture2D" uid="uid://d3i32ailepk0v" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_stick_l_press.svg" id="419_35hbb"]
+[ext_resource type="Texture2D" uid="uid://cy8n0re2ccpph" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_stick_l_right.svg" id="420_veetb"]
+[ext_resource type="Texture2D" uid="uid://0accf12wiqs8" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_stick_l_up.svg" id="421_g4tn2"]
+[ext_resource type="Texture2D" uid="uid://dti4syk18sjrm" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_stick_l_vertical.svg" id="422_ij5m6"]
+[ext_resource type="Texture2D" uid="uid://cw7kjpnf1cexk" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_stick_r.svg" id="423_fqc6l"]
+[ext_resource type="Texture2D" uid="uid://dso5sye6wlo2f" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_stick_r_down.svg" id="424_chxvd"]
+[ext_resource type="Texture2D" uid="uid://dx42wcqvk6v7d" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_stick_r_horizontal.svg" id="425_cpeu7"]
+[ext_resource type="Texture2D" uid="uid://bcsq8xd6pf2ps" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_stick_r_left.svg" id="426_d4h0k"]
+[ext_resource type="Texture2D" uid="uid://b6go0k4fqdfqn" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_stick_r_press.svg" id="427_1oawn"]
+[ext_resource type="Texture2D" uid="uid://c753mit4trwtp" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_stick_r_right.svg" id="428_3wr7s"]
+[ext_resource type="Texture2D" uid="uid://gsqas6aip8lt" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_stick_r_up.svg" id="429_ooh21"]
+[ext_resource type="Texture2D" uid="uid://bfmurey5hrtai" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_stick_r_vertical.svg" id="430_ulmdl"]
+[ext_resource type="Texture2D" uid="uid://c7xbqjy1vi2oh" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_stick_side_l.svg" id="431_86h4x"]
+[ext_resource type="Texture2D" uid="uid://bgcvhsq4b2py2" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_stick_side_r.svg" id="432_x72ba"]
+[ext_resource type="Texture2D" uid="uid://cq3cbaohv5ywt" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_stick_top_l.svg" id="433_hyijm"]
+[ext_resource type="Texture2D" uid="uid://devxrh7nm43jv" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_stick_top_r.svg" id="434_eeesw"]
+[ext_resource type="Texture2D" uid="uid://dgspi8yb01wgl" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad.svg" id="435_1eh7n"]
+[ext_resource type="Texture2D" uid="uid://cxuotqevlp2kt" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_all.svg" id="436_n5jk7"]
+[ext_resource type="Texture2D" uid="uid://hynf6wk5i5cw" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_down.svg" id="437_ugyma"]
+[ext_resource type="Texture2D" uid="uid://cvxkv2iv8efep" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_horizontal.svg" id="438_tlyal"]
+[ext_resource type="Texture2D" uid="uid://bybxbmots6t80" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_l.svg" id="439_nwxu5"]
+[ext_resource type="Texture2D" uid="uid://duuufobaf86ns" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_l_all.svg" id="440_i178q"]
+[ext_resource type="Texture2D" uid="uid://bmop0lvjuat01" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_l_down.svg" id="441_jgw6s"]
+[ext_resource type="Texture2D" uid="uid://dklsvcr5p1ftc" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_l_horizontal.svg" id="442_ufyq0"]
+[ext_resource type="Texture2D" uid="uid://ql6r5iqcocrm" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_l_left.svg" id="443_g1hr1"]
+[ext_resource type="Texture2D" uid="uid://34fjlwcvm5ac" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_l_right.svg" id="444_2acqs"]
+[ext_resource type="Texture2D" uid="uid://dfolejsww7qin" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_l_up.svg" id="445_1rvmn"]
+[ext_resource type="Texture2D" uid="uid://wu0yjbppxrtb" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_l_vertical.svg" id="446_x52dk"]
+[ext_resource type="Texture2D" uid="uid://cwwvur3eukgo0" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_left.svg" id="447_2s8e4"]
+[ext_resource type="Texture2D" uid="uid://irgv0m0q3mk3" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_r.svg" id="448_p4iu3"]
+[ext_resource type="Texture2D" uid="uid://7fhetxvv8xfd" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_r_all.svg" id="449_nhlp2"]
+[ext_resource type="Texture2D" uid="uid://crcvj3s024tli" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_r_down.svg" id="450_snycx"]
+[ext_resource type="Texture2D" uid="uid://duf44qfx7tyko" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_r_horizontal.svg" id="451_tw5h5"]
+[ext_resource type="Texture2D" uid="uid://e75sockne3h0" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_r_left.svg" id="452_u8h0u"]
+[ext_resource type="Texture2D" uid="uid://cj0w2lx1wsq16" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_r_right.svg" id="453_gnsg2"]
+[ext_resource type="Texture2D" uid="uid://37ro351l3vit" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_r_up.svg" id="454_evfhi"]
+[ext_resource type="Texture2D" uid="uid://cr05yu586uj8c" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_r_vertical.svg" id="455_1o1nx"]
+[ext_resource type="Texture2D" uid="uid://cveiymv7c3rip" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_right.svg" id="456_q80be"]
+[ext_resource type="Texture2D" uid="uid://bndltdq7drv5e" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_up.svg" id="457_2bsvi"]
+[ext_resource type="Texture2D" uid="uid://3dd7m5qp6ahn" path="res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_vertical.svg" id="458_v6q2y"]
+
+[node name="InputIconMapper" unique_id=2136107125 instance=ExtResource("1_7volr")]
+replace_strings = {
+"Capslock": "Caps Lock",
+"Generic Stick": "Generic Left Stick",
+"Guide": "Home",
+"Slash Back": "Back Slash",
+"Slash Forward": "Slash",
+"Stick L": "Left Stick",
+"Stick R": "Right Stick",
+"Trigger L 1": "Left Shoulder",
+"Trigger L 2": "Left Trigger",
+"Trigger R 1": "Right Shoulder",
+"Trigger R 2": "Right Trigger"
+}
+filtered_strings = Array[String](["keyboard", "color", "button", "arrow"])
+matching_icons = {
+"": ExtResource("2_4ibcp"),
+"0": ExtResource("3_8rt22"),
+"1": ExtResource("4_i4x6v"),
+"2": ExtResource("5_pvdm1"),
+"3": ExtResource("6_s2xyt"),
+"4": ExtResource("7_npeun"),
+"5": ExtResource("8_e4tvq"),
+"6": ExtResource("9_6qi7f"),
+"7": ExtResource("10_8y4yk"),
+"8": ExtResource("11_hmv83"),
+"9": ExtResource("12_32s5k"),
+"A": ExtResource("13_rnk27"),
+"Alt": ExtResource("14_kus6e"),
+"Any": ExtResource("15_isvjw"),
+"Apostrophe": ExtResource("16_ajjb2"),
+"Arrows": ExtResource("21_gk5b7"),
+"Arrows All": ExtResource("22_dotyd"),
+"Arrows Down": ExtResource("23_pk0er"),
+"Arrows Horizontal": ExtResource("24_46bop"),
+"Arrows Left": ExtResource("25_d56os"),
+"Arrows None": ExtResource("26_hscvu"),
+"Arrows Right": ExtResource("27_oxx33"),
+"Arrows Up": ExtResource("28_ak4qe"),
+"Arrows Vertical": ExtResource("29_88ijl"),
+"Asterisk": ExtResource("30_j811d"),
+"B": ExtResource("31_pafhy"),
+"Back Slash": ExtResource("103_a0351"),
+"Backspace": ExtResource("32_2ctuq"),
+"Backspace Icon": ExtResource("33_sskqb"),
+"Backspace Icon Alternative": ExtResource("34_d4voo"),
+"Bracket Close": ExtResource("35_aydam"),
+"Bracket Greater": ExtResource("36_2n40n"),
+"Bracket Less": ExtResource("37_oboo1"),
+"Bracket Open": ExtResource("38_t2p1a"),
+"C": ExtResource("39_ddkqp"),
+"Caps Lock": ExtResource("40_falax"),
+"Caps Lock Icon": ExtResource("41_j0i0h"),
+"Caret": ExtResource("42_rpnpi"),
+"Colon": ExtResource("43_80i87"),
+"Comma": ExtResource("44_21env"),
+"Command": ExtResource("45_nvwwg"),
+"Controller Playstation 1": ExtResource("229_qwd6x"),
+"Controller Playstation 2": ExtResource("230_4j26f"),
+"Controller Playstation 3": ExtResource("231_j7qxf"),
+"Controller Playstation 4": ExtResource("232_qddca"),
+"Controller Playstation 5": ExtResource("233_nmpnf"),
+"Controller Steamdeck": ExtResource("389_p2skl"),
+"Controller Switch": ExtResource("318_b31uw"),
+"Controller Switch Joycon Down": ExtResource("319_7auei"),
+"Controller Switch Joycon Up": ExtResource("320_hmsyb"),
+"Controller Switch Pro": ExtResource("321_powor"),
+"Controller Xbox 360": ExtResource("166_3ipo4"),
+"Controller Xbox Adaptive": ExtResource("167_wurgy"),
+"Controller Xboxone": ExtResource("168_t3um6"),
+"Controller Xboxseries": ExtResource("169_f27pk"),
+"Ctrl": ExtResource("46_5500v"),
+"D": ExtResource("47_8b288"),
+"Delete": ExtResource("48_pa258"),
+"Down": ExtResource("17_2g7hn"),
+"E": ExtResource("49_8qnp0"),
+"End": ExtResource("50_7gwni"),
+"Enter": ExtResource("51_n8lg8"),
+"Equals": ExtResource("52_fetts"),
+"Escape": ExtResource("53_ujrqw"),
+"Exclamation": ExtResource("54_rpho2"),
+"F": ExtResource("55_b7dn7"),
+"F 1": ExtResource("56_xbimt"),
+"F 10": ExtResource("57_gqv4f"),
+"F 11": ExtResource("58_xyr8e"),
+"F 12": ExtResource("59_hjs0d"),
+"F 2": ExtResource("60_dvxm7"),
+"F 3": ExtResource("61_irpfq"),
+"F 4": ExtResource("62_sedgd"),
+"F 5": ExtResource("63_5766i"),
+"F 6": ExtResource("64_y5xqu"),
+"F 7": ExtResource("65_oom5u"),
+"F 8": ExtResource("66_hiocr"),
+"F 9": ExtResource("67_2hdk2"),
+"Function": ExtResource("68_iul8f"),
+"G": ExtResource("69_x3po6"),
+"Generic": ExtResource("134_2577f"),
+"Generic Circle": ExtResource("135_7nfw1"),
+"Generic Circle Fill": ExtResource("136_lln38"),
+"Generic Finger": ExtResource("137_mv7yk"),
+"Generic Finger Pressed": ExtResource("138_x0eew"),
+"Generic Joystick": ExtResource("148_6i2vg"),
+"Generic Joystick Horizontal": ExtResource("149_5fq7g"),
+"Generic Joystick Left": ExtResource("150_g8s4q"),
+"Generic Joystick Red": ExtResource("151_2dalu"),
+"Generic Joystick Red Horizontal": ExtResource("152_gxwb3"),
+"Generic Joystick Red Left": ExtResource("153_hhifm"),
+"Generic Joystick Red Right": ExtResource("154_idsl7"),
+"Generic Joystick Right": ExtResource("155_ydet0"),
+"Generic Left Stick": ExtResource("156_gh644"),
+"Generic Left Stick Down": ExtResource("157_0cb63"),
+"Generic Left Stick Horizontal": ExtResource("158_wlfyo"),
+"Generic Left Stick Left": ExtResource("159_imb5j"),
+"Generic Left Stick Press": ExtResource("160_vh4dg"),
+"Generic Left Stick Right": ExtResource("161_ftvkk"),
+"Generic Left Stick Side": ExtResource("162_55tio"),
+"Generic Left Stick Up": ExtResource("163_gkopo"),
+"Generic Left Stick Vertical": ExtResource("164_ma14a"),
+"Generic Pressed": ExtResource("139_c6amy"),
+"Generic Square": ExtResource("140_6iwxc"),
+"Generic Square Fill": ExtResource("141_ielwd"),
+"Generic Trigger A": ExtResource("142_j4jop"),
+"Generic Trigger A Fill": ExtResource("143_wrf4v"),
+"Generic Trigger B": ExtResource("144_uirii"),
+"Generic Trigger B Fill": ExtResource("145_6c6yd"),
+"Generic Trigger C": ExtResource("146_pe1u6"),
+"Generic Trigger C Fill": ExtResource("147_cr7lm"),
+"H": ExtResource("70_2sn6m"),
+"Home": ExtResource("71_bw5xg"),
+"I": ExtResource("72_gnpxk"),
+"Insert": ExtResource("73_hh6tm"),
+"J": ExtResource("74_crcw8"),
+"K": ExtResource("75_yxbmf"),
+"L": ExtResource("76_qpn11"),
+"Left": ExtResource("18_xb2bo"),
+"M": ExtResource("77_60dra"),
+"Minus": ExtResource("78_am8jt"),
+"Mouse": ExtResource("120_pvk7o"),
+"Mouse Horizontal": ExtResource("121_t7dp8"),
+"Mouse Left": ExtResource("122_1nvpa"),
+"Mouse Move": ExtResource("123_i61dv"),
+"Mouse Right": ExtResource("124_b7q0g"),
+"Mouse Scroll": ExtResource("125_m3rrw"),
+"Mouse Scroll Down": ExtResource("126_hu31u"),
+"Mouse Scroll Up": ExtResource("127_s113t"),
+"Mouse Scroll Vertical": ExtResource("128_tscyi"),
+"Mouse Side": ExtResource("129_wg7x3"),
+"Mouse Side Back": ExtResource("130_xlleu"),
+"Mouse Side Forward": ExtResource("131_82omr"),
+"Mouse Small": ExtResource("132_rrhr3"),
+"Mouse Vertical": ExtResource("133_12d3j"),
+"N": ExtResource("79_pmnb3"),
+"Numlock": ExtResource("80_1xv0g"),
+"Numpad Enter": ExtResource("81_tp146"),
+"Numpad Plus": ExtResource("82_m0kqo"),
+"O": ExtResource("83_xfe5e"),
+"Option": ExtResource("84_lywis"),
+"P": ExtResource("85_g2kou"),
+"Page Down": ExtResource("86_ve0rb"),
+"Page Up": ExtResource("87_8utsm"),
+"Pause": ExtResource("88_tbcik"),
+"Pause Break": ExtResource("89_dvmda"),
+"Period": ExtResource("90_kou0b"),
+"Playstation 3 Select": ExtResource("234_bmw31"),
+"Playstation 3 Start": ExtResource("235_2ueut"),
+"Playstation 4 Options": ExtResource("236_qj034"),
+"Playstation 4 Share": ExtResource("237_3rdgt"),
+"Playstation 4 Touchpad": ExtResource("238_c8x3u"),
+"Playstation 4 Touchpad Grid": ExtResource("239_qxuka"),
+"Playstation 4 Touchpad Press": ExtResource("240_qrb3a"),
+"Playstation 4 Touchpad Press Center": ExtResource("241_0amsb"),
+"Playstation 4 Touchpad Press Left": ExtResource("242_sjc0r"),
+"Playstation 4 Touchpad Press Right": ExtResource("243_lgpm1"),
+"Playstation 4 Touchpad Selected": ExtResource("244_o4i1d"),
+"Playstation 4 Touchpad Swipe Down": ExtResource("245_tajrf"),
+"Playstation 4 Touchpad Swipe Horizontal": ExtResource("246_8osje"),
+"Playstation 4 Touchpad Swipe Left": ExtResource("247_i4f5y"),
+"Playstation 4 Touchpad Swipe Right": ExtResource("248_58ust"),
+"Playstation 4 Touchpad Swipe Up": ExtResource("249_5k2vj"),
+"Playstation 4 Touchpad Swipe Vertical": ExtResource("250_a2m7i"),
+"Playstation 4 Touchpad Touch": ExtResource("251_f3myv"),
+"Playstation 5 Create": ExtResource("252_46gsh"),
+"Playstation 5 Create Alternative": ExtResource("253_81w0p"),
+"Playstation 5 Elite Fn L": ExtResource("257_at67v"),
+"Playstation 5 Elite Fn R": ExtResource("258_ypd2s"),
+"Playstation 5 Elite Left Shoulder": ExtResource("259_akbyx"),
+"Playstation 5 Elite Right Shoulder": ExtResource("260_vk304"),
+"Playstation 5 Mute": ExtResource("254_6re75"),
+"Playstation 5 Options": ExtResource("255_x81w6"),
+"Playstation 5 Options Alternative": ExtResource("256_vwkw7"),
+"Playstation 5 Touchpad": ExtResource("261_1rf0f"),
+"Playstation 5 Touchpad Press": ExtResource("262_d5mq7"),
+"Playstation 5 Touchpad Press Center": ExtResource("263_ltpvv"),
+"Playstation 5 Touchpad Press Left": ExtResource("264_b36dk"),
+"Playstation 5 Touchpad Press Right": ExtResource("265_0p0qc"),
+"Playstation 5 Touchpad Selected": ExtResource("266_aascq"),
+"Playstation 5 Touchpad Swipe Down": ExtResource("267_q4w1j"),
+"Playstation 5 Touchpad Swipe Horizontal": ExtResource("268_ajs58"),
+"Playstation 5 Touchpad Swipe Left": ExtResource("269_r4vki"),
+"Playstation 5 Touchpad Swipe Right": ExtResource("270_r5uj7"),
+"Playstation 5 Touchpad Swipe Up": ExtResource("271_q7ax4"),
+"Playstation 5 Touchpad Swipe Vertical": ExtResource("272_u2g1g"),
+"Playstation 5 Touchpad Touch": ExtResource("273_f03x5"),
+"Playstation Analog": ExtResource("274_otkhb"),
+"Playstation Circle": ExtResource("275_6fcfs"),
+"Playstation Cross": ExtResource("276_734l3"),
+"Playstation Dpad": ExtResource("281_3he8q"),
+"Playstation Dpad All": ExtResource("282_aaiqf"),
+"Playstation Dpad Down": ExtResource("283_b15ya"),
+"Playstation Dpad Horizontal": ExtResource("284_3ted2"),
+"Playstation Dpad Left": ExtResource("285_s1ngj"),
+"Playstation Dpad None": ExtResource("286_60os0"),
+"Playstation Dpad Right": ExtResource("287_ievrl"),
+"Playstation Dpad Up": ExtResource("288_quuvo"),
+"Playstation Dpad Vertical": ExtResource("289_1hlr0"),
+"Playstation L 3": ExtResource("277_b4ai1"),
+"Playstation Left Shoulder": ExtResource("310_tak8r"),
+"Playstation Left Shoulder Alternative": ExtResource("311_osb55"),
+"Playstation Left Stick": ExtResource("290_n3qqm"),
+"Playstation Left Stick Down": ExtResource("291_mxh75"),
+"Playstation Left Stick Horizontal": ExtResource("292_mil83"),
+"Playstation Left Stick Left": ExtResource("293_e8od3"),
+"Playstation Left Stick Press": ExtResource("294_as6u2"),
+"Playstation Left Stick Right": ExtResource("295_nhaqh"),
+"Playstation Left Stick Up": ExtResource("296_7paka"),
+"Playstation Left Stick Vertical": ExtResource("297_spljw"),
+"Playstation Left Trigger": ExtResource("312_onm7r"),
+"Playstation Left Trigger Alternative": ExtResource("313_cy6n6"),
+"Playstation R 3": ExtResource("278_0sy50"),
+"Playstation Right Shoulder": ExtResource("314_micvt"),
+"Playstation Right Shoulder Alternative": ExtResource("315_vvg54"),
+"Playstation Right Stick": ExtResource("298_jad18"),
+"Playstation Right Stick Down": ExtResource("299_jk4wp"),
+"Playstation Right Stick Horizontal": ExtResource("300_iiq42"),
+"Playstation Right Stick Left": ExtResource("301_va5gr"),
+"Playstation Right Stick Press": ExtResource("302_jj0g1"),
+"Playstation Right Stick Right": ExtResource("303_c0pwp"),
+"Playstation Right Stick Up": ExtResource("304_hjy64"),
+"Playstation Right Stick Vertical": ExtResource("305_k67t3"),
+"Playstation Right Trigger": ExtResource("316_caar2"),
+"Playstation Right Trigger Alternative": ExtResource("317_ju20n"),
+"Playstation Square": ExtResource("279_k3k8r"),
+"Playstation Stick Side L": ExtResource("306_e0cnw"),
+"Playstation Stick Side R": ExtResource("307_ypabh"),
+"Playstation Stick Top L": ExtResource("308_4dtqd"),
+"Playstation Stick Top R": ExtResource("309_gi84d"),
+"Playstation Triangle": ExtResource("280_ej0nx"),
+"Plus": ExtResource("91_4600m"),
+"Printscreen": ExtResource("92_1hpry"),
+"Q": ExtResource("93_o0c1t"),
+"Question": ExtResource("94_nsr6r"),
+"Quote": ExtResource("95_tb3l6"),
+"R": ExtResource("96_y1bva"),
+"Return": ExtResource("97_vx3uw"),
+"Right": ExtResource("19_nnxkh"),
+"S": ExtResource("98_fjefk"),
+"Scroll Lock": ExtResource("99_r7lu0"),
+"Semicolon": ExtResource("100_kik6o"),
+"Shift": ExtResource("101_rs6ey"),
+"Shift Icon": ExtResource("102_fl58m"),
+"Slash": ExtResource("104_xak27"),
+"Space": ExtResource("105_hunfr"),
+"Space Icon": ExtResource("106_dbahc"),
+"Steamdeck A": ExtResource("390_5n150"),
+"Steamdeck B": ExtResource("391_x4nfn"),
+"Steamdeck Dpad": ExtResource("406_q80r7"),
+"Steamdeck Dpad All": ExtResource("407_d8kdv"),
+"Steamdeck Dpad Down": ExtResource("408_suaxd"),
+"Steamdeck Dpad Horizontal": ExtResource("409_jfmp1"),
+"Steamdeck Dpad Left": ExtResource("410_ps3v5"),
+"Steamdeck Dpad None": ExtResource("411_usd2q"),
+"Steamdeck Dpad Right": ExtResource("412_gmsnx"),
+"Steamdeck Dpad Up": ExtResource("413_a1qos"),
+"Steamdeck Dpad Vertical": ExtResource("414_gqxyh"),
+"Steamdeck Home": ExtResource("392_tfoy3"),
+"Steamdeck L 4": ExtResource("395_hcxcu"),
+"Steamdeck L 5": ExtResource("396_ekahl"),
+"Steamdeck Left Shoulder": ExtResource("393_mtqua"),
+"Steamdeck Left Stick": ExtResource("415_41sf2"),
+"Steamdeck Left Stick Down": ExtResource("416_8gqlf"),
+"Steamdeck Left Stick Horizontal": ExtResource("417_ly6p3"),
+"Steamdeck Left Stick Left": ExtResource("418_d4dwp"),
+"Steamdeck Left Stick Press": ExtResource("419_35hbb"),
+"Steamdeck Left Stick Right": ExtResource("420_veetb"),
+"Steamdeck Left Stick Up": ExtResource("421_g4tn2"),
+"Steamdeck Left Stick Vertical": ExtResource("422_ij5m6"),
+"Steamdeck Left Trigger": ExtResource("394_720oo"),
+"Steamdeck Options": ExtResource("397_i8jhk"),
+"Steamdeck Quickaccess": ExtResource("398_8eqja"),
+"Steamdeck R 4": ExtResource("401_l2oh3"),
+"Steamdeck R 5": ExtResource("402_tfoy6"),
+"Steamdeck Right Shoulder": ExtResource("399_lndqr"),
+"Steamdeck Right Stick": ExtResource("423_fqc6l"),
+"Steamdeck Right Stick Down": ExtResource("424_chxvd"),
+"Steamdeck Right Stick Horizontal": ExtResource("425_cpeu7"),
+"Steamdeck Right Stick Left": ExtResource("426_d4h0k"),
+"Steamdeck Right Stick Press": ExtResource("427_1oawn"),
+"Steamdeck Right Stick Right": ExtResource("428_3wr7s"),
+"Steamdeck Right Stick Up": ExtResource("429_ooh21"),
+"Steamdeck Right Stick Vertical": ExtResource("430_ulmdl"),
+"Steamdeck Right Trigger": ExtResource("400_5hgrm"),
+"Steamdeck Stick Side L": ExtResource("431_86h4x"),
+"Steamdeck Stick Side R": ExtResource("432_x72ba"),
+"Steamdeck Stick Top L": ExtResource("433_hyijm"),
+"Steamdeck Stick Top R": ExtResource("434_eeesw"),
+"Steamdeck Trackpad": ExtResource("435_1eh7n"),
+"Steamdeck Trackpad All": ExtResource("436_n5jk7"),
+"Steamdeck Trackpad Down": ExtResource("437_ugyma"),
+"Steamdeck Trackpad Horizontal": ExtResource("438_tlyal"),
+"Steamdeck Trackpad L": ExtResource("439_nwxu5"),
+"Steamdeck Trackpad L All": ExtResource("440_i178q"),
+"Steamdeck Trackpad L Down": ExtResource("441_jgw6s"),
+"Steamdeck Trackpad L Horizontal": ExtResource("442_ufyq0"),
+"Steamdeck Trackpad L Left": ExtResource("443_g1hr1"),
+"Steamdeck Trackpad L Right": ExtResource("444_2acqs"),
+"Steamdeck Trackpad L Up": ExtResource("445_1rvmn"),
+"Steamdeck Trackpad L Vertical": ExtResource("446_x52dk"),
+"Steamdeck Trackpad Left": ExtResource("447_2s8e4"),
+"Steamdeck Trackpad R": ExtResource("448_p4iu3"),
+"Steamdeck Trackpad R All": ExtResource("449_nhlp2"),
+"Steamdeck Trackpad R Down": ExtResource("450_snycx"),
+"Steamdeck Trackpad R Horizontal": ExtResource("451_tw5h5"),
+"Steamdeck Trackpad R Left": ExtResource("452_u8h0u"),
+"Steamdeck Trackpad R Right": ExtResource("453_gnsg2"),
+"Steamdeck Trackpad R Up": ExtResource("454_evfhi"),
+"Steamdeck Trackpad R Vertical": ExtResource("455_1o1nx"),
+"Steamdeck Trackpad Right": ExtResource("456_q80be"),
+"Steamdeck Trackpad Up": ExtResource("457_2bsvi"),
+"Steamdeck Trackpad Vertical": ExtResource("458_v6q2y"),
+"Steamdeck View": ExtResource("403_oe7fx"),
+"Steamdeck X": ExtResource("404_htouv"),
+"Steamdeck Y": ExtResource("405_6iq61"),
+"Switch A": ExtResource("322_lsmem"),
+"Switch B": ExtResource("323_x2hvy"),
+"Switch Buttons": ExtResource("336_m88xd"),
+"Switch Buttons All": ExtResource("337_rfc70"),
+"Switch Buttons Down": ExtResource("338_v6hw3"),
+"Switch Buttons Horizontal": ExtResource("339_5lja4"),
+"Switch Buttons Left": ExtResource("340_3ofsg"),
+"Switch Buttons None": ExtResource("341_kg6cv"),
+"Switch Buttons Right": ExtResource("342_kjloh"),
+"Switch Buttons Up": ExtResource("343_yfs1n"),
+"Switch Buttons Vertical": ExtResource("344_8qygc"),
+"Switch Down": ExtResource("345_3b4uf"),
+"Switch Dpad": ExtResource("346_gfbdv"),
+"Switch Dpad All": ExtResource("347_8tli1"),
+"Switch Dpad Down": ExtResource("348_sj8ha"),
+"Switch Dpad Horizontal": ExtResource("349_226yo"),
+"Switch Dpad Left": ExtResource("350_6ysu7"),
+"Switch Dpad None": ExtResource("351_tna32"),
+"Switch Dpad Right": ExtResource("352_7bgi8"),
+"Switch Dpad Up": ExtResource("353_x571r"),
+"Switch Dpad Vertical": ExtResource("354_70sf3"),
+"Switch Home": ExtResource("324_6e31l"),
+"Switch Joycon": ExtResource("355_hyufy"),
+"Switch Joycon Left": ExtResource("356_cys4c"),
+"Switch Joycon Left Diagonal": ExtResource("357_vhm5f"),
+"Switch Joycon Left Horizontal": ExtResource("358_j1x3x"),
+"Switch Joycon Left Rotate": ExtResource("359_8vald"),
+"Switch Joycon Left Vertical": ExtResource("360_h062v"),
+"Switch Joycon Right": ExtResource("361_l77dx"),
+"Switch Joycon Right Diagonal": ExtResource("362_mg447"),
+"Switch Joycon Right Horizontal": ExtResource("363_0ipv5"),
+"Switch Joycon Right Rotate": ExtResource("364_dat3e"),
+"Switch Joycon Right Vertical": ExtResource("365_bnw24"),
+"Switch L": ExtResource("325_3fb75"),
+"Switch Left": ExtResource("366_710ca"),
+"Switch Left Stick": ExtResource("368_y6kgm"),
+"Switch Left Stick Down": ExtResource("369_iqec6"),
+"Switch Left Stick Horizontal": ExtResource("370_yia8v"),
+"Switch Left Stick Left": ExtResource("371_kcdvn"),
+"Switch Left Stick Press": ExtResource("372_uosn2"),
+"Switch Left Stick Right": ExtResource("373_vabvt"),
+"Switch Left Stick Up": ExtResource("374_tuj7b"),
+"Switch Left Stick Vertical": ExtResource("375_xc7td"),
+"Switch Minus": ExtResource("326_sxiia"),
+"Switch Plus": ExtResource("327_bip11"),
+"Switch R": ExtResource("328_c8vgs"),
+"Switch Right": ExtResource("367_b8xp7"),
+"Switch Right Stick": ExtResource("376_bthi1"),
+"Switch Right Stick Down": ExtResource("377_clf5o"),
+"Switch Right Stick Horizontal": ExtResource("378_wtrjk"),
+"Switch Right Stick Left": ExtResource("379_vck6s"),
+"Switch Right Stick Press": ExtResource("380_t1ydt"),
+"Switch Right Stick Right": ExtResource("381_stwsr"),
+"Switch Right Stick Up": ExtResource("382_4f2rk"),
+"Switch Right Stick Vertical": ExtResource("383_nlf1t"),
+"Switch Sl": ExtResource("329_a7cxy"),
+"Switch Sr": ExtResource("330_tm8s1"),
+"Switch Stick Side": ExtResource("165_aalww"),
+"Switch Stick Side L": ExtResource("384_4ujg8"),
+"Switch Stick Side R": ExtResource("385_tryq7"),
+"Switch Stick Top L": ExtResource("386_lvlrr"),
+"Switch Stick Top R": ExtResource("387_ujbrb"),
+"Switch Sync": ExtResource("331_6qcr6"),
+"Switch Up": ExtResource("388_ipm7q"),
+"Switch X": ExtResource("332_56iex"),
+"Switch Y": ExtResource("333_h3tsf"),
+"Switch Zl": ExtResource("334_5bt8k"),
+"Switch Zr": ExtResource("335_kci4p"),
+"T": ExtResource("107_dbhov"),
+"Tab": ExtResource("108_fql8h"),
+"Tab Icon": ExtResource("109_mj8uo"),
+"Tab Icon Alternative": ExtResource("110_016kl"),
+"Tilde": ExtResource("111_bp3ga"),
+"U": ExtResource("112_qiwr4"),
+"Underscore": ExtResource("113_h3xkl"),
+"Up": ExtResource("20_p8lwl"),
+"V": ExtResource("114_08ipx"),
+"W": ExtResource("115_h2fse"),
+"Win": ExtResource("116_vqujj"),
+"X": ExtResource("117_s2wj6"),
+"Xbox A": ExtResource("170_dmrgm"),
+"Xbox B": ExtResource("171_f7l6u"),
+"Xbox Back": ExtResource("172_2chas"),
+"Xbox Back Icon": ExtResource("173_gxbky"),
+"Xbox Dpad": ExtResource("181_sqo3e"),
+"Xbox Dpad All": ExtResource("182_v1riw"),
+"Xbox Dpad Down": ExtResource("183_wd2jo"),
+"Xbox Dpad Horizontal": ExtResource("184_07rtd"),
+"Xbox Dpad Left": ExtResource("185_wvgks"),
+"Xbox Dpad None": ExtResource("186_kjdu8"),
+"Xbox Dpad Right": ExtResource("187_ux3r3"),
+"Xbox Dpad Round": ExtResource("188_jabfh"),
+"Xbox Dpad Round All": ExtResource("189_1i0pi"),
+"Xbox Dpad Round Down": ExtResource("190_njypc"),
+"Xbox Dpad Round Horizontal": ExtResource("191_6efip"),
+"Xbox Dpad Round Left": ExtResource("192_loeee"),
+"Xbox Dpad Round Right": ExtResource("193_ocpwp"),
+"Xbox Dpad Round Up": ExtResource("194_nqb6f"),
+"Xbox Dpad Round Vertical": ExtResource("195_7ud0p"),
+"Xbox Dpad Up": ExtResource("196_oy863"),
+"Xbox Dpad Vertical": ExtResource("197_4m8id"),
+"Xbox Elite Paddle Bottom Left": ExtResource("198_1w60c"),
+"Xbox Elite Paddle Bottom Right": ExtResource("199_448pv"),
+"Xbox Elite Paddle Top Left": ExtResource("200_xkqv4"),
+"Xbox Elite Paddle Top Right": ExtResource("201_yt8xa"),
+"Xbox Home": ExtResource("202_ojppp"),
+"Xbox Left Shoulder": ExtResource("203_kq0vg"),
+"Xbox Left Stick": ExtResource("209_ys1wy"),
+"Xbox Left Stick Down": ExtResource("210_t0iat"),
+"Xbox Left Stick Horizontal": ExtResource("211_4h73x"),
+"Xbox Left Stick Left": ExtResource("212_qxems"),
+"Xbox Left Stick Press": ExtResource("213_s1yw1"),
+"Xbox Left Stick Right": ExtResource("214_8q15w"),
+"Xbox Left Stick Up": ExtResource("215_hak0w"),
+"Xbox Left Stick Vertical": ExtResource("216_52n54"),
+"Xbox Left Trigger": ExtResource("205_vwcev"),
+"Xbox Ls": ExtResource("204_o3rfv"),
+"Xbox Menu": ExtResource("174_xw8rq"),
+"Xbox Right Shoulder": ExtResource("206_s01yg"),
+"Xbox Right Stick": ExtResource("217_0hyfx"),
+"Xbox Right Stick Down": ExtResource("218_fr72w"),
+"Xbox Right Stick Horizontal": ExtResource("219_4ufdo"),
+"Xbox Right Stick Left": ExtResource("220_gryyu"),
+"Xbox Right Stick Press": ExtResource("221_qb4x8"),
+"Xbox Right Stick Right": ExtResource("222_e8nxh"),
+"Xbox Right Stick Up": ExtResource("223_hove1"),
+"Xbox Right Stick Vertical": ExtResource("224_ylum7"),
+"Xbox Right Trigger": ExtResource("208_g1ey7"),
+"Xbox Rs": ExtResource("207_rwyfv"),
+"Xbox Share": ExtResource("175_2uede"),
+"Xbox Start": ExtResource("176_xaogb"),
+"Xbox Start Icon": ExtResource("177_12wxy"),
+"Xbox Stick Side L": ExtResource("225_bgisd"),
+"Xbox Stick Side R": ExtResource("226_x03e2"),
+"Xbox Stick Top L": ExtResource("227_sci13"),
+"Xbox Stick Top R": ExtResource("228_vgrdp"),
+"Xbox View": ExtResource("178_ma5hd"),
+"Xbox X": ExtResource("179_nqa11"),
+"Xbox Y": ExtResource("180_655co"),
+"Y": ExtResource("118_bg8rx"),
+"Z": ExtResource("119_cisho")
+}
+all_icons = {
+"controller_playstation1": ExtResource("229_qwd6x"),
+"controller_playstation2": ExtResource("230_4j26f"),
+"controller_playstation3": ExtResource("231_j7qxf"),
+"controller_playstation4": ExtResource("232_qddca"),
+"controller_playstation5": ExtResource("233_nmpnf"),
+"controller_steamdeck": ExtResource("389_p2skl"),
+"controller_switch": ExtResource("318_b31uw"),
+"controller_switch_joycon_down": ExtResource("319_7auei"),
+"controller_switch_joycon_up": ExtResource("320_hmsyb"),
+"controller_switch_pro": ExtResource("321_powor"),
+"controller_xbox360": ExtResource("166_3ipo4"),
+"controller_xbox_adaptive": ExtResource("167_wurgy"),
+"controller_xboxone": ExtResource("168_t3um6"),
+"controller_xboxseries": ExtResource("169_f27pk"),
+"generic_button": ExtResource("134_2577f"),
+"generic_button_circle": ExtResource("135_7nfw1"),
+"generic_button_circle_fill": ExtResource("136_lln38"),
+"generic_button_finger": ExtResource("137_mv7yk"),
+"generic_button_finger_pressed": ExtResource("138_x0eew"),
+"generic_button_pressed": ExtResource("139_c6amy"),
+"generic_button_square": ExtResource("140_6iwxc"),
+"generic_button_square_fill": ExtResource("141_ielwd"),
+"generic_button_trigger_a": ExtResource("142_j4jop"),
+"generic_button_trigger_a_fill": ExtResource("143_wrf4v"),
+"generic_button_trigger_b": ExtResource("144_uirii"),
+"generic_button_trigger_b_fill": ExtResource("145_6c6yd"),
+"generic_button_trigger_c": ExtResource("146_pe1u6"),
+"generic_button_trigger_c_fill": ExtResource("147_cr7lm"),
+"generic_joystick": ExtResource("148_6i2vg"),
+"generic_joystick_horizontal": ExtResource("149_5fq7g"),
+"generic_joystick_left": ExtResource("150_g8s4q"),
+"generic_joystick_red": ExtResource("151_2dalu"),
+"generic_joystick_red_horizontal": ExtResource("152_gxwb3"),
+"generic_joystick_red_left": ExtResource("153_hhifm"),
+"generic_joystick_red_right": ExtResource("154_idsl7"),
+"generic_joystick_right": ExtResource("155_ydet0"),
+"generic_stick": ExtResource("156_gh644"),
+"generic_stick_down": ExtResource("157_0cb63"),
+"generic_stick_horizontal": ExtResource("158_wlfyo"),
+"generic_stick_left": ExtResource("159_imb5j"),
+"generic_stick_press": ExtResource("160_vh4dg"),
+"generic_stick_right": ExtResource("161_ftvkk"),
+"generic_stick_side": ExtResource("162_55tio"),
+"generic_stick_up": ExtResource("163_gkopo"),
+"generic_stick_vertical": ExtResource("164_ma14a"),
+"keyboard": ExtResource("2_4ibcp"),
+"keyboard_0": ExtResource("3_8rt22"),
+"keyboard_1": ExtResource("4_i4x6v"),
+"keyboard_2": ExtResource("5_pvdm1"),
+"keyboard_3": ExtResource("6_s2xyt"),
+"keyboard_4": ExtResource("7_npeun"),
+"keyboard_5": ExtResource("8_e4tvq"),
+"keyboard_6": ExtResource("9_6qi7f"),
+"keyboard_7": ExtResource("10_8y4yk"),
+"keyboard_8": ExtResource("11_hmv83"),
+"keyboard_9": ExtResource("12_32s5k"),
+"keyboard_a": ExtResource("13_rnk27"),
+"keyboard_alt": ExtResource("14_kus6e"),
+"keyboard_any": ExtResource("15_isvjw"),
+"keyboard_apostrophe": ExtResource("16_ajjb2"),
+"keyboard_arrow_down": ExtResource("17_2g7hn"),
+"keyboard_arrow_left": ExtResource("18_xb2bo"),
+"keyboard_arrow_right": ExtResource("19_nnxkh"),
+"keyboard_arrow_up": ExtResource("20_p8lwl"),
+"keyboard_arrows": ExtResource("21_gk5b7"),
+"keyboard_arrows_all": ExtResource("22_dotyd"),
+"keyboard_arrows_down": ExtResource("23_pk0er"),
+"keyboard_arrows_horizontal": ExtResource("24_46bop"),
+"keyboard_arrows_left": ExtResource("25_d56os"),
+"keyboard_arrows_none": ExtResource("26_hscvu"),
+"keyboard_arrows_right": ExtResource("27_oxx33"),
+"keyboard_arrows_up": ExtResource("28_ak4qe"),
+"keyboard_arrows_vertical": ExtResource("29_88ijl"),
+"keyboard_asterisk": ExtResource("30_j811d"),
+"keyboard_b": ExtResource("31_pafhy"),
+"keyboard_backspace": ExtResource("32_2ctuq"),
+"keyboard_backspace_icon": ExtResource("33_sskqb"),
+"keyboard_backspace_icon_alternative": ExtResource("34_d4voo"),
+"keyboard_bracket_close": ExtResource("35_aydam"),
+"keyboard_bracket_greater": ExtResource("36_2n40n"),
+"keyboard_bracket_less": ExtResource("37_oboo1"),
+"keyboard_bracket_open": ExtResource("38_t2p1a"),
+"keyboard_c": ExtResource("39_ddkqp"),
+"keyboard_capslock": ExtResource("40_falax"),
+"keyboard_capslock_icon": ExtResource("41_j0i0h"),
+"keyboard_caret": ExtResource("42_rpnpi"),
+"keyboard_colon": ExtResource("43_80i87"),
+"keyboard_comma": ExtResource("44_21env"),
+"keyboard_command": ExtResource("45_nvwwg"),
+"keyboard_ctrl": ExtResource("46_5500v"),
+"keyboard_d": ExtResource("47_8b288"),
+"keyboard_delete": ExtResource("48_pa258"),
+"keyboard_e": ExtResource("49_8qnp0"),
+"keyboard_end": ExtResource("50_7gwni"),
+"keyboard_enter": ExtResource("51_n8lg8"),
+"keyboard_equals": ExtResource("52_fetts"),
+"keyboard_escape": ExtResource("53_ujrqw"),
+"keyboard_exclamation": ExtResource("54_rpho2"),
+"keyboard_f": ExtResource("55_b7dn7"),
+"keyboard_f1": ExtResource("56_xbimt"),
+"keyboard_f10": ExtResource("57_gqv4f"),
+"keyboard_f11": ExtResource("58_xyr8e"),
+"keyboard_f12": ExtResource("59_hjs0d"),
+"keyboard_f2": ExtResource("60_dvxm7"),
+"keyboard_f3": ExtResource("61_irpfq"),
+"keyboard_f4": ExtResource("62_sedgd"),
+"keyboard_f5": ExtResource("63_5766i"),
+"keyboard_f6": ExtResource("64_y5xqu"),
+"keyboard_f7": ExtResource("65_oom5u"),
+"keyboard_f8": ExtResource("66_hiocr"),
+"keyboard_f9": ExtResource("67_2hdk2"),
+"keyboard_function": ExtResource("68_iul8f"),
+"keyboard_g": ExtResource("69_x3po6"),
+"keyboard_h": ExtResource("70_2sn6m"),
+"keyboard_home": ExtResource("71_bw5xg"),
+"keyboard_i": ExtResource("72_gnpxk"),
+"keyboard_insert": ExtResource("73_hh6tm"),
+"keyboard_j": ExtResource("74_crcw8"),
+"keyboard_k": ExtResource("75_yxbmf"),
+"keyboard_l": ExtResource("76_qpn11"),
+"keyboard_m": ExtResource("77_60dra"),
+"keyboard_minus": ExtResource("78_am8jt"),
+"keyboard_n": ExtResource("79_pmnb3"),
+"keyboard_numlock": ExtResource("80_1xv0g"),
+"keyboard_numpad_enter": ExtResource("81_tp146"),
+"keyboard_numpad_plus": ExtResource("82_m0kqo"),
+"keyboard_o": ExtResource("83_xfe5e"),
+"keyboard_option": ExtResource("84_lywis"),
+"keyboard_p": ExtResource("85_g2kou"),
+"keyboard_page_down": ExtResource("86_ve0rb"),
+"keyboard_page_up": ExtResource("87_8utsm"),
+"keyboard_pause": ExtResource("88_tbcik"),
+"keyboard_pause_break": ExtResource("89_dvmda"),
+"keyboard_period": ExtResource("90_kou0b"),
+"keyboard_plus": ExtResource("91_4600m"),
+"keyboard_printscreen": ExtResource("92_1hpry"),
+"keyboard_q": ExtResource("93_o0c1t"),
+"keyboard_question": ExtResource("94_nsr6r"),
+"keyboard_quote": ExtResource("95_tb3l6"),
+"keyboard_r": ExtResource("96_y1bva"),
+"keyboard_return": ExtResource("97_vx3uw"),
+"keyboard_s": ExtResource("98_fjefk"),
+"keyboard_scroll_lock": ExtResource("99_r7lu0"),
+"keyboard_semicolon": ExtResource("100_kik6o"),
+"keyboard_shift": ExtResource("101_rs6ey"),
+"keyboard_shift_icon": ExtResource("102_fl58m"),
+"keyboard_slash_back": ExtResource("103_a0351"),
+"keyboard_slash_forward": ExtResource("104_xak27"),
+"keyboard_space": ExtResource("105_hunfr"),
+"keyboard_space_icon": ExtResource("106_dbahc"),
+"keyboard_t": ExtResource("107_dbhov"),
+"keyboard_tab": ExtResource("108_fql8h"),
+"keyboard_tab_icon": ExtResource("109_mj8uo"),
+"keyboard_tab_icon_alternative": ExtResource("110_016kl"),
+"keyboard_tilde": ExtResource("111_bp3ga"),
+"keyboard_u": ExtResource("112_qiwr4"),
+"keyboard_underscore": ExtResource("113_h3xkl"),
+"keyboard_v": ExtResource("114_08ipx"),
+"keyboard_w": ExtResource("115_h2fse"),
+"keyboard_win": ExtResource("116_vqujj"),
+"keyboard_x": ExtResource("117_s2wj6"),
+"keyboard_y": ExtResource("118_bg8rx"),
+"keyboard_z": ExtResource("119_cisho"),
+"mouse": ExtResource("120_pvk7o"),
+"mouse_horizontal": ExtResource("121_t7dp8"),
+"mouse_left": ExtResource("122_1nvpa"),
+"mouse_move": ExtResource("123_i61dv"),
+"mouse_right": ExtResource("124_b7q0g"),
+"mouse_scroll": ExtResource("125_m3rrw"),
+"mouse_scroll_down": ExtResource("126_hu31u"),
+"mouse_scroll_up": ExtResource("127_s113t"),
+"mouse_scroll_vertical": ExtResource("128_tscyi"),
+"mouse_side": ExtResource("129_wg7x3"),
+"mouse_side_back": ExtResource("130_xlleu"),
+"mouse_side_forward": ExtResource("131_82omr"),
+"mouse_small": ExtResource("132_rrhr3"),
+"mouse_vertical": ExtResource("133_12d3j"),
+"playstation3_button_select": ExtResource("234_bmw31"),
+"playstation3_button_start": ExtResource("235_2ueut"),
+"playstation4_button_options": ExtResource("236_qj034"),
+"playstation4_button_share": ExtResource("237_3rdgt"),
+"playstation4_touchpad": ExtResource("238_c8x3u"),
+"playstation4_touchpad_grid": ExtResource("239_qxuka"),
+"playstation4_touchpad_press": ExtResource("240_qrb3a"),
+"playstation4_touchpad_press_center": ExtResource("241_0amsb"),
+"playstation4_touchpad_press_left": ExtResource("242_sjc0r"),
+"playstation4_touchpad_press_right": ExtResource("243_lgpm1"),
+"playstation4_touchpad_selected": ExtResource("244_o4i1d"),
+"playstation4_touchpad_swipe_down": ExtResource("245_tajrf"),
+"playstation4_touchpad_swipe_horizontal": ExtResource("246_8osje"),
+"playstation4_touchpad_swipe_left": ExtResource("247_i4f5y"),
+"playstation4_touchpad_swipe_right": ExtResource("248_58ust"),
+"playstation4_touchpad_swipe_up": ExtResource("249_5k2vj"),
+"playstation4_touchpad_swipe_vertical": ExtResource("250_a2m7i"),
+"playstation4_touchpad_touch": ExtResource("251_f3myv"),
+"playstation5_button_create": ExtResource("252_46gsh"),
+"playstation5_button_create_alternative": ExtResource("253_81w0p"),
+"playstation5_button_mute": ExtResource("254_6re75"),
+"playstation5_button_options": ExtResource("255_x81w6"),
+"playstation5_button_options_alternative": ExtResource("256_vwkw7"),
+"playstation5_elite_fn_l": ExtResource("257_at67v"),
+"playstation5_elite_fn_r": ExtResource("258_ypd2s"),
+"playstation5_elite_lb": ExtResource("259_akbyx"),
+"playstation5_elite_rb": ExtResource("260_vk304"),
+"playstation5_touchpad": ExtResource("261_1rf0f"),
+"playstation5_touchpad_press": ExtResource("262_d5mq7"),
+"playstation5_touchpad_press_center": ExtResource("263_ltpvv"),
+"playstation5_touchpad_press_left": ExtResource("264_b36dk"),
+"playstation5_touchpad_press_right": ExtResource("265_0p0qc"),
+"playstation5_touchpad_selected": ExtResource("266_aascq"),
+"playstation5_touchpad_swipe_down": ExtResource("267_q4w1j"),
+"playstation5_touchpad_swipe_horizontal": ExtResource("268_ajs58"),
+"playstation5_touchpad_swipe_left": ExtResource("269_r4vki"),
+"playstation5_touchpad_swipe_right": ExtResource("270_r5uj7"),
+"playstation5_touchpad_swipe_up": ExtResource("271_q7ax4"),
+"playstation5_touchpad_swipe_vertical": ExtResource("272_u2g1g"),
+"playstation5_touchpad_touch": ExtResource("273_f03x5"),
+"playstation_button_analog": ExtResource("274_otkhb"),
+"playstation_button_circle": ExtResource("275_6fcfs"),
+"playstation_button_cross": ExtResource("276_734l3"),
+"playstation_button_l3": ExtResource("277_b4ai1"),
+"playstation_button_r3": ExtResource("278_0sy50"),
+"playstation_button_square": ExtResource("279_k3k8r"),
+"playstation_button_triangle": ExtResource("280_ej0nx"),
+"playstation_dpad": ExtResource("281_3he8q"),
+"playstation_dpad_all": ExtResource("282_aaiqf"),
+"playstation_dpad_down": ExtResource("283_b15ya"),
+"playstation_dpad_horizontal": ExtResource("284_3ted2"),
+"playstation_dpad_left": ExtResource("285_s1ngj"),
+"playstation_dpad_none": ExtResource("286_60os0"),
+"playstation_dpad_right": ExtResource("287_ievrl"),
+"playstation_dpad_up": ExtResource("288_quuvo"),
+"playstation_dpad_vertical": ExtResource("289_1hlr0"),
+"playstation_stick_l": ExtResource("290_n3qqm"),
+"playstation_stick_l_down": ExtResource("291_mxh75"),
+"playstation_stick_l_horizontal": ExtResource("292_mil83"),
+"playstation_stick_l_left": ExtResource("293_e8od3"),
+"playstation_stick_l_press": ExtResource("294_as6u2"),
+"playstation_stick_l_right": ExtResource("295_nhaqh"),
+"playstation_stick_l_up": ExtResource("296_7paka"),
+"playstation_stick_l_vertical": ExtResource("297_spljw"),
+"playstation_stick_r": ExtResource("298_jad18"),
+"playstation_stick_r_down": ExtResource("299_jk4wp"),
+"playstation_stick_r_horizontal": ExtResource("300_iiq42"),
+"playstation_stick_r_left": ExtResource("301_va5gr"),
+"playstation_stick_r_press": ExtResource("302_jj0g1"),
+"playstation_stick_r_right": ExtResource("303_c0pwp"),
+"playstation_stick_r_up": ExtResource("304_hjy64"),
+"playstation_stick_r_vertical": ExtResource("305_k67t3"),
+"playstation_stick_side_l": ExtResource("306_e0cnw"),
+"playstation_stick_side_r": ExtResource("307_ypabh"),
+"playstation_stick_top_l": ExtResource("308_4dtqd"),
+"playstation_stick_top_r": ExtResource("309_gi84d"),
+"playstation_trigger_l1": ExtResource("310_tak8r"),
+"playstation_trigger_l1_alternative": ExtResource("311_osb55"),
+"playstation_trigger_l2": ExtResource("312_onm7r"),
+"playstation_trigger_l2_alternative": ExtResource("313_cy6n6"),
+"playstation_trigger_r1": ExtResource("314_micvt"),
+"playstation_trigger_r1_alternative": ExtResource("315_vvg54"),
+"playstation_trigger_r2": ExtResource("316_caar2"),
+"playstation_trigger_r2_alternative": ExtResource("317_ju20n"),
+"steamdeck_button_a": ExtResource("390_5n150"),
+"steamdeck_button_b": ExtResource("391_x4nfn"),
+"steamdeck_button_guide": ExtResource("392_tfoy3"),
+"steamdeck_button_l1": ExtResource("393_mtqua"),
+"steamdeck_button_l2": ExtResource("394_720oo"),
+"steamdeck_button_l4": ExtResource("395_hcxcu"),
+"steamdeck_button_l5": ExtResource("396_ekahl"),
+"steamdeck_button_options": ExtResource("397_i8jhk"),
+"steamdeck_button_quickaccess": ExtResource("398_8eqja"),
+"steamdeck_button_r1": ExtResource("399_lndqr"),
+"steamdeck_button_r2": ExtResource("400_5hgrm"),
+"steamdeck_button_r4": ExtResource("401_l2oh3"),
+"steamdeck_button_r5": ExtResource("402_tfoy6"),
+"steamdeck_button_view": ExtResource("403_oe7fx"),
+"steamdeck_button_x": ExtResource("404_htouv"),
+"steamdeck_button_y": ExtResource("405_6iq61"),
+"steamdeck_dpad": ExtResource("406_q80r7"),
+"steamdeck_dpad_all": ExtResource("407_d8kdv"),
+"steamdeck_dpad_down": ExtResource("408_suaxd"),
+"steamdeck_dpad_horizontal": ExtResource("409_jfmp1"),
+"steamdeck_dpad_left": ExtResource("410_ps3v5"),
+"steamdeck_dpad_none": ExtResource("411_usd2q"),
+"steamdeck_dpad_right": ExtResource("412_gmsnx"),
+"steamdeck_dpad_up": ExtResource("413_a1qos"),
+"steamdeck_dpad_vertical": ExtResource("414_gqxyh"),
+"steamdeck_stick_l": ExtResource("415_41sf2"),
+"steamdeck_stick_l_down": ExtResource("416_8gqlf"),
+"steamdeck_stick_l_horizontal": ExtResource("417_ly6p3"),
+"steamdeck_stick_l_left": ExtResource("418_d4dwp"),
+"steamdeck_stick_l_press": ExtResource("419_35hbb"),
+"steamdeck_stick_l_right": ExtResource("420_veetb"),
+"steamdeck_stick_l_up": ExtResource("421_g4tn2"),
+"steamdeck_stick_l_vertical": ExtResource("422_ij5m6"),
+"steamdeck_stick_r": ExtResource("423_fqc6l"),
+"steamdeck_stick_r_down": ExtResource("424_chxvd"),
+"steamdeck_stick_r_horizontal": ExtResource("425_cpeu7"),
+"steamdeck_stick_r_left": ExtResource("426_d4h0k"),
+"steamdeck_stick_r_press": ExtResource("427_1oawn"),
+"steamdeck_stick_r_right": ExtResource("428_3wr7s"),
+"steamdeck_stick_r_up": ExtResource("429_ooh21"),
+"steamdeck_stick_r_vertical": ExtResource("430_ulmdl"),
+"steamdeck_stick_side_l": ExtResource("431_86h4x"),
+"steamdeck_stick_side_r": ExtResource("432_x72ba"),
+"steamdeck_stick_top_l": ExtResource("433_hyijm"),
+"steamdeck_stick_top_r": ExtResource("434_eeesw"),
+"steamdeck_trackpad": ExtResource("435_1eh7n"),
+"steamdeck_trackpad_all": ExtResource("436_n5jk7"),
+"steamdeck_trackpad_down": ExtResource("437_ugyma"),
+"steamdeck_trackpad_horizontal": ExtResource("438_tlyal"),
+"steamdeck_trackpad_l": ExtResource("439_nwxu5"),
+"steamdeck_trackpad_l_all": ExtResource("440_i178q"),
+"steamdeck_trackpad_l_down": ExtResource("441_jgw6s"),
+"steamdeck_trackpad_l_horizontal": ExtResource("442_ufyq0"),
+"steamdeck_trackpad_l_left": ExtResource("443_g1hr1"),
+"steamdeck_trackpad_l_right": ExtResource("444_2acqs"),
+"steamdeck_trackpad_l_up": ExtResource("445_1rvmn"),
+"steamdeck_trackpad_l_vertical": ExtResource("446_x52dk"),
+"steamdeck_trackpad_left": ExtResource("447_2s8e4"),
+"steamdeck_trackpad_r": ExtResource("448_p4iu3"),
+"steamdeck_trackpad_r_all": ExtResource("449_nhlp2"),
+"steamdeck_trackpad_r_down": ExtResource("450_snycx"),
+"steamdeck_trackpad_r_horizontal": ExtResource("451_tw5h5"),
+"steamdeck_trackpad_r_left": ExtResource("452_u8h0u"),
+"steamdeck_trackpad_r_right": ExtResource("453_gnsg2"),
+"steamdeck_trackpad_r_up": ExtResource("454_evfhi"),
+"steamdeck_trackpad_r_vertical": ExtResource("455_1o1nx"),
+"steamdeck_trackpad_right": ExtResource("456_q80be"),
+"steamdeck_trackpad_up": ExtResource("457_2bsvi"),
+"steamdeck_trackpad_vertical": ExtResource("458_v6q2y"),
+"switch_button_a": ExtResource("322_lsmem"),
+"switch_button_b": ExtResource("323_x2hvy"),
+"switch_button_home": ExtResource("324_6e31l"),
+"switch_button_l": ExtResource("325_3fb75"),
+"switch_button_minus": ExtResource("326_sxiia"),
+"switch_button_plus": ExtResource("327_bip11"),
+"switch_button_r": ExtResource("328_c8vgs"),
+"switch_button_sl": ExtResource("329_a7cxy"),
+"switch_button_sr": ExtResource("330_tm8s1"),
+"switch_button_sync": ExtResource("331_6qcr6"),
+"switch_button_x": ExtResource("332_56iex"),
+"switch_button_y": ExtResource("333_h3tsf"),
+"switch_button_zl": ExtResource("334_5bt8k"),
+"switch_button_zr": ExtResource("335_kci4p"),
+"switch_buttons": ExtResource("336_m88xd"),
+"switch_buttons_all": ExtResource("337_rfc70"),
+"switch_buttons_down": ExtResource("338_v6hw3"),
+"switch_buttons_horizontal": ExtResource("339_5lja4"),
+"switch_buttons_left": ExtResource("340_3ofsg"),
+"switch_buttons_none": ExtResource("341_kg6cv"),
+"switch_buttons_right": ExtResource("342_kjloh"),
+"switch_buttons_up": ExtResource("343_yfs1n"),
+"switch_buttons_vertical": ExtResource("344_8qygc"),
+"switch_down": ExtResource("345_3b4uf"),
+"switch_dpad": ExtResource("346_gfbdv"),
+"switch_dpad_all": ExtResource("347_8tli1"),
+"switch_dpad_down": ExtResource("348_sj8ha"),
+"switch_dpad_horizontal": ExtResource("349_226yo"),
+"switch_dpad_left": ExtResource("350_6ysu7"),
+"switch_dpad_none": ExtResource("351_tna32"),
+"switch_dpad_right": ExtResource("352_7bgi8"),
+"switch_dpad_up": ExtResource("353_x571r"),
+"switch_dpad_vertical": ExtResource("354_70sf3"),
+"switch_joycon": ExtResource("355_hyufy"),
+"switch_joycon_left": ExtResource("356_cys4c"),
+"switch_joycon_left_diagonal": ExtResource("357_vhm5f"),
+"switch_joycon_left_horizontal": ExtResource("358_j1x3x"),
+"switch_joycon_left_rotate": ExtResource("359_8vald"),
+"switch_joycon_left_vertical": ExtResource("360_h062v"),
+"switch_joycon_right": ExtResource("361_l77dx"),
+"switch_joycon_right_diagonal": ExtResource("362_mg447"),
+"switch_joycon_right_horizontal": ExtResource("363_0ipv5"),
+"switch_joycon_right_rotate": ExtResource("364_dat3e"),
+"switch_joycon_right_vertical": ExtResource("365_bnw24"),
+"switch_left": ExtResource("366_710ca"),
+"switch_right": ExtResource("367_b8xp7"),
+"switch_stick_l": ExtResource("368_y6kgm"),
+"switch_stick_l_down": ExtResource("369_iqec6"),
+"switch_stick_l_horizontal": ExtResource("370_yia8v"),
+"switch_stick_l_left": ExtResource("371_kcdvn"),
+"switch_stick_l_press": ExtResource("372_uosn2"),
+"switch_stick_l_right": ExtResource("373_vabvt"),
+"switch_stick_l_up": ExtResource("374_tuj7b"),
+"switch_stick_l_vertical": ExtResource("375_xc7td"),
+"switch_stick_r": ExtResource("376_bthi1"),
+"switch_stick_r_down": ExtResource("377_clf5o"),
+"switch_stick_r_horizontal": ExtResource("378_wtrjk"),
+"switch_stick_r_left": ExtResource("379_vck6s"),
+"switch_stick_r_press": ExtResource("380_t1ydt"),
+"switch_stick_r_right": ExtResource("381_stwsr"),
+"switch_stick_r_up": ExtResource("382_4f2rk"),
+"switch_stick_r_vertical": ExtResource("383_nlf1t"),
+"switch_stick_side": ExtResource("165_aalww"),
+"switch_stick_side_l": ExtResource("384_4ujg8"),
+"switch_stick_side_r": ExtResource("385_tryq7"),
+"switch_stick_top_l": ExtResource("386_lvlrr"),
+"switch_stick_top_r": ExtResource("387_ujbrb"),
+"switch_up": ExtResource("388_ipm7q"),
+"xbox_button_a": ExtResource("170_dmrgm"),
+"xbox_button_b": ExtResource("171_f7l6u"),
+"xbox_button_back": ExtResource("172_2chas"),
+"xbox_button_back_icon": ExtResource("173_gxbky"),
+"xbox_button_menu": ExtResource("174_xw8rq"),
+"xbox_button_share": ExtResource("175_2uede"),
+"xbox_button_start": ExtResource("176_xaogb"),
+"xbox_button_start_icon": ExtResource("177_12wxy"),
+"xbox_button_view": ExtResource("178_ma5hd"),
+"xbox_button_x": ExtResource("179_nqa11"),
+"xbox_button_y": ExtResource("180_655co"),
+"xbox_dpad": ExtResource("181_sqo3e"),
+"xbox_dpad_all": ExtResource("182_v1riw"),
+"xbox_dpad_down": ExtResource("183_wd2jo"),
+"xbox_dpad_horizontal": ExtResource("184_07rtd"),
+"xbox_dpad_left": ExtResource("185_wvgks"),
+"xbox_dpad_none": ExtResource("186_kjdu8"),
+"xbox_dpad_right": ExtResource("187_ux3r3"),
+"xbox_dpad_round": ExtResource("188_jabfh"),
+"xbox_dpad_round_all": ExtResource("189_1i0pi"),
+"xbox_dpad_round_down": ExtResource("190_njypc"),
+"xbox_dpad_round_horizontal": ExtResource("191_6efip"),
+"xbox_dpad_round_left": ExtResource("192_loeee"),
+"xbox_dpad_round_right": ExtResource("193_ocpwp"),
+"xbox_dpad_round_up": ExtResource("194_nqb6f"),
+"xbox_dpad_round_vertical": ExtResource("195_7ud0p"),
+"xbox_dpad_up": ExtResource("196_oy863"),
+"xbox_dpad_vertical": ExtResource("197_4m8id"),
+"xbox_elite_paddle_bottom_left": ExtResource("198_1w60c"),
+"xbox_elite_paddle_bottom_right": ExtResource("199_448pv"),
+"xbox_elite_paddle_top_left": ExtResource("200_xkqv4"),
+"xbox_elite_paddle_top_right": ExtResource("201_yt8xa"),
+"xbox_guide": ExtResource("202_ojppp"),
+"xbox_lb": ExtResource("203_kq0vg"),
+"xbox_ls": ExtResource("204_o3rfv"),
+"xbox_lt": ExtResource("205_vwcev"),
+"xbox_rb": ExtResource("206_s01yg"),
+"xbox_rs": ExtResource("207_rwyfv"),
+"xbox_rt": ExtResource("208_g1ey7"),
+"xbox_stick_l": ExtResource("209_ys1wy"),
+"xbox_stick_l_down": ExtResource("210_t0iat"),
+"xbox_stick_l_horizontal": ExtResource("211_4h73x"),
+"xbox_stick_l_left": ExtResource("212_qxems"),
+"xbox_stick_l_press": ExtResource("213_s1yw1"),
+"xbox_stick_l_right": ExtResource("214_8q15w"),
+"xbox_stick_l_up": ExtResource("215_hak0w"),
+"xbox_stick_l_vertical": ExtResource("216_52n54"),
+"xbox_stick_r": ExtResource("217_0hyfx"),
+"xbox_stick_r_down": ExtResource("218_fr72w"),
+"xbox_stick_r_horizontal": ExtResource("219_4ufdo"),
+"xbox_stick_r_left": ExtResource("220_gryyu"),
+"xbox_stick_r_press": ExtResource("221_qb4x8"),
+"xbox_stick_r_right": ExtResource("222_e8nxh"),
+"xbox_stick_r_up": ExtResource("223_hove1"),
+"xbox_stick_r_vertical": ExtResource("224_ylum7"),
+"xbox_stick_side_l": ExtResource("225_bgisd"),
+"xbox_stick_side_r": ExtResource("226_x03e2"),
+"xbox_stick_top_l": ExtResource("227_sci13"),
+"xbox_stick_top_r": ExtResource("228_vgrdp")
+}
+files = Array[String](["res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_0.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_1.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_2.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_3.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_4.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_5.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_6.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_7.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_8.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_9.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_a.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_alt.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_any.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_apostrophe.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_arrow_down.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_arrow_left.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_arrow_right.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_arrow_up.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_arrows.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_arrows_all.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_arrows_down.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_arrows_horizontal.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_arrows_left.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_arrows_none.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_arrows_right.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_arrows_up.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_arrows_vertical.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_asterisk.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_b.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_backspace.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_backspace_icon.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_backspace_icon_alternative.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_bracket_close.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_bracket_greater.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_bracket_less.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_bracket_open.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_c.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_capslock.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_capslock_icon.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_caret.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_colon.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_comma.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_command.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_ctrl.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_d.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_delete.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_e.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_end.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_enter.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_equals.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_escape.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_exclamation.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_f.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_f1.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_f10.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_f11.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_f12.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_f2.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_f3.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_f4.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_f5.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_f6.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_f7.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_f8.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_f9.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_function.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_g.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_h.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_home.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_i.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_insert.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_j.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_k.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_l.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_m.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_minus.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_n.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_numlock.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_numpad_enter.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_numpad_plus.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_o.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_option.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_p.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_page_down.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_page_up.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_pause.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_pause_break.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_period.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_plus.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_printscreen.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_q.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_question.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_quote.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_r.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_return.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_s.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_scroll_lock.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_semicolon.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_shift.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_shift_icon.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_slash_back.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_slash_forward.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_space.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_space_icon.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_t.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_tab.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_tab_icon.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_tab_icon_alternative.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_tilde.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_u.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_underscore.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_v.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_w.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_win.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_x.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_y.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/keyboard_z.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/mouse.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/mouse_horizontal.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/mouse_left.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/mouse_move.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/mouse_right.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/mouse_scroll.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/mouse_scroll_down.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/mouse_scroll_up.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/mouse_scroll_vertical.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/mouse_side.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/mouse_side_back.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/mouse_side_forward.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/mouse_small.svg", "res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector/mouse_vertical.svg", "res://assets/assets/kenney_input-prompts/Generic/Vector/generic_button.svg", "res://assets/assets/kenney_input-prompts/Generic/Vector/generic_button_circle.svg", "res://assets/assets/kenney_input-prompts/Generic/Vector/generic_button_circle_fill.svg", "res://assets/assets/kenney_input-prompts/Generic/Vector/generic_button_finger.svg", "res://assets/assets/kenney_input-prompts/Generic/Vector/generic_button_finger_pressed.svg", "res://assets/assets/kenney_input-prompts/Generic/Vector/generic_button_pressed.svg", "res://assets/assets/kenney_input-prompts/Generic/Vector/generic_button_square.svg", "res://assets/assets/kenney_input-prompts/Generic/Vector/generic_button_square_fill.svg", "res://assets/assets/kenney_input-prompts/Generic/Vector/generic_button_trigger_a.svg", "res://assets/assets/kenney_input-prompts/Generic/Vector/generic_button_trigger_a_fill.svg", "res://assets/assets/kenney_input-prompts/Generic/Vector/generic_button_trigger_b.svg", "res://assets/assets/kenney_input-prompts/Generic/Vector/generic_button_trigger_b_fill.svg", "res://assets/assets/kenney_input-prompts/Generic/Vector/generic_button_trigger_c.svg", "res://assets/assets/kenney_input-prompts/Generic/Vector/generic_button_trigger_c_fill.svg", "res://assets/assets/kenney_input-prompts/Generic/Vector/generic_joystick.svg", "res://assets/assets/kenney_input-prompts/Generic/Vector/generic_joystick_horizontal.svg", "res://assets/assets/kenney_input-prompts/Generic/Vector/generic_joystick_left.svg", "res://assets/assets/kenney_input-prompts/Generic/Vector/generic_joystick_red.svg", "res://assets/assets/kenney_input-prompts/Generic/Vector/generic_joystick_red_horizontal.svg", "res://assets/assets/kenney_input-prompts/Generic/Vector/generic_joystick_red_left.svg", "res://assets/assets/kenney_input-prompts/Generic/Vector/generic_joystick_red_right.svg", "res://assets/assets/kenney_input-prompts/Generic/Vector/generic_joystick_right.svg", "res://assets/assets/kenney_input-prompts/Generic/Vector/generic_stick.svg", "res://assets/assets/kenney_input-prompts/Generic/Vector/generic_stick_down.svg", "res://assets/assets/kenney_input-prompts/Generic/Vector/generic_stick_horizontal.svg", "res://assets/assets/kenney_input-prompts/Generic/Vector/generic_stick_left.svg", "res://assets/assets/kenney_input-prompts/Generic/Vector/generic_stick_press.svg", "res://assets/assets/kenney_input-prompts/Generic/Vector/generic_stick_right.svg", "res://assets/assets/kenney_input-prompts/Generic/Vector/generic_stick_side.svg", "res://assets/assets/kenney_input-prompts/Generic/Vector/generic_stick_up.svg", "res://assets/assets/kenney_input-prompts/Generic/Vector/generic_stick_vertical.svg", "res://assets/assets/kenney_input-prompts/Generic/Vector/switch_stick_side.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/controller_xbox360.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/controller_xbox_adaptive.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/controller_xboxone.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/controller_xboxseries.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_button_a.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_button_b.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_button_back.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_button_back_icon.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_button_menu.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_button_share.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_button_start.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_button_start_icon.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_button_view.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_button_x.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_button_y.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_dpad.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_dpad_all.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_dpad_down.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_dpad_horizontal.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_dpad_left.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_dpad_none.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_dpad_right.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_dpad_round.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_dpad_round_all.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_dpad_round_down.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_dpad_round_horizontal.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_dpad_round_left.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_dpad_round_right.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_dpad_round_up.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_dpad_round_vertical.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_dpad_up.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_dpad_vertical.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_elite_paddle_bottom_left.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_elite_paddle_bottom_right.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_elite_paddle_top_left.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_elite_paddle_top_right.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_guide.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_lb.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_ls.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_lt.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_rb.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_rs.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_rt.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_stick_l.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_stick_l_down.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_stick_l_horizontal.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_stick_l_left.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_stick_l_press.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_stick_l_right.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_stick_l_up.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_stick_l_vertical.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_stick_r.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_stick_r_down.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_stick_r_horizontal.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_stick_r_left.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_stick_r_press.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_stick_r_right.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_stick_r_up.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_stick_r_vertical.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_stick_side_l.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_stick_side_r.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_stick_top_l.svg", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector/xbox_stick_top_r.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/controller_playstation1.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/controller_playstation2.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/controller_playstation3.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/controller_playstation4.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/controller_playstation5.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation3_button_select.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation3_button_start.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation4_button_options.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation4_button_share.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation4_touchpad.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation4_touchpad_grid.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation4_touchpad_press.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation4_touchpad_press_center.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation4_touchpad_press_left.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation4_touchpad_press_right.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation4_touchpad_selected.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation4_touchpad_swipe_down.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation4_touchpad_swipe_horizontal.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation4_touchpad_swipe_left.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation4_touchpad_swipe_right.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation4_touchpad_swipe_up.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation4_touchpad_swipe_vertical.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation4_touchpad_touch.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_button_create.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_button_create_alternative.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_button_mute.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_button_options.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_button_options_alternative.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_elite_fn_l.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_elite_fn_r.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_elite_lb.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_elite_rb.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_touchpad.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_touchpad_press.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_touchpad_press_center.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_touchpad_press_left.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_touchpad_press_right.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_touchpad_selected.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_touchpad_swipe_down.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_touchpad_swipe_horizontal.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_touchpad_swipe_left.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_touchpad_swipe_right.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_touchpad_swipe_up.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_touchpad_swipe_vertical.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation5_touchpad_touch.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_button_analog.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_button_circle.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_button_cross.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_button_l3.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_button_r3.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_button_square.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_button_triangle.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_dpad.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_dpad_all.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_dpad_down.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_dpad_horizontal.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_dpad_left.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_dpad_none.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_dpad_right.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_dpad_up.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_dpad_vertical.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_stick_l.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_stick_l_down.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_stick_l_horizontal.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_stick_l_left.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_stick_l_press.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_stick_l_right.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_stick_l_up.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_stick_l_vertical.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_stick_r.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_stick_r_down.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_stick_r_horizontal.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_stick_r_left.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_stick_r_press.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_stick_r_right.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_stick_r_up.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_stick_r_vertical.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_stick_side_l.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_stick_side_r.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_stick_top_l.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_stick_top_r.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_trigger_l1.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_trigger_l1_alternative.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_trigger_l2.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_trigger_l2_alternative.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_trigger_r1.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_trigger_r1_alternative.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_trigger_r2.svg", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_trigger_r2_alternative.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/controller_switch.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/controller_switch_joycon_down.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/controller_switch_joycon_up.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/controller_switch_pro.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_button_a.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_button_b.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_button_home.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_button_l.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_button_minus.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_button_plus.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_button_r.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_button_sl.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_button_sr.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_button_sync.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_button_x.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_button_y.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_button_zl.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_button_zr.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_buttons.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_buttons_all.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_buttons_down.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_buttons_horizontal.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_buttons_left.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_buttons_none.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_buttons_right.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_buttons_up.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_buttons_vertical.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_down.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_dpad.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_dpad_all.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_dpad_down.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_dpad_horizontal.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_dpad_left.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_dpad_none.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_dpad_right.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_dpad_up.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_dpad_vertical.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_joycon.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_joycon_left.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_joycon_left_diagonal.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_joycon_left_horizontal.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_joycon_left_rotate.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_joycon_left_vertical.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_joycon_right.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_joycon_right_diagonal.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_joycon_right_horizontal.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_joycon_right_rotate.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_joycon_right_vertical.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_left.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_right.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_stick_l.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_stick_l_down.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_stick_l_horizontal.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_stick_l_left.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_stick_l_press.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_stick_l_right.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_stick_l_up.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_stick_l_vertical.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_stick_r.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_stick_r_down.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_stick_r_horizontal.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_stick_r_left.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_stick_r_press.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_stick_r_right.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_stick_r_up.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_stick_r_vertical.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_stick_side_l.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_stick_side_r.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_stick_top_l.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_stick_top_r.svg", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector/switch_up.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/controller_steamdeck.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_button_a.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_button_b.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_button_guide.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_button_l1.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_button_l2.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_button_l4.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_button_l5.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_button_options.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_button_quickaccess.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_button_r1.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_button_r2.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_button_r4.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_button_r5.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_button_view.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_button_x.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_button_y.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_dpad.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_dpad_all.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_dpad_down.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_dpad_horizontal.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_dpad_left.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_dpad_none.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_dpad_right.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_dpad_up.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_dpad_vertical.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_stick_l.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_stick_l_down.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_stick_l_horizontal.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_stick_l_left.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_stick_l_press.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_stick_l_right.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_stick_l_up.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_stick_l_vertical.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_stick_r.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_stick_r_down.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_stick_r_horizontal.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_stick_r_left.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_stick_r_press.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_stick_r_right.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_stick_r_up.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_stick_r_vertical.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_stick_side_l.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_stick_side_r.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_stick_top_l.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_stick_top_r.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_all.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_down.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_horizontal.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_l.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_l_all.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_l_down.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_l_horizontal.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_l_left.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_l_right.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_l_up.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_l_vertical.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_left.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_r.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_r_all.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_r_down.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_r_horizontal.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_r_left.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_r_right.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_r_up.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_r_vertical.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_right.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_up.svg", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector/steamdeck_trackpad_vertical.svg"])
+directories = Array[String](["res://assets/assets/kenney_input-prompts/Keyboard & Mouse/Vector", "res://assets/assets/kenney_input-prompts/Generic/Vector", "res://assets/assets/kenney_input-prompts/Xbox Series/Vector", "res://assets/assets/kenney_input-prompts/PlayStation Series/Vector", "res://assets/assets/kenney_input-prompts/Nintendo Switch/Vector", "res://assets/assets/kenney_input-prompts/Steam Deck/Vector"])
+filter = "color"
+ends_with = ".svg"
+not_ends_with = "outline.svg"
