@@ -892,14 +892,16 @@ func _resolve_pending_enemy_attack(try_block: bool) -> void:
 	if try_block:
 		var equipment: EquipmentModel = InventorySystem.get_equipment()
 		var equipped_weapon: Item = equipment.get_item_at(ItemBase.SlotType.WEAPON) if equipment != null else null
-		var has_sturdy_weapon := equipped_weapon != null and not equipped_weapon.is_broken
+		var equipped_shield: Item = equipment.get_item_at(ItemBase.SlotType.SHIELD) if equipment != null else null
+		var has_sturdy_weapon := (equipped_weapon != null and not equipped_weapon.is_broken) or (equipped_shield != null and not equipped_shield.is_broken)
 		if not has_sturdy_weapon:
 			combat_message = "You need a sturdy weapon or tool to block an animal's attack."
 			return
 		if not combat_encounter.spend_action("player", FNFCombatEncounter.FAST, true):
 			combat_message = "No Fast Action remains to block."
 			return
-		var block_result := combat_dice_pool.roll_skill(player_character_state, "Melee")
+		var block_gear_bonus := equipment.get_weapon_bonus() if equipment != null and equipment.has_method("get_weapon_bonus") else 0
+		var block_result := combat_dice_pool.roll_skill(player_character_state, "Melee", {"gear_bonus": block_gear_bonus})
 		block_successes = int(block_result.get("successes", 0))
 	var attack_result := combat_dice_pool.roll_skill(attacker_state, "Melee")
 	var attack_successes := maxi(0, int(attack_result.get("successes", 0)) - block_successes)
