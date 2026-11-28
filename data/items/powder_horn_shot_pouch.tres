@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("2_item_base")
 name = "Powder Horn & Shot Pouch"
+item_id = "powder_horn_shot_pouch"
 description = "Black powder, lead balls, and patching for flintlock firearms."
 icon = ExtResource("1_icon")
 stackable = false
