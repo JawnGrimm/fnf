@@ -51,9 +51,9 @@ enum SlotType {
 ## Encumbrance in regular-item units (e.g. 0.25, 0.5, 1, 2).
 @export_range(0.0, 20.0, 0.25) var weight: float = 0.0
 ## Weapon hand requirement from the F&F weapons table: 1H or 2H.
-@export_enum("", "1H", "2H") var grip: String = ""
+@export var grip: String = ""
 ## Maximum combat range category: Engaged, Short, Medium, or Long.
-@export_enum("", "Engaged", "Short", "Medium", "Long") var range_category: String = ""
+@export var range_category: String = ""
 ## Rules-facing item properties or handling notes.
 @export_multiline var item_notes: String = ""
 
