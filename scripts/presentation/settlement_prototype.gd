@@ -156,6 +156,7 @@ func _setup_player_ability_system() -> void:
 	player_character_state.skills["Stamina"] = 1
 	player_character_state.skills["Marksmanship"] = 1
 	player_character_state.initialize_derived_tracks()
+	player_character_state.critical_injury_required.connect(_on_player_critical_injury_required)
 
 	var fnf_attributes := FNFAttributeSet.new()
 	fnf_attributes.max_health.base_value = float(player_character_state.health_max)
@@ -372,6 +373,10 @@ func _process(delta: float) -> void:
 			else:
 				_update_movement(delta)
 				_update_interaction()
+				if Input.is_action_just_pressed("attack"):
+					var nearby_target := _find_nearest_target(1.55)
+					if nearby_target >= 0:
+						_begin_combat_with_target(nearby_target)
 				if Input.is_action_just_pressed("reset_dummy"):
 					_reset_training_dummy()
 				_check_hostility()
@@ -411,6 +416,11 @@ func _setup_combat_encounter() -> void:
 	combat_encounter.state_changed.connect(_refresh_combat_status)
 	combat_encounter.turn_started.connect(_on_combat_turn_started)
 	combat_encounter.encounter_ended.connect(_on_combat_encounter_ended)
+
+
+func _on_player_critical_injury_required(category: String) -> void:
+	combat_message = "Critical injury required: %s." % category
+	_refresh_combat_status()
 
 
 func _build_combat_dialogs() -> void:
@@ -732,7 +742,10 @@ func _complete_player_damage_conditions(condition_name: String) -> void:
 	pending_damage_resolution.clear()
 	if _is_combat_active():
 		combat_encounter.set_alive("player", true)
-	_finish_player_turn_if_spent()
+		if _is_combat_active() and combat_encounter.get_current_combatant_id() != "player":
+			combat_encounter.finish_turn()
+		else:
+			_finish_player_turn_if_spent()
 	_refresh_combat_status()
 
 
@@ -821,6 +834,11 @@ func _resolve_pending_enemy_attack(try_block: bool) -> void:
 	var attacker_state := attacker_entry.get("state") as FNFCharacterState
 	var block_successes := 0
 	if try_block:
+		var equipment: EquipmentModel = InventorySystem.get_equipment()
+		var has_sturdy_weapon := equipment != null and equipment.get_item_at(ItemBase.SlotType.WEAPON) != null
+		if not has_sturdy_weapon:
+			combat_message = "You need a sturdy weapon or tool to block an animal's attack."
+			return
 		if not combat_encounter.spend_action("player", FNFCombatEncounter.FAST, true):
 			combat_message = "No Fast Action remains to block."
 			return
@@ -896,7 +914,8 @@ func _reset_training_dummy() -> void:
 			target["alive"] = true
 			var state := target.get("state") as FNFCharacterState
 			if state != null:
-				state.health_current = state.health_max
+					state.health_current = state.health_max
+				state.physical_conditions = {"Exhausted": 0, "Battered": 0, "Wounded": 0}
 				state.is_broken = false
 				state.break_reason = ""
 			combat_targets[index] = target
@@ -959,46 +978,6 @@ func _find_nearest_target(max_distance: float) -> int:
 			best_distance = distance
 			best_index = index
 	return best_index
-
-func _update_hostile_target(index: int, delta: float) -> void:
-	var target: Dictionary = combat_targets[index]
-	var enemy_grid: Vector2 = target["grid"]
-	var distance := enemy_grid.distance_to(player_grid)
-	if distance > 1.25:
-		var direction := (player_grid - enemy_grid).normalized()
-		var next_grid := enemy_grid + direction * minf(1.35 * delta, distance - 1.0)
-		if not _is_blocked(next_grid):
-			target["grid"] = next_grid
-			combat_targets[index] = target
-		return
-	if float(target["cooldown"]) <= 0.0:
-		target["cooldown"] = 1.7
-		var equipment: EquipmentModel = InventorySystem.get_equipment()
-		var armor: int = equipment.get_total_armor() if equipment and equipment.has_method("get_total_armor") else 0
-		var damage := maxi(0, int(target["damage"]) - armor)
-		if target.has("sprite"):
-			var enemy_actor := target["sprite"] as AnimatedSprite2D
-			enemy_actor.play("attack")
-		_apply_gas_health_damage(damage)
-		combat_message = "%s bites for %d (%d armor). HP %d/%d" % [
-			str(target["name"]), damage, armor, player_character_state.health_current, player_character_state.health_max
-		]
-		if player_character_state.health_current <= 0:
-			combat_message += " — You are down!"
-		target["cooldown"] = 1.7
-		combat_targets[index] = target
-
-func _reset_training_dummy() -> void:
-	for index in range(combat_targets.size()):
-		var target: Dictionary = combat_targets[index]
-		if str(target["kind"]) == "dummy":
-			target["hp"] = target["max_hp"]
-			target["alive"] = true
-			combat_targets[index] = target
-			combat_message = "Training dummy reset."
-			queue_redraw()
-			return
-
 
 func _draw() -> void:
 	if QuestSystem.is_quest_active(tracks_quest):
