@@ -1551,7 +1551,7 @@ func _refresh_quest_journal() -> void:
 		lines.append("QUEST COMPLETE: The Tracks Beyond the Palisade")
 	else:
 		lines.append("QUEST: No active assignment")
-	quest_journal_label.text = "\\n".join(lines)
+	quest_journal_label.text = "\n".join(lines)
 
 
 func improve_npc_relationship(npc_name: String, amount: int = 1) -> void:
