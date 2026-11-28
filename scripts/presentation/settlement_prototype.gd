@@ -1467,6 +1467,7 @@ func _try_interact_quest_site() -> bool:
 		else:
 			combat_message = "You find torn harness straps and deep claw marks. Something large dragged the travelers off the road. A growl answers from the eastern tree line."
 		_refresh_quest_journal()
+		_refresh_combat_status()
 		return true
 	if stage == 2 and player_grid.distance_to(Vector2(18.0, 15.0)) <= 1.55:
 		tracks_quest.call("advance_to", 3)
@@ -1505,6 +1506,7 @@ func _try_interact_hollowing_clue() -> bool:
 		else:
 			combat_message = "The pine's lower branches are bent inward. Beneath them, footprints circle the trunk but do not lead away. Whatever stood here did not arrive on two ordinary feet."
 		_refresh_quest_journal()
+		_refresh_combat_status()
 		queue_redraw()
 		return true
 	return false
