@@ -1139,6 +1139,8 @@ func _resolve_pending_enemy_attack(try_block: bool) -> void:
 			combat_message = "No Fast Action remains to block."
 			return
 		var block_gear_bonus := int(equipment.call("get_weapon_bonus")) if equipment != null and equipment.has_method("get_weapon_bonus") else 0
+		if equipment != null and equipment.has_method("get_block_armor_bonus"):
+			block_gear_bonus += int(equipment.call("get_block_armor_bonus"))
 		var block_result := combat_dice_pool.roll_skill(player_character_state, "Melee", {"gear_bonus": block_gear_bonus})
 		block_successes = int(block_result.get("successes", 0))
 	var attack_result := combat_dice_pool.roll_skill(attacker_state, "Melee")
