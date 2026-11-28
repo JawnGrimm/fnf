@@ -228,8 +228,8 @@ func _make_canine_frames(asset_root: String) -> SpriteFrames:
 			push_warning("Missing canine animation sheet: " + asset_root + str(animations[animation_key]))
 			continue
 		# The source sheets use a regular six-column by two-row grid.
-		var frame_width := sheet.get_width() / 6
-		var frame_height := sheet.get_height() / 2
+		var frame_width := int(float(sheet.get_width()) / 6.0)
+		var frame_height := int(float(sheet.get_height()) / 2.0)
 		for row in range(2):
 			for column in range(6):
 				var atlas := AtlasTexture.new()
@@ -400,21 +400,21 @@ func _try_pick_up_nearby_loot() -> bool:
 	var nearest_index := -1
 	var nearest_distance := 1.45
 	for index in range(loot_drops.size()):
-		var drop: Dictionary = loot_drops[index]
-		var distance: float = player_grid.distance_to(drop["grid"])
+		var candidate_drop: Dictionary = loot_drops[index]
+		var distance: float = player_grid.distance_to(candidate_drop["grid"])
 		if distance <= nearest_distance:
 			nearest_distance = distance
 			nearest_index = index
 	if nearest_index < 0:
 		return false
 
-	var drop: Dictionary = loot_drops[nearest_index]
+	var selected_drop: Dictionary = loot_drops[nearest_index]
 	var player_inventory: InventoryModel = InventorySystem.get_player_inventory()
 	if player_inventory == null:
 		combat_message = "Your pack is unavailable."
 		return true
-	var item_id := str(drop["item_id"])
-	var quantity := int(drop["quantity"])
+	var item_id := str(selected_drop["item_id"])
+	var quantity := int(selected_drop["quantity"])
 	if not player_inventory.can_create_item_by_id(item_id, quantity):
 		combat_message = "Pack is full — make room to collect the loot."
 		return true
