@@ -46,6 +46,7 @@ enum SlotType {
 @export var attack_speed: float
 ## (shields)
 @export var block_chance: int
+@export_range(0, 10, 1) var required_strength: int = 0
 @export var traits: Array[String] = []
 ## Encumbrance in regular-item units (e.g. 0.25, 0.5, 1, 2).
 @export_range(0.0, 20.0, 0.25) var weight: float = 0.0
@@ -80,4 +81,6 @@ func _validate_property(property: Dictionary):
 	elif property.name == "traits" and slot_type not in [SlotType.HEAD, SlotType.CHEST, SlotType.LEGS, SlotType.FEET, SlotType.SHIELD]:
 		property.usage = PROPERTY_USAGE_NO_EDITOR
 	elif property.name in ["grip", "range_category"] and slot_type != SlotType.WEAPON:
+		property.usage = PROPERTY_USAGE_NO_EDITOR
+	elif property.name == "required_strength" and slot_type != SlotType.SHIELD:
 		property.usage = PROPERTY_USAGE_NO_EDITOR
