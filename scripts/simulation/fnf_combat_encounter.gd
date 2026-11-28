@@ -170,7 +170,9 @@ func get_order_snapshot() -> Array[Dictionary]:
 			"is_current": combatant_id == get_current_combatant_id(),
 			"slow_available": bool(actions["slow"]),
 			"fast_available": bool(actions["fast"]),
-			"actions_remaining": int(actions["total"])
+			"actions_remaining": int(actions["total"]),
+			"slow_spent": int(entry.get("slow_actions_spent", 0)),
+			"fast_spent": int(entry.get("fast_actions_spent", 0))
 		})
 	return snapshot
 
