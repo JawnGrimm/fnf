@@ -38,6 +38,11 @@ var combat_tracker_label: Label
 var combat_tracker_panel: PanelContainer
 var willpower_option: OptionButton
 var loot_drops: Array[Dictionary] = []
+var settlement_clock := 80.0
+const SETTLEMENT_DAY_LENGTH := 240.0
+var npc_relationships: Dictionary = {"Mara Venn": 0, "Old Jory": 0, "Sister Ansel": 0}
+var npc_relationship_events: Dictionary = {"jory_warning": false, "ansel_offer": false}
+var hollowing_clues: Dictionary = {"well": false, "cart": false, "pine": false}
 var tracks_quest: Quest = preload("res://data/quests/tracks_beyond_palisade.tres")
 var combat_targets: Array[Dictionary] = [
 	{"name": "Training Dummy", "kind": "dummy", "grid": Vector2(12.0, 11.0), "hp": 20, "max_hp": 20, "damage": 0, "alive": true},
@@ -50,21 +55,24 @@ var npcs: Array[Dictionary] = [
 		"grid": Vector2(10.0, 8.0),
 		"character": "innkeeper",
 		"facing": "S",
-		"dialogue": "res://data/dialogue/mara_venn.dialogue"
+		"dialogue": "res://data/dialogue/mara_venn.dialogue",
+		"schedule": {"morning": Vector2(10.0, 8.0), "day": Vector2(10.0, 8.0), "evening": Vector2(10.0, 8.0), "night": Vector2(9.0, 8.0)}
 	},
 	{
 		"name": "Old Jory",
 		"grid": Vector2(6.0, 10.0),
 		"character": "guard",
 		"facing": "W",
-		"dialogue": "res://data/dialogue/old_jory.dialogue"
+		"dialogue": "res://data/dialogue/old_jory.dialogue",
+		"schedule": {"morning": Vector2(5.0, 11.0), "day": Vector2(6.0, 10.0), "evening": Vector2(5.0, 11.0), "night": Vector2(6.0, 8.0)}
 	},
 	{
 		"name": "Sister Ansel",
 		"grid": Vector2(13.0, 12.0),
 		"character": "farmer",
 		"facing": "N",
-		"dialogue": "res://data/dialogue/sister_ansel.dialogue"
+		"dialogue": "res://data/dialogue/sister_ansel.dialogue",
+		"schedule": {"morning": Vector2(14.0, 12.0), "day": Vector2(14.0, 12.0), "evening": Vector2(12.0, 12.0), "night": Vector2(10.0, 8.0)}
 	}
 ]
 
@@ -238,6 +246,11 @@ func _spawn_quest_wolf() -> void:
 		if bool(target.get("spawned", false)):
 			return
 		target["grid"] = Vector2(19.0, 19.0)
+		if _all_hollowing_clues_found():
+			target["name"] = "Hollowed Stalker"
+			var hostile_state := target.get("state") as FNFCharacterState
+			if hostile_state != null:
+				hostile_state.character_name = "Hollowed Stalker"
 		target["spawned"] = true
 		target["aggroed"] = false
 		var actor := _create_canine_sprite(target["grid"])
@@ -345,22 +358,117 @@ func _build_npc_sprites() -> void:
 		var frames := SpriteFrames.new()
 		frames.remove_animation("default")
 		for direction in ["s", "sw", "w", "nw", "n", "ne", "e", "se"]:
-			var animation_name: String = "idle_" + direction.to_upper()
-			frames.add_animation(animation_name)
-			frames.set_animation_speed(animation_name, 6.0)
-			frames.set_animation_loop(animation_name, true)
+			var direction_key := direction.to_upper()
+			var idle_name := "idle_" + direction_key
+			var walk_name := "walk_" + direction_key
+			frames.add_animation(idle_name)
+			frames.set_animation_speed(idle_name, 6.0)
+			frames.set_animation_loop(idle_name, true)
+			frames.add_animation(walk_name)
+			frames.set_animation_speed(walk_name, 9.0)
+			frames.set_animation_loop(walk_name, true)
 			for frame_index in range(1, 5):
-				var frame_path := "%s/%s/idle/%s_idle_%s_%02d.png" % [
+				var idle_path := "%s/%s/idle/%s_idle_%s_%02d.png" % [
 					asset_root, character, character, direction, frame_index
 				]
-				var texture := load(frame_path) as Texture2D
-				if texture != null:
-					frames.add_frame(animation_name, texture)
+				var idle_texture := load(idle_path) as Texture2D
+				if idle_texture != null:
+					frames.add_frame(idle_name, idle_texture)
+			for frame_index in range(1, 9):
+				var walk_path := "%s/%s/walk/%s_walk_%s_%02d.png" % [
+					asset_root, character, character, direction, frame_index
+				]
+				var walk_texture := load(walk_path) as Texture2D
+				if walk_texture != null:
+					frames.add_frame(walk_name, walk_texture)
 		sprite.sprite_frames = frames
 		sprite.position = _iso_to_screen(npc["grid"])
 		sprite.play("idle_" + str(npc["facing"]))
 		world_sort.add_child(sprite)
 		npc["sprite"] = sprite
+		npc["routine_target"] = npc["grid"]
+		npc["is_walking"] = false
+
+
+func _settlement_phase() -> String:
+	var phase_time := fposmod(settlement_clock, SETTLEMENT_DAY_LENGTH)
+	if phase_time < 60.0:
+		return "morning"
+	if phase_time < 150.0:
+		return "day"
+	if phase_time < 210.0:
+		return "evening"
+	return "night"
+
+
+func _update_npc_schedules(delta: float) -> void:
+	settlement_clock = fposmod(settlement_clock + delta, SETTLEMENT_DAY_LENGTH)
+	var phase := _settlement_phase()
+	for index in range(npcs.size()):
+		var npc: Dictionary = npcs[index]
+		var schedule: Dictionary = npc.get("schedule", {})
+		var destination: Vector2 = schedule.get(phase, npc["grid"])
+		npc["routine_target"] = destination
+		var current: Vector2 = npc["grid"]
+		var offset: Vector2 = destination - current
+		var walking := offset.length() > 0.055
+		if walking:
+			var step := offset.normalized() * minf(offset.length(), 0.72 * delta)
+			var candidate := current + step
+			if _npc_can_move_to(candidate, index):
+				npc["grid"] = candidate
+				npc["is_walking"] = true
+				var screen_direction := Vector2(step.x - step.y, step.x + step.y)
+				npc["facing"] = _direction_from_input(screen_direction)
+				var sprite := npc.get("sprite") as AnimatedSprite2D
+				if sprite != null:
+					var walk_animation := "walk_" + str(npc["facing"])
+					if sprite.sprite_frames.has_animation(walk_animation) and sprite.sprite_frames.get_frame_count(walk_animation) > 0:
+						if sprite.animation != StringName(walk_animation):
+							sprite.play(walk_animation)
+			else:
+				npc["is_walking"] = false
+		else:
+			npc["is_walking"] = false
+		var actor := npc.get("sprite") as AnimatedSprite2D
+		if actor != null:
+			actor.position = _iso_to_screen(npc["grid"])
+			if not bool(npc.get("is_walking", false)):
+				var idle_animation := "idle_" + str(npc["facing"])
+				if actor.animation != StringName(idle_animation):
+					actor.play(idle_animation)
+		npcs[index] = npc
+
+
+func _npc_can_move_to(candidate: Vector2, npc_index: int) -> bool:
+	if candidate.x < MAP_MIN or candidate.x > MAP_MAX or candidate.y < MAP_MIN or candidate.y > MAP_MAX:
+		return false
+	if Rect2(Vector2(7.05, 5.9), Vector2(2.9, 2.0)).has_point(candidate):
+		return false
+	if Rect2(Vector2(14.05, 4.9), Vector2(2.9, 2.0)).has_point(candidate):
+		return false
+	var obstacles: Array[Dictionary] = [
+		{"grid": Vector2(5.0, 10.0), "radius": 0.48},
+		{"grid": Vector2(8.0, 10.0), "radius": 0.42},
+		{"grid": Vector2(4.0, 12.0), "radius": 0.32},
+		{"grid": Vector2(11.0, 9.0), "radius": 0.34},
+		{"grid": Vector2(16.0, 10.0), "radius": 0.34},
+		{"grid": Vector2(11.0, 6.0), "radius": 0.55},
+		{"grid": Vector2(18.0, 4.0), "radius": 0.62}
+	]
+	for obstacle in obstacles:
+		if candidate.distance_to(obstacle["grid"]) < float(obstacle["radius"]):
+			return false
+	if Rect2(Vector2(16.45, 11.55), Vector2(1.1, 0.9)).has_point(candidate):
+		return false
+	if candidate.distance_to(player_grid) < 0.58:
+		return false
+	for other_index in range(npcs.size()):
+		if other_index == npc_index:
+			continue
+		if candidate.distance_to(npcs[other_index]["grid"]) < 0.48:
+			return false
+	return true
 
 func _add_key_binding(action_name: StringName, key: Key) -> void:
 	if not InputMap.has_action(action_name):
@@ -399,6 +507,8 @@ func _process(delta: float) -> void:
 				if Input.is_action_just_pressed("reset_dummy"):
 					_reset_training_dummy()
 				_check_hostility()
+	if not _is_combat_active() and not is_instance_valid(active_dialogue_balloon) and not menu_open:
+		_update_npc_schedules(delta)
 	_update_npc_facing()
 	_update_combat_target_sprites()
 	var target := _iso_to_screen(player_grid)
@@ -1192,6 +1302,14 @@ func _draw() -> void:
 			var crate_center := _iso_to_screen(Vector2(18.0, 15.0))
 			draw_rect(Rect2(crate_center + Vector2(-13, -23), Vector2(26, 22)), Color(0.48, 0.30, 0.15), true)
 			draw_line(crate_center + Vector2(0, -23), crate_center + Vector2(0, -1), Color(0.78, 0.61, 0.35), 2.0)
+	if QuestSystem.is_quest_active(tracks_quest):
+		for clue_id in hollowing_clues:
+			if bool(hollowing_clues[clue_id]):
+				continue
+			var clue_grid: Vector2 = _hollowing_clue_position(str(clue_id))
+			var clue_screen := _iso_to_screen(clue_grid) + Vector2(0, -18)
+			draw_circle(clue_screen, 7.0, Color(0.12, 0.10, 0.08, 0.85))
+			draw_circle(clue_screen, 3.5, Color(0.82, 0.68, 0.38, 0.95))
 	for drop in loot_drops:
 		var loot_center := _iso_to_screen(drop["grid"]) + Vector2(0, -5)
 		# Simple bright coin pouch marker; inventory uses the actual coin icon.
@@ -1310,6 +1428,8 @@ func _is_blocked(grid_position: Vector2) -> bool:
 
 func _update_interaction() -> void:
 	if Input.is_action_just_pressed("interact"):
+		if _try_interact_hollowing_clue():
+			return
 		if _try_interact_quest_site():
 			return
 		if _try_pick_up_nearby_loot():
@@ -1339,15 +1459,56 @@ func _try_interact_quest_site() -> bool:
 		return false
 	var stage := int(tracks_quest.get("stage"))
 	if stage == 0 and player_grid.distance_to(Vector2(17.0, 15.0)) <= 1.55:
+		hollowing_clues["cart"] = true
 		tracks_quest.call("advance_to", 1)
 		_spawn_quest_wolf()
-		combat_message = "You find torn harness straps and deep claw marks. Something large dragged the travelers off the road. A growl answers from the eastern tree line."
+		if _all_hollowing_clues_found():
+			combat_message = "The signs fit together: the well, the trees, and the cart. This was no ordinary animal. A shape moves between the trunks, watching you."
+		else:
+			combat_message = "You find torn harness straps and deep claw marks. Something large dragged the travelers off the road. A growl answers from the eastern tree line."
 		_refresh_quest_journal()
+		_refresh_combat_status()
 		return true
 	if stage == 2 and player_grid.distance_to(Vector2(18.0, 15.0)) <= 1.55:
 		tracks_quest.call("advance_to", 3)
 		combat_message = "You recover the missing supply crate. Return it to Mara Venn."
 		_refresh_quest_journal()
+		_refresh_combat_status()
+		return true
+	return false
+
+
+func _hollowing_clue_position(clue_id: String) -> Vector2:
+	match clue_id:
+		"well":
+			return Vector2(11.0, 6.0)
+		"pine":
+			return Vector2(18.0, 4.0)
+		"cart":
+			return Vector2(17.0, 15.0)
+	return Vector2.ZERO
+
+
+func _all_hollowing_clues_found() -> bool:
+	return bool(hollowing_clues["well"]) and bool(hollowing_clues["cart"]) and bool(hollowing_clues["pine"])
+
+
+func _try_interact_hollowing_clue() -> bool:
+	if not QuestSystem.is_quest_active(tracks_quest):
+		return false
+	for clue_id in ["well", "pine"]:
+		if bool(hollowing_clues[clue_id]):
+			continue
+		if player_grid.distance_to(_hollowing_clue_position(clue_id)) > 1.55:
+			continue
+		hollowing_clues[clue_id] = true
+		if clue_id == "well":
+			combat_message = "The well water is unnaturally cold. A thin grey film clings to the stones, and the bucket smells faintly of wet earth. Someone has been drawing water after the well was sealed."
+		else:
+			combat_message = "The pine's lower branches are bent inward. Beneath them, footprints circle the trunk but do not lead away. Whatever stood here did not arrive on two ordinary feet."
+		_refresh_quest_journal()
+		_refresh_combat_status()
+		queue_redraw()
 		return true
 	return false
 
@@ -1371,6 +1532,7 @@ func turn_in_tracks_quest() -> void:
 	if not can_turn_in_tracks_quest():
 		return
 	QuestSystem.complete_quest(tracks_quest)
+	improve_npc_relationship("Mara Venn", 2)
 	var player_inventory: InventoryModel = InventorySystem.get_player_inventory()
 	if player_inventory != null:
 		player_inventory.create_item_by_id("gold_coin", 8)
@@ -1382,12 +1544,41 @@ func turn_in_tracks_quest() -> void:
 func _refresh_quest_journal() -> void:
 	if not is_instance_valid(quest_journal_label):
 		return
+	var lines := PackedStringArray()
+	lines.append("SETTLEMENT — Trust: Mara %d/5 • Jory %d/5 • Ansel %d/5" % [int(npc_relationships["Mara Venn"]), int(npc_relationships["Old Jory"]), int(npc_relationships["Sister Ansel"])])
 	if QuestSystem.is_quest_active(tracks_quest):
-		quest_journal_label.text = "QUEST: The Tracks Beyond the Palisade\n" + str(tracks_quest.call("get_objective_text"))
+		lines.append("QUEST: The Tracks Beyond the Palisade")
+		lines.append(str(tracks_quest.call("get_objective_text")))
+		lines.append("THE HOLLOWING — Clues %d / 3" % [
+			int(hollowing_clues["well"]) + int(hollowing_clues["cart"]) + int(hollowing_clues["pine"])
+		])
+		for clue_id in ["well", "cart", "pine"]:
+			if bool(hollowing_clues[clue_id]):
+				var clue_title: String = str({"well": "The cold well", "cart": "The abandoned cart", "pine": "The silent pine"}[clue_id])
+				lines.append("  • " + clue_title)
 	elif QuestSystem.is_quest_completed(tracks_quest):
-		quest_journal_label.text = "QUEST COMPLETE: The Tracks Beyond the Palisade"
+		lines.append("QUEST COMPLETE: The Tracks Beyond the Palisade")
 	else:
-		quest_journal_label.text = "QUEST: No active assignment"
+		lines.append("QUEST: No active assignment")
+	quest_journal_label.text = "\n".join(lines)
+
+
+func improve_npc_relationship(npc_name: String, amount: int = 1) -> void:
+	if not npc_relationships.has(npc_name):
+		return
+	npc_relationships[npc_name] = clampi(int(npc_relationships[npc_name]) + amount, 0, 5)
+	_refresh_quest_journal()
+
+
+func improve_npc_relationship_once(event_id: String, npc_name: String, amount: int = 1) -> void:
+	if bool(npc_relationship_events.get(event_id, false)):
+		return
+	npc_relationship_events[event_id] = true
+	improve_npc_relationship(npc_name, amount)
+
+
+func npc_relationship_at_least(npc_name: String, threshold: int) -> bool:
+	return npc_relationships.has(npc_name) and int(npc_relationships[npc_name]) >= threshold
 
 
 func _talk_to_nearest_npc() -> void:
@@ -1421,9 +1612,11 @@ func _iso_to_screen(grid_position: Vector2) -> Vector2:
 func _update_npc_facing() -> void:
 	for npc in npcs:
 		var sprite := npc.get("sprite") as AnimatedSprite2D
-		if sprite == null:
+		if sprite == null or bool(npc.get("is_walking", false)):
 			continue
 		var grid_delta: Vector2 = player_grid - npc["grid"]
+		if grid_delta.length() > 2.2:
+			continue
 		if grid_delta.length_squared() < 0.0001:
 			continue
 		var screen_delta := Vector2(
@@ -1431,6 +1624,7 @@ func _update_npc_facing() -> void:
 			grid_delta.x + grid_delta.y
 		)
 		var direction := _direction_from_input(screen_delta)
+		npc["facing"] = direction
 		var animation_name: String = "idle_" + direction
 		if sprite.animation != StringName(animation_name):
 			sprite.play(animation_name)
