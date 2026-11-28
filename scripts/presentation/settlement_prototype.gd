@@ -241,14 +241,14 @@ func _update_combat_target_sprites() -> void:
 			continue
 		actor.position = _iso_to_screen(target["grid"]) + Vector2(0.0, -13.0)
 		if not bool(target["alive"]):
-			actor.visible = false
-		else:
-			actor.visible = true
-			if actor.animation in [&"attack", &"hit", &"death"] and actor.is_playing():
-				continue
-			var desired_animation := "run" if player_grid.distance_to(target["grid"]) > 1.25 else "idle"
-			if actor.animation != StringName(desired_animation):
-				actor.play(desired_animation)
+			actor.visible = actor.animation == &"death" and actor.is_playing()
+			continue
+		actor.visible = true
+		if actor.animation in [&"attack", &"hit"] and actor.is_playing():
+			continue
+		var desired_animation := "run" if player_grid.distance_to(target["grid"]) > 1.25 else "idle"
+		if actor.animation != StringName(desired_animation):
+			actor.play(desired_animation)
 
 
 func _on_canine_animation_finished(actor: AnimatedSprite2D) -> void:
