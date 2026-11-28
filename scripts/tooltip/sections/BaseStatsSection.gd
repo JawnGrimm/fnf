@@ -20,7 +20,7 @@ func append(item: Item, tooltip) -> void:
 	if base.weight > 0.0:
 		tooltip.add_line("%s %s" % [_prefix("Weight"), _suffix(_format_weight(base.weight))])
 	if not base.traits.is_empty():
-		tooltip.add_line("%s %s" % [_prefix("Traits"), _suffix(", ".join(base.traits))])
+		tooltip.add_line("%s %s" % [_prefix("Traits"), _suffix(", ".join(PackedStringArray(base.traits)))])
 	if not base.item_notes.is_empty():
 		tooltip.add_line("[color=#D8C9A6]%s[/color]" % base.item_notes)
 
