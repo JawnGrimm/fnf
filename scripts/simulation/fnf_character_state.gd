@@ -226,13 +226,16 @@ func restore_resolve(amount: int) -> int:
 ## A safe rest Shift restores 1 Health and 1 Resolve and clears the
 ## caller-selected Condition(s). Pass two names for a Colonist in a secured
 ## Colonial Inn or Haven; otherwise pass one.
-func recover_rest_shift(condition_category: String, condition_names: Array[String], broken_track: String = "Health") -> Dictionary:
+func recover_rest_shift(condition_category: String, condition_names: Array[String], broken_track: String = "Health", secured_colonial_rest: bool = false) -> Dictionary:
 	var was_broken := is_broken
 	for condition in ["Starving", "Dehydrated", "Hypothermic"]:
 		if int(environmental_conditions.get(condition, 0)) > 0:
 			return {"ok": false, "reason": "Environmental hardship prevents natural recovery."}
 	if condition_names.is_empty():
 		return {"ok": false, "reason": "Choose a Condition to clear."}
+	var condition_limit := 2 if origin == "Colonist" and secured_colonial_rest else 1
+	if condition_names.size() > condition_limit:
+		return {"ok": false, "reason": "This rest can clear at most %d Condition(s)." % condition_limit}
 	var cleared := 0
 	for condition_name in condition_names:
 		if clear_condition(condition_category, condition_name):
