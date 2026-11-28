@@ -83,6 +83,7 @@ func _ready() -> void:
 	_build_buildings()
 	_build_props()
 	_build_npc_sprites()
+	_build_combat_target_sprites()
 	_setup_player_ability_system()
 	camera.make_current()
 	player_sprite.position = _iso_to_screen(player_grid)
@@ -179,6 +180,74 @@ func _build_props() -> void:
 	props_layer.set_cell(Vector2i(18, 4), PROPS_SOURCE_ID, Vector2i(27, 1)) # pine tree
 
 
+func _build_combat_target_sprites() -> void:
+	var asset_root := "res://Admurin's Freebies/Enemy_Galore_I/Canines/"
+	for index in range(combat_targets.size()):
+		var target: Dictionary = combat_targets[index]
+		if str(target["kind"]) != "hostile":
+			continue
+		var actor := AnimatedSprite2D.new()
+		actor.name = "FrontierCanine"
+		actor.centered = true
+		actor.position = _iso_to_screen(target["grid"]) + Vector2(0.0, -13.0)
+		actor.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		actor.scale = Vector2(1.35, 1.35)
+		actor.sprite_frames = _make_canine_frames(asset_root)
+		actor.play("idle")
+		add_child(actor)
+		target["sprite"] = actor
+		combat_targets[index] = target
+
+
+func _make_canine_frames(asset_root: String) -> SpriteFrames:
+	var frames := SpriteFrames.new()
+	frames.remove_animation("default")
+	var animations := {
+		"idle": "Canine_Black_Idle.png",
+		"run": "Canine_Black_Run.png",
+		"attack": "Canine_Black_Attack.png",
+		"hit": "Canine_Black_Hit.png",
+		"death": "Canine_Black_Death.png"
+	}
+	for animation_name in animations:
+		var animation_key: String = str(animation_name)
+		frames.add_animation(animation_key)
+		frames.set_animation_speed(animation_key, 9.0 if animation_key != "idle" else 5.0)
+		frames.set_animation_loop(animation_key, animation_key != "death" and animation_key != "hit" and animation_key != "attack")
+		var sheet := load(asset_root + str(animations[animation_key])) as Texture2D
+		if sheet == null:
+			push_warning("Missing canine animation sheet: " + asset_root + str(animations[animation_key]))
+			continue
+		# The source sheets use a regular six-column by two-row grid.
+		var frame_width := sheet.get_width() / 6
+		var frame_height := sheet.get_height() / 2
+		for row in range(2):
+			for column in range(6):
+				var atlas := AtlasTexture.new()
+				atlas.atlas = sheet
+				atlas.region = Rect2(column * frame_width, row * frame_height, frame_width, frame_height)
+				frames.add_frame(animation_key, atlas)
+	return frames
+
+
+func _update_combat_target_sprites() -> void:
+	for index in range(combat_targets.size()):
+		var target: Dictionary = combat_targets[index]
+		if not target.has("sprite"):
+			continue
+		var actor := target["sprite"] as AnimatedSprite2D
+		if not is_instance_valid(actor):
+			continue
+		actor.position = _iso_to_screen(target["grid"]) + Vector2(0.0, -13.0)
+		if not bool(target["alive"]):
+			actor.visible = false
+		else:
+			actor.visible = true
+			var desired_animation := "run" if player_grid.distance_to(target["grid"]) > 1.25 else "idle"
+			if actor.animation != StringName(desired_animation):
+				actor.play(desired_animation)
+
+
 func _build_npc_sprites() -> void:
 	# Gridwright 1x frames are 64x64 with a documented feet anchor at (32, 46).
 	var asset_root := "res://assets/Gridwright Isometric Fantasy Villagers - Free Sample/PNG/1x"
@@ -230,6 +299,7 @@ func _process(delta: float) -> void:
 			_update_movement(delta)
 			_update_interaction()
 	_update_npc_facing()
+	_update_combat_target_sprites()
 	if not inventory_panel.visible and not vendor_panel.visible and not is_instance_valid(active_dialogue_balloon):
 		_update_combat(delta)
 	var target := _iso_to_screen(player_grid)
@@ -408,13 +478,8 @@ func _draw() -> void:
 			draw_rect(Rect2(center + Vector2(-15, -34), Vector2(30, 34)), Color(0.30, 0.19, 0.12), true)
 			draw_circle(center + Vector2(0, -37), 13.0, Color(0.56, 0.38, 0.22))
 		else:
-			# A small stylized wolf silhouette until the creature sprite pass.
-			_draw_ellipse_shape(center + Vector2(0, -14), Vector2(20, 11), Color(0.30, 0.31, 0.34))
-			draw_circle(center + Vector2(13, -20), 8.0, Color(0.38, 0.39, 0.42))
-			draw_circle(center + Vector2(16, -22), 2.0, Color(0.85, 0.22, 0.18))
-			draw_colored_polygon(PackedVector2Array([
-				center + Vector2(7, -25), center + Vector2(8, -36), center + Vector2(14, -27)
-			]), Color(0.30, 0.31, 0.34))
+			# Animated canine actor is drawn by its AnimatedSprite2D child.
+			pass
 		if bool(target["alive"]):
 			draw_rect(Rect2(center + Vector2(-20, -60), Vector2(40, 5)), Color(0.12, 0.08, 0.07), true)
 			draw_rect(Rect2(center + Vector2(-19, -59), Vector2(38.0 * hp_ratio, 3)), Color(0.72, 0.20, 0.16), true)
