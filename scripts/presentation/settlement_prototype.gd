@@ -457,6 +457,7 @@ func _build_combat_dialogs() -> void:
 	damage_condition_option = OptionButton.new()
 	for condition_name in FNFCharacterState.PHYSICAL_CONDITIONS:
 		damage_condition_option.add_item(condition_name)
+	damage_condition_option.select(0)
 	damage_condition_dialog.add_child(damage_condition_option)
 	add_child(damage_condition_dialog)
 
@@ -692,6 +693,7 @@ func _finalize_pending_player_roll() -> void:
 		push_condition_option.clear()
 		for condition_name in FNFCharacterState.PHYSICAL_CONDITIONS:
 			push_condition_option.add_item(condition_name)
+		push_condition_option.select(0)
 		push_resilient_checkbox.visible = player_character_state.origin == "Colonist"
 		push_resilient_checkbox.button_pressed = false
 		push_dialog.popup_centered(Vector2i(380, 210))
