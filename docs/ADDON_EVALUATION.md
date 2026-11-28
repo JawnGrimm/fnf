@@ -41,6 +41,18 @@ Do not pin the project to a single 4.x patch. Develop against Godot 4.7 now; whe
 - Current v4 line targets Godot 4.6+; store listing reports v4.1.0 and marks it unstable.
 - Verdict: **Integrated for the settlement prototype.** Next validate parser/runtime behavior, then add conditions and mutations only through explicit F&F state APIs. F&F remains owner of state and rule checks.
 
+### GodotGAS — YulRun.Dev
+- Repository path: `addons/GodotGAS/`; imported release: **v1.1.0**; enabled in `project.godot`.
+- Purpose: Unreal-style Gameplay Ability System architecture for attributes, gameplay effects, abilities, tags, and effect lifetimes.
+- Integration: the player already owns an `AbilitySystemComponent`; `FNFAbilityBridge` synchronizes Health, Resolve, and effective attributes with authoritative `FNFCharacterState`. The first combat slice keeps initiative and Slow/Fast action budgets in the F&F simulation layer and leaves GAS responsible for future timed effects, cooldowns, and reusable ability execution.
+- Verdict: **Keep and use.** Do not move F&F dice, initiative, or action-economy rules into the addon. Verify the exact bundled license and API compatibility during the next runtime validation pass.
+
+### LimboAI — LimboAI contributors
+- Repository path: `addons/limboai/`; bundled but **not enabled** in `project.godot`.
+- Purpose: behavior trees and hierarchical state machines for modular enemy AI. The bundled README describes the 1.8.x line as supporting Godot 4.6+ (the project baseline is Godot 4.7).
+- First combat slice: the wolf currently uses a small deterministic policy (move with Fast Actions; attack with a Slow Action). No behavior tree is needed for one enemy with two tactical choices.
+- Verdict: **Defer activation.** Adopt it when enemies need authored tactical states, sensing, squad behavior, or more complex priorities. Keep the combat encounter/action-budget model independent of the AI addon.
+
 ### Quest System — Shomy
 - Source: https://github.com/ShomyKohai/quest-system
 - Store: https://store.godotengine.org/asset/shomy/quest-system/
@@ -70,8 +82,9 @@ Do not pin the project to a single 4.x patch. Develop against Godot 4.7 now; whe
 1. Validate the Mekai Free Sampler already in the repo: TileSet resources, atlas references, SpriteFrames, feet anchors, collisions and Y-sort.
 2. Validate the imported Dialogue Manager integration in the settlement and expand it through F&F-owned state APIs.
 3. Trial Quest System with event-driven objectives and save/load.
-4. Validate inventory and equipment UI, keeping F&F rules and stable IDs outside the addon.
-5. Revisit Pandora only if our content authoring workflow needs it.
+4. Validate inventory/equipment UI and combat wear, keeping F&F rules and stable IDs outside the addon.
+5. Keep GodotGAS as the effects/abilities layer; trial LimboAI only when enemy behavior warrants it.
+6. Revisit Pandora only if our content authoring workflow needs it.
 
 ## Import gate
 

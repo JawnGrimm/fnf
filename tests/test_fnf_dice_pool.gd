@@ -23,6 +23,7 @@ func _run_tests() -> void:
 	_test_passive_roll_cannot_spend_wp(roller, character)
 	_test_skill_roll_uses_separate_dice(roller, character)
 	_test_push_preserves_banes_and_counts_costs(roller, character)
+	_test_push_existing_result(roller)
 	_test_hybrid_push_costs(roller)
 	_test_colonist_resilient_mind(roller)
 	_test_push_breaks_without_critical_injury(roller)
@@ -187,3 +188,19 @@ func _test_hybrid_push_costs(roller: FNFDicePool) -> void:
 	assert(character.health_current == 3)
 	assert(character.effective_attribute("Strength") == 1)
 	assert(character.willpower == 2, "WP is capped by current Wits.")
+
+func _test_push_existing_result(roller: FNFDicePool) -> void:
+	var previous := {
+		"ok": true,
+		"active": true,
+		"pushed": false,
+		"attribute_name": "Strength",
+		"final_dice": {"attribute": [1, 4], "skill": [2], "gear": [5]}
+	}
+	var result := roller.push_result(previous)
+	assert(result["ok"] and result["pushed"])
+	assert(result["final_dice"]["attribute"][0] == 1, "Previously rolled 1s stay locked.")
+	assert(result["final_dice"]["attribute"].size() == 2)
+	assert(result["final_dice"]["skill"].size() == 1)
+	assert(result["final_dice"]["gear"].size() == 1)
+	assert(not roller.push_result(result)["ok"], "A roll cannot be pushed twice.")
