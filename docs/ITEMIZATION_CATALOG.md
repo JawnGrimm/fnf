@@ -55,6 +55,12 @@ The Iron-Bound Shield requires Strength 3+. A two-handed weapon cannot be equipp
 - Fishing Gear: required for fishing; weight was not specified in the source, so the current 1-item weight is a provisional implementation value.
 - Backpack (weight 0): doubles the displayed carrying limit; the -2 Mobility penalty is documented on the item but is not yet wired into all Mobility rolls.
 
+## Starter loadout and settlement stock
+
+The prototype starter kit now removes the old test Rusty Knife, Padded Vest, and Wool Cap from saved player inventory/equipment. It supplies and auto-equips a Knife / Dagger, Layered Furs / Hide Coat, and Native Rawhide Shield. The pack also receives a Tinderbox, Medicine Bundle, and two Pemmican Rations. New empty packs retain the prototype 12 Gold and two Healing Draughts.
+
+Mara currently stocks Healing Draughts, the Knife / Dagger, Club / Cudgel, Tomahawk, Spear, Layered Furs, Native Rawhide Shield, Medicine Bundle, Tinderbox, Pemmican, and Powder Horn & Shot Pouch. Advanced weapons and armor remain catalogue/loot/crafting candidates rather than being sold at the inn.
+
 ## Current implementation status
 
 Implemented:
@@ -63,7 +69,7 @@ Implemented:
 - Armor ratings contribute to the armor dice pool and armor degradation is supported.
 - Shield block bonus contributes to an active block roll.
 - Iron-Bound Shield Strength requirement is checked when equipping.
-- Item weights are shown in tooltips and the inventory displays carried weight against the Strength-based carry limit.
+- Item weights are shown in tooltips and the inventory displays carried weight against the Strength-based carry limit, including equipped items. The backpack doubles the displayed limit.
 - Starter equipment is migrated away from the old test knife, vest, and cap to a knife, furs, rawhide shield, and survival supplies.
 
 Still needs implementation:
@@ -73,6 +79,8 @@ Still needs implementation:
 - Backpack Mobility penalty and actual over-encumbrance consequences.
 - Medicine Bundle, Tinderbox, Snowshoes, Powder Horn, food, and fishing effects in the travel/survival loop.
 - Crafting-based repair actions for damaged gear.
+
+Run the catalogue regression checks with `godot --headless --path . --script res://tests/test_item_catalog.gd`.
 
 ## Economy note
 
