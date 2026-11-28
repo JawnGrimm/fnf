@@ -2,7 +2,7 @@
 
 **Authority:** `docs/Faith and Frontier_The Mythic Americas Rulebook v 0_2.txt`
 **Rulebook version:** v0.2 (repository copy)
-**Status:** Initial extraction for digital implementation. This is a transcription/organization aid, not a replacement for the rulebook. Resolve the open questions below before treating disputed mechanics as code requirements.
+**Status:** Living implementation map. This is a transcription/organization aid, not a replacement for the rulebook. Resolved project decisions are recorded below and in their linked ruling documents.
 
 ## Core resolution
 
@@ -28,7 +28,7 @@ The rulebook's push section specifies:
 - Each point of attribute damage from pushing generates one WP.
 - Maximum stored WP equals current Wits.
 
-**Important:** Do not collapse these into a generic "one condition per push" rule. The text also contains a Conditions section that describes gaining a chosen physical/mental condition when pushing. See Open rules questions.
+**Conditions are an additional push cost:** every push grants one player-chosen physical or mental Condition according to the rolled attribute. This is independent of bane count; see the Resolved rules decisions below.
 
 ### Gear and artifact dice
 
@@ -108,7 +108,7 @@ The Health/Resolve, attribute-trauma, and Conditions interaction is now locked a
 
 1. Build a dice result model that preserves die categories and individual face values.
 2. Add attribute/skill/gear pools, modifiers, advantage cancellation, and deterministic seeded rolls.
-3. Implement push as a distinct second roll with bane restrictions and a structured consequence result; keep unresolved damage/condition choices configurable until clarified.
+3. Implement push as a distinct second roll with bane restrictions and the approved structured consequence result; prompt for the player's Condition choice and any Origin feature choice.
 4. Implement character state and derivations with separate value objects for Health, Resolve, attributes, conditions, and injuries.
 5. Implement combat as a zone/action/initiative state machine.
 6. Implement spellcasting after the push/mishap interaction is resolved.
