@@ -61,6 +61,7 @@ func start_encounter(entries: Array[Dictionary]) -> bool:
 		entry["slow_actions_spent"] = 0
 		entry["fast_actions_spent"] = 0
 		entry["alive"] = bool(entry.get("alive", true))
+		entry["prone"] = bool(entry.get("prone", false))
 		combatants[combatant_id] = entry
 		initiative_order.append(combatant_id)
 
@@ -175,7 +176,8 @@ func get_order_snapshot() -> Array[Dictionary]:
 			"fast_available": bool(actions["fast"]),
 			"actions_remaining": int(actions["total"]),
 			"slow_spent": int(entry.get("slow_actions_spent", 0)),
-			"fast_spent": int(entry.get("fast_actions_spent", 0))
+			"fast_spent": int(entry.get("fast_actions_spent", 0)),
+			"prone": bool(entry.get("prone", false))
 		})
 	return snapshot
 
@@ -185,6 +187,15 @@ func set_position(combatant_id: String, grid_position: Vector2) -> void:
 		return
 	var entry: Dictionary = combatants[combatant_id]
 	entry["grid"] = grid_position
+	combatants[combatant_id] = entry
+	state_changed.emit()
+
+
+func set_prone(combatant_id: String, is_prone: bool) -> void:
+	if not combatants.has(combatant_id):
+		return
+	var entry: Dictionary = combatants[combatant_id]
+	entry["prone"] = is_prone
 	combatants[combatant_id] = entry
 	state_changed.emit()
 
