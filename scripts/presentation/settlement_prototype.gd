@@ -877,9 +877,7 @@ func _perform_enemy_turn(combatant_id: String) -> void:
 
 func _grid_step_toward(from_grid: Vector2, to_grid: Vector2) -> Vector2:
 	var difference := to_grid - from_grid
-	if absf(difference.x) >= absf(difference.y):
-		return Vector2(signf(difference.x), 0.0)
-	return Vector2(0.0, signf(difference.y))
+	return Vector2(signf(difference.x), signf(difference.y))
 
 
 func _resolve_pending_enemy_attack(try_block: bool) -> void:
