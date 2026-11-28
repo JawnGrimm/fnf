@@ -36,6 +36,7 @@ var push_resilient_checkbox: CheckBox
 var damage_condition_dialog: AcceptDialog
 var damage_condition_option: OptionButton
 var combat_tracker_label: Label
+var willpower_option: OptionButton
 var loot_drops: Array[Dictionary] = []
 var tracks_quest: Quest = preload("res://data/quests/tracks_beyond_palisade.tres")
 var combat_targets: Array[Dictionary] = [
@@ -158,6 +159,7 @@ func _setup_player_ability_system() -> void:
 	player_character_state.skills["Marksmanship"] = 1
 	player_character_state.initialize_derived_tracks()
 	player_character_state.critical_injury_required.connect(_on_player_critical_injury_required)
+	player_character_state.state_changed.connect(_refresh_combat_status)
 
 	var fnf_attributes := FNFAttributeSet.new()
 	fnf_attributes.max_health.base_value = float(player_character_state.health_max)
@@ -438,6 +440,16 @@ func _build_combat_dialogs() -> void:
 	combat_tracker_label.visible = false
 	$HUD.add_child(combat_tracker_label)
 
+	willpower_option = OptionButton.new()
+	willpower_option.name = "CombatWillpowerSpend"
+	willpower_option.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	willpower_option.offset_left = -220.0
+	willpower_option.offset_right = -20.0
+	willpower_option.offset_top = 252.0
+	willpower_option.offset_bottom = 282.0
+	willpower_option.visible = false
+	$HUD.add_child(willpower_option)
+
 	push_dialog = AcceptDialog.new()
 	push_dialog.title = "Push Consequences"
 	push_dialog.dialog_text = "Choose the Condition caused by pushing."
@@ -487,6 +499,8 @@ func _on_combat_encounter_ended(reason: String) -> void:
 	combat_message = reason
 	if is_instance_valid(combat_tracker_label):
 		combat_tracker_label.visible = false
+	if is_instance_valid(willpower_option):
+		willpower_option.visible = false
 	hint_label.text = "WASD / ARROWS Move   E Talk / Loot   T Trade   I Inventory   F Engage   R Reset dummy   ESC Pause"
 	_refresh_combat_status()
 	_update_combat_target_sprites()
@@ -543,6 +557,8 @@ func _begin_combat_with_target(target_index: int) -> void:
 		_refresh_combat_status()
 		return
 	combat_tracker_label.visible = true
+	willpower_option.visible = true
+	_refresh_combat_status()
 	hint_label.text = "Combat: WASD Move   F Attack   B Block   P Push   ENTER Keep / End Turn   SPACE End Turn"
 	combat_message = "Hostility! Initiative is set for this encounter."
 	_refresh_combat_status()
@@ -628,16 +644,27 @@ func _start_player_melee_attack() -> void:
 	if target_id.is_empty():
 		combat_message = "No enemy at Engaged range. Move closer first."
 		return
-	if not combat_encounter.spend_action("player", FNFCombatEncounter.SLOW):
-		return
 	var equipment: EquipmentModel = InventorySystem.get_equipment()
 	var gear_bonus := equipment.get_weapon_bonus() if equipment != null and equipment.has_method("get_weapon_bonus") else 0
-	var result := combat_dice_pool.roll_skill(player_character_state, "Melee", {"gear_bonus": gear_bonus})
+	var wp_spent := willpower_option.get_item_id(willpower_option.selected) if willpower_option.item_count > 0 else 0
+	if wp_spent > player_character_state.willpower:
+		combat_message = "Not enough Willpower."
+		_refresh_combat_status()
+		return
+	var result := combat_dice_pool.roll_skill(player_character_state, "Melee", {
+		"gear_bonus": gear_bonus,
+		"willpower_spent": wp_spent
+	})
 	if not bool(result.get("ok", false)):
 		combat_message = str(result.get("error", "Attack roll failed."))
 		return
+	if not combat_encounter.spend_action("player", FNFCombatEncounter.SLOW):
+		return
+	willpower_option.select(0)
 	pending_player_roll = {"result": result, "target_id": target_id}
-	combat_message = "Melee: %d success(es). Press P to push, or ENTER to keep this roll." % int(result["successes"])
+	combat_message = "Melee: %d success(es), spent %d WP. Press P to push, or ENTER to keep this roll." % [
+		int(result["successes"]), wp_spent
+	]
 	_refresh_combat_status()
 
 
@@ -922,6 +949,12 @@ func _refresh_combat_status() -> void:
 		player_character_state.resolve_max,
 		combat_message
 	]
+	if is_instance_valid(willpower_option):
+		willpower_option.clear()
+		var max_wp_spend := mini(3, player_character_state.willpower)
+		for wp in range(max_wp_spend + 1):
+			willpower_option.add_item("Spend %d WP" % wp, wp)
+		willpower_option.select(0)
 	if _is_combat_active():
 		var current := combat_encounter.get_current_combatant()
 		var player_actions := combat_encounter.get_remaining_actions("player")
