@@ -51,6 +51,16 @@ custom_minimum_size = Vector2(220, 44)
 layout_mode = 2
 text = "ENTER THE FRONTIER"
 
+[node name="OptionsButton" type="Button" parent="Center/Stack"]
+custom_minimum_size = Vector2(220, 40)
+layout_mode = 2
+text = "OPTIONS"
+
+[node name="QuitButton" type="Button" parent="Center/Stack"]
+custom_minimum_size = Vector2(220, 40)
+layout_mode = 2
+text = "QUIT"
+
 [node name="Status" type="Label" parent="Center/Stack" unique_id=1203946560]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.58, 0.57, 0.53, 1)

@@ -65,6 +65,13 @@ var npcs: Array[Dictionary] = [
 @onready var mara_vendor: VendorComponent = $MaraVendor
 @onready var quest_journal_label: Label = $HUD/QuestJournal
 
+var menu_open := false
+var menu_root: Control
+var menu_panel: PanelContainer
+var pause_page: VBoxContainer
+var character_page: VBoxContainer
+var character_sheet_label: Label
+
 func _ready() -> void:
 	_add_key_binding("move_up", KEY_W)
 	_add_key_binding("move_down", KEY_S)
@@ -89,11 +96,12 @@ func _ready() -> void:
 	player_sprite.position = _iso_to_screen(player_grid)
 	player_sprite.play("idle_S")
 	camera.position = _iso_to_screen(player_grid)
-	hint_label.text = "WASD / ARROWS Move   E Talk / Loot / Investigate   T Trade with Mara   I Inventory   F Attack   R Reset dummy"
+	hint_label.text = "WASD / ARROWS Move   E Talk / Loot / Investigate   T Trade with Mara   I Inventory   ESC Pause   F Attack   R Reset dummy"
 	dialogue_label.visible = false
 	_refresh_combat_status()
 	QuestSystem.mark_quest_as_available(tracks_quest)
 	_refresh_quest_journal()
+	_build_menu_ui()
 	queue_redraw()
 
 
@@ -299,6 +307,13 @@ func _add_key_binding(action_name: StringName, key: Key) -> void:
 	InputMap.action_add_event(action_name, event)
 
 func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("ui_cancel") and not is_instance_valid(active_dialogue_balloon):
+		if menu_open:
+			_close_pause_menu()
+		elif not inventory_panel.visible and not vendor_panel.visible:
+			_open_pause_menu()
+	if menu_open:
+		return
 	if not is_instance_valid(active_dialogue_balloon):
 		active_dialogue_balloon = null
 		if Input.is_action_just_pressed("inventory"):
@@ -729,3 +744,178 @@ func apply_healing(amount: int) -> int:
 	if player_character_state == null:
 		return 0
 	return player_character_state.heal_health(amount)
+
+
+func _build_menu_ui() -> void:
+	var menu_layer := CanvasLayer.new()
+	menu_layer.name = "GameMenuLayer"
+	menu_layer.layer = 20
+	add_child(menu_layer)
+
+	menu_root = Control.new()
+	menu_root.name = "MenuRoot"
+	menu_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	menu_root.visible = false
+	menu_layer.add_child(menu_root)
+
+	var dimmer := ColorRect.new()
+	dimmer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	dimmer.color = Color(0.015, 0.012, 0.01, 0.82)
+	dimmer.mouse_filter = Control.MOUSE_FILTER_STOP
+	menu_root.add_child(dimmer)
+
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	menu_root.add_child(center)
+
+	menu_panel = PanelContainer.new()
+	menu_panel.custom_minimum_size = Vector2(420, 360)
+	center.add_child(menu_panel)
+
+	var page_stack := VBoxContainer.new()
+	page_stack.add_theme_constant_override("separation", 12)
+	menu_panel.add_child(page_stack)
+
+	pause_page = VBoxContainer.new()
+	pause_page.add_theme_constant_override("separation", 10)
+	page_stack.add_child(pause_page)
+
+	var pause_title := Label.new()
+	pause_title.text = "PAUSED"
+	pause_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	pause_title.add_theme_font_size_override("font_size", 26)
+	pause_page.add_child(pause_title)
+
+	_add_menu_button(pause_page, "Resume", _close_pause_menu)
+	_add_menu_button(pause_page, "Character Sheet", _show_character_sheet)
+	_add_menu_button(pause_page, "Inventory & Equipment", _open_inventory_from_menu)
+	_add_menu_button(pause_page, "Return to Main Menu", _return_to_main_menu)
+	_add_menu_button(pause_page, "Quit Game", _quit_game)
+
+	character_page = VBoxContainer.new()
+	character_page.add_theme_constant_override("separation", 10)
+	character_page.visible = false
+	page_stack.add_child(character_page)
+
+	var character_title := Label.new()
+	character_title.text = "CHARACTER"
+	character_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	character_title.add_theme_font_size_override("font_size", 24)
+	character_page.add_child(character_title)
+
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(580, 410)
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	character_page.add_child(scroll)
+
+	character_sheet_label = Label.new()
+	character_sheet_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	character_sheet_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	character_sheet_label.add_theme_font_size_override("font_size", 15)
+	scroll.add_child(character_sheet_label)
+
+	_add_menu_button(character_page, "Back", _show_pause_page)
+
+func _add_menu_button(parent: VBoxContainer, caption: String, action: Callable) -> void:
+	var button := Button.new()
+	button.text = caption
+	button.custom_minimum_size = Vector2(280, 40)
+	button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	button.pressed.connect(action)
+	parent.add_child(button)
+
+func _open_pause_menu() -> void:
+	if menu_root == null:
+		return
+	menu_open = true
+	menu_root.visible = true
+	_show_pause_page()
+
+func _close_pause_menu() -> void:
+	menu_open = false
+	if menu_root != null:
+		menu_root.visible = false
+
+func _show_pause_page() -> void:
+	pause_page.visible = true
+	character_page.visible = false
+	menu_panel.custom_minimum_size = Vector2(420, 360)
+
+func _show_character_sheet() -> void:
+	_refresh_character_sheet()
+	pause_page.visible = false
+	character_page.visible = true
+	menu_panel.custom_minimum_size = Vector2(620, 540)
+
+func _refresh_character_sheet() -> void:
+	if character_sheet_label == null or player_character_state == null:
+		return
+	var state := player_character_state
+	var lines := PackedStringArray()
+	lines.append("%s  |  %s %s" % [state.character_name, state.origin, state.character_class])
+	if not state.player_name.is_empty():
+		lines.append("Player: " + state.player_name)
+	if not state.faction.is_empty():
+		lines.append("Faction: " + state.faction)
+	lines.append("")
+	lines.append("HEALTH  %d / %d       RESOLVE  %d / %d       WILLPOWER  %d / %d" % [
+		state.health_current, state.health_max, state.resolve_current, state.resolve_max,
+		state.willpower, state.get_willpower_max()
+	])
+	lines.append("")
+	lines.append("ATTRIBUTES")
+	for attribute_name in FNFCharacterState.ATTRIBUTES:
+		lines.append("  %s  %d effective  (%d base, %d trauma)" % [
+			attribute_name, state.effective_attribute(attribute_name),
+			int(state.attributes.get(attribute_name, 0)),
+			int(state.attribute_trauma.get(attribute_name, 0))
+		])
+	lines.append("")
+	lines.append("SKILLS")
+	for skill_name in FNFCharacterState.SKILLS:
+		var rank := int(state.skills.get(skill_name, 0))
+		if rank > 0:
+			lines.append("  %s  %d" % [skill_name, rank])
+	lines.append("")
+	lines.append("CONDITIONS")
+	lines.append("  Physical: " + _format_conditions(state.physical_conditions))
+	lines.append("  Mental: " + _format_conditions(state.mental_conditions))
+	lines.append("  Environmental: " + _format_conditions(state.environmental_conditions))
+	if not state.critical_injuries.is_empty():
+		lines.append("")
+		lines.append("CRITICAL INJURIES")
+		for injury in state.critical_injuries:
+			lines.append("  " + str(injury))
+	if not state.talents.is_empty():
+		lines.append("")
+		lines.append("TALENTS: " + ", ".join(state.talents))
+	if not state.pride.is_empty():
+		lines.append("PRIDE: " + state.pride)
+	if not state.weakness.is_empty():
+		lines.append("WEAKNESS: " + state.weakness)
+	if not state.dark_secret.is_empty():
+		lines.append("DARK SECRET: " + state.dark_secret)
+	if not state.big_dream.is_empty():
+		lines.append("BIG DREAM: " + state.big_dream)
+	if state.is_broken:
+		lines.append("")
+		lines.append("BROKEN: " + state.break_reason)
+	character_sheet_label.text = "\n".join(lines)
+
+func _format_conditions(conditions: Dictionary) -> String:
+	var active: Array[String] = []
+	for condition_name in conditions:
+		var count := int(conditions[condition_name])
+		if count > 0:
+			active.append("%s x%d" % [str(condition_name), count])
+	return ", ".join(active) if not active.is_empty() else "None"
+
+func _open_inventory_from_menu() -> void:
+	_close_pause_menu()
+	inventory_panel.call("toggle_panel")
+
+func _return_to_main_menu() -> void:
+	get_tree().change_scene_to_file("res://scenes/main.tscn")
+
+func _quit_game() -> void:
+	get_tree().quit()
