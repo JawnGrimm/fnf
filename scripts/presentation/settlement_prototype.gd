@@ -46,7 +46,7 @@ var hollowing_clues: Dictionary = {"well": false, "cart": false, "pine": false}
 var tracks_quest: Quest = preload("res://data/quests/tracks_beyond_palisade.tres")
 var combat_targets: Array[Dictionary] = [
 	{"name": "Training Dummy", "kind": "dummy", "grid": Vector2(12.0, 11.0), "hp": 20, "max_hp": 20, "damage": 0, "alive": true},
-	{"name": "Frontier Wolf", "kind": "hostile", "grid": Vector2(19.0, 19.0), "hp": 4, "max_hp": 4, "damage": 1, "alive": true, "spawned": false, "aggroed": false}
+	{"name": "Frontier Wolf", "kind": "hostile", "grid": Vector2(19.0, 19.0), "hp": 4, "max_hp": 4, "damage": 1, "alive": true, "spawned": false, "aggroed": false, "is_animal": true}
 ]
 
 var npcs: Array[Dictionary] = [
@@ -829,7 +829,7 @@ func _resolve_free_retreat_attack(attacker_id: String) -> void:
 	if equipment != null and equipment.has_method("get_total_armor"):
 		armor_rating = int(equipment.call("get_total_armor"))
 	var armor_result := combat_dice_pool.roll_pool(armor_rating, 0, 0, {"active": false})
-	_apply_combat_damage("player", incoming_damage, successes, armor_result)
+	_apply_combat_damage("player", incoming_damage, successes, armor_result, bool(attacker_entry.get("is_animal", false)))
 	combat_message += " Failed retreat: the free attack is unblockable and deals %d damage." % maxi(0, incoming_damage - int(armor_result.get("successes", 0)))
 
 
@@ -940,7 +940,7 @@ func _resolve_melee_result(target_id: String, result: Dictionary) -> void:
 	combat_message = "Hit %s for %d base damage (%d success(es))." % [str(target_entry.get("name", "target")), damage, successes]
 
 
-func _apply_combat_damage(target_id: String, incoming_damage: int, attack_successes: int, armor_result: Dictionary) -> void:
+func _apply_combat_damage(target_id: String, incoming_damage: int, attack_successes: int, armor_result: Dictionary, source_is_animal: bool = false) -> void:
 	var entry := combat_encounter.get_combatant(target_id)
 	var state := entry.get("state") as FNFCharacterState
 	if state == null:
@@ -953,7 +953,7 @@ func _apply_combat_damage(target_id: String, incoming_damage: int, attack_succes
 			state.apply_health_damage(penetrating_damage, true)
 			var equipment: EquipmentModel = InventorySystem.get_equipment()
 			if equipment != null and equipment.has_method("degrade_armor"):
-				equipment.call("degrade_armor", _count_ones(armor_result.get("final_dice", {}).get("attribute", [])))
+				equipment.call("degrade_armor", _count_ones(armor_result.get("final_dice", {}).get("attribute", [])), false, source_is_animal)
 		pending_damage_resolution = {
 			"target_id": target_id,
 			"condition_count": penetrating_damage,
@@ -1152,7 +1152,7 @@ func _resolve_pending_enemy_attack(try_block: bool) -> void:
 		if equipment != null and equipment.has_method("get_total_armor"):
 			armor_rating = int(equipment.call("get_total_armor"))
 		var armor_result := combat_dice_pool.roll_pool(armor_rating, 0, 0, {"active": false})
-		_apply_combat_damage("player", incoming_damage, attack_successes, armor_result)
+		_apply_combat_damage("player", incoming_damage, attack_successes, armor_result, bool(attacker_entry.get("is_animal", false)))
 		combat_message = "%s hits for %d damage after blocking." % [str(attacker_entry.get("name", "Enemy")), maxi(0, incoming_damage - int(armor_result.get("successes", 0)))]
 	else:
 		combat_message = "You block %s's attack." % str(attacker_entry.get("name", "Enemy"))
