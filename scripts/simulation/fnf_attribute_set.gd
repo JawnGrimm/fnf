@@ -1,3 +1,4 @@
+@tool
 extends AttributeSet
 class_name FNFAttributeSet
 
