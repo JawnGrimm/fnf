@@ -194,6 +194,7 @@ func _build_combat_target_sprites() -> void:
 		actor.scale = Vector2(1.35, 1.35)
 		actor.sprite_frames = _make_canine_frames(asset_root)
 		actor.play("idle")
+		actor.animation_finished.connect(_on_canine_animation_finished.bind(actor))
 		add_child(actor)
 		target["sprite"] = actor
 		combat_targets[index] = target
@@ -243,9 +244,18 @@ func _update_combat_target_sprites() -> void:
 			actor.visible = false
 		else:
 			actor.visible = true
+			if actor.animation in [&"attack", &"hit", &"death"] and actor.is_playing():
+				continue
 			var desired_animation := "run" if player_grid.distance_to(target["grid"]) > 1.25 else "idle"
 			if actor.animation != StringName(desired_animation):
 				actor.play(desired_animation)
+
+
+func _on_canine_animation_finished(actor: AnimatedSprite2D) -> void:
+	if not is_instance_valid(actor):
+		return
+	if actor.animation == &"death":
+		actor.visible = false
 
 
 func _build_npc_sprites() -> void:
@@ -339,6 +349,12 @@ func _attack_nearest_target() -> void:
 		damage_range = equipment.get_weapon_damage_range()
 	var damage := randi_range(damage_range.x, damage_range.y)
 	var remaining_hp := maxi(0, int(target["hp"]) - damage)
+	if target.has("sprite"):
+		var target_actor := target["sprite"] as AnimatedSprite2D
+		if remaining_hp == 0:
+			target_actor.play("death")
+		else:
+			target_actor.play("hit")
 	target["hp"] = remaining_hp
 	target["alive"] = remaining_hp > 0
 	combat_targets[target_index] = target
@@ -424,6 +440,9 @@ func _update_hostile_target(index: int, delta: float) -> void:
 		var equipment: EquipmentModel = InventorySystem.get_equipment()
 		var armor: int = equipment.get_total_armor() if equipment and equipment.has_method("get_total_armor") else 0
 		var damage := maxi(0, int(target["damage"]) - armor)
+		if target.has("sprite"):
+			var enemy_actor := target["sprite"] as AnimatedSprite2D
+			enemy_actor.play("attack")
 		_apply_gas_health_damage(damage)
 		combat_message = "%s bites for %d (%d armor). HP %d/%d" % [
 			str(target["name"]), damage, armor, player_character_state.health_current, player_character_state.health_max
