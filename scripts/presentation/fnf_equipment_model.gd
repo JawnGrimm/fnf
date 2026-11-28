@@ -22,12 +22,28 @@ func get_total_armor() -> int:
 	var total := 0
 	for item in items.values():
 		if item != null:
-			total += item.base.armor
+			total += item.get_armor_rating()
 	return total
 
 func get_weapon_bonus() -> int:
 	var weapon: Item = items.get(ItemBase.SlotType.WEAPON)
-	return weapon.get_gear_bonus() if weapon != null else 0
+	return weapon.get_gear_bonus() if weapon != null and not weapon.is_broken else 0
+
+
+func degrade_armor(amount: int) -> int:
+	var remaining := maxi(0, amount)
+	var lost_total := 0
+	for slot_type in [ItemBase.SlotType.CHEST, ItemBase.SlotType.HEAD, ItemBase.SlotType.LEGS, ItemBase.SlotType.FEET, ItemBase.SlotType.SHIELD]:
+		if remaining <= 0:
+			break
+		var item: Item = items.get(slot_type)
+		if item == null or item.is_broken:
+			continue
+		var lost := item.degrade_armor(remaining)
+		lost_total += lost
+		remaining -= lost
+	_refresh_stats()
+	return lost_total
 
 
 func degrade_weapon_bonus(amount: int) -> int:
@@ -41,8 +57,8 @@ func degrade_weapon_bonus(amount: int) -> int:
 
 func get_weapon_damage_range() -> Vector2i:
 	var weapon: Item = items.get(ItemBase.SlotType.WEAPON)
-	if weapon == null:
-		return Vector2i(1, 2) # Unarmed baseline for the prototype.
+	if weapon == null or weapon.is_broken:
+		return Vector2i(1, 1) # F&F unarmed base damage.
 	return Vector2i(maxi(0, weapon.base.min_damage), maxi(weapon.base.min_damage, weapon.base.max_damage))
 
 func _on_equipment_changed(_item: Item) -> void:
@@ -52,7 +68,8 @@ func _refresh_stats() -> void:
 	if not is_instance_valid(stats_label):
 		return
 	var damage := get_weapon_damage_range()
-	var weapon_text := "Unarmed" if not items.has(ItemBase.SlotType.WEAPON) else "Weapon"
+	var weapon: Item = items.get(ItemBase.SlotType.WEAPON)
+	var weapon_text := "Unarmed" if weapon == null else ("Broken Weapon" if weapon.is_broken else "Weapon")
 	stats_label.text = "Armor: %d    %s: %d–%d damage    Gear Dice: +%d" % [
 		get_total_armor(), weapon_text, damage.x, damage.y, get_weapon_bonus()
 	]
