@@ -23,6 +23,8 @@ func _run_tests() -> void:
 	_test_passive_roll_cannot_spend_wp(roller, character)
 	_test_skill_roll_uses_separate_dice(roller, character)
 	_test_push_preserves_banes_and_counts_costs(roller, character)
+	_test_colonist_resilient_mind(roller)
+	_test_approved_recovery()
 
 	print("F&F dice pool tests passed.")
 	quit()
@@ -72,7 +74,54 @@ func _test_push_preserves_banes_and_counts_costs(roller: FNFDicePool, character:
 			if int(initial[index]) == 1:
 				assert(int(final[index]) == 1, "A bane must remain locked after a push.")
 
-	var applied := roller.apply_push_consequences(character, result, FNFRuleSettings.new(), "Exhausted")
+	var applied := roller.apply_push_consequences(character, result, "Exhausted")
 	assert(applied.get("ok", false), "Push consequences should apply.")
 	assert(applied["condition_added"], "The caller-selected physical condition should be applied.")
 	assert(applied["gear_bonus_loss"] == result["gear_banes"], "Gear banes should degrade the matching gear bonus.")
+
+
+
+func _test_colonist_resilient_mind(roller: FNFDicePool) -> void:
+	var character := FNFCharacterState.new()
+	character.origin = "Colonist"
+	character.attributes = {"Strength": 3, "Agility": 2, "Wits": 3, "Empathy": 2}
+	character.health_current = 5
+	character.health_max = 5
+	character.resolve_current = 5
+	character.resolve_max = 5
+	var pushed_result := {
+		"ok": true,
+		"pushed": true,
+		"attribute_name": "Strength",
+		"attribute_banes": 2,
+		"push_track": "Health",
+		"push_condition_category": "physical",
+		"gear_bonus_loss": 0,
+		"doom_points_generated": 1
+	}
+	var applied := roller.apply_push_consequences(character, pushed_result, "Battered", true)
+	assert(applied["track_damage"] == 2, "Strength pushes still damage Health.")
+	assert(applied["trauma_converted_to_resolve"] == 2, "Resilient Mind converts attribute trauma to Resolve stress.")
+	assert(applied["attribute_trauma"] == 0, "Converted trauma must not reduce Strength.")
+	assert(applied["willpower_gained"] == 0, "Converted trauma does not generate WP.")
+	assert(character.health_current == 3 and character.resolve_current == 3)
+	assert(character.effective_attribute("Strength") == 3)
+	assert(character.get_active_condition_count("physical") == 1)
+
+
+func _test_approved_recovery() -> void:
+	var character := FNFCharacterState.new()
+	character.attributes = {"Strength": 3, "Agility": 2, "Wits": 3, "Empathy": 2}
+	character.attribute_trauma = {"Strength": 1, "Agility": 0, "Wits": 0, "Empathy": 0}
+	character.health_current = 2
+	character.health_max = 4
+	character.resolve_current = 1
+	character.resolve_max = 4
+	character.add_condition("physical", "Exhausted")
+	var rest := character.recover_rest_shift("physical", ["Exhausted"])
+	assert(rest["ok"], "A safe rest Shift should recover an unbroken character.")
+	assert(character.health_current == 3 and character.resolve_current == 2)
+	assert(character.get_active_condition_count("physical") == 0)
+	assert(character.effective_attribute("Strength") == 2)
+	assert(character.recover_attribute_trauma_after_quarter_day())
+	assert(character.effective_attribute("Strength") == 3, "A Quarter Day should clear all attribute trauma.")
