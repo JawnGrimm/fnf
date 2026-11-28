@@ -157,3 +157,5 @@ func _test_push_breaks_without_critical_injury(roller: FNFDicePool) -> void:
 	assert(character.health_current == 0)
 	assert(character.effective_attribute("Strength") == 0)
 	assert(criticals.is_empty(), "A character broken by their own push does not suffer a critical injury.")
+	var blocked_roll := roller.roll_skill(character, "Force")
+	assert(not blocked_roll.get("ok", false), "Broken characters cannot make ordinary skill rolls.")
