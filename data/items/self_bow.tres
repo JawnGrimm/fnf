@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemBase" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://example/images/W_Bow03.png" id="1_icon"]
+[ext_resource type="Script" path="res://scripts/itemization/ItemBase.gd" id="2_item_base"]
+
+[resource]
+script = ExtResource("2_item_base")
+name = "Self Bow"
+description = "A simple two-handed bow. Requires a Fast Action to ready arrows."
+icon = ExtResource("1_icon")
+stackable = false
+max_stacks = 1
+base_value = 4
+slot_type = 5
+min_damage = 1
+gear_bonus = 1
+max_damage = 1
+attack_speed = 1.0
+weight = 1
+grip = "2H"
+range_category = "Long"
+item_notes = "Requires a Fast Action to ready arrows."
