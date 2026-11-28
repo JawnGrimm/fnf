@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("2_item_base")
 name = "Gator-Hide Jerkin"
+item_id = "gator_hide_jerkin"
 description = "Tough swamp-harvested hide that floats in water."
 icon = ExtResource("1_icon")
 stackable = false
