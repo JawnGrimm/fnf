@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemBase" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://example/images/A_Armour02.png" id="1_icon"]
+[ext_resource type="Script" path="res://scripts/itemization/ItemBase.gd" id="2_item_base"]
+
+[resource]
+script = ExtResource("2_item_base")
+name = "Native Rawhide Shield"
+description = "A light shield of hardened deer or elk hide."
+icon = ExtResource("1_icon")
+stackable = false
+max_stacks = 1
+base_value = 1
+slot_type = 6
+block_chance = 1
+weight = 0.5
+item_notes = "The rules describe this shield as able to block unarmed strikes."
