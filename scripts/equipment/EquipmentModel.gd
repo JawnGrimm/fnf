@@ -57,7 +57,7 @@ func _on_slot_clicked(slot: EquipmentSlot, button: MouseButton) -> void:
 		InventorySystem.get_player_inventory().add_item(equipment_item.item)
 
 func equip_item(item: Item) -> int:
-	if not item:
+	if not item or not _can_equip_with_current_loadout(item, item.base.slot_type):
 		return false
 	
 	if not slots.has(item.base.slot_type):
@@ -98,7 +98,7 @@ func create_item_at(slot_type: ItemBase.SlotType, item_base: ItemBase, quantity:
 	return true
 
 func add_item_at(item: Item, slot_type: ItemBase.SlotType) -> bool:
-	if items.has(slot_type):
+	if items.has(slot_type) or not _can_equip_with_current_loadout(item, slot_type):
 		return false
 	
 	if item.base.slot_type != slot_type:
@@ -109,6 +109,18 @@ func add_item_at(item: Item, slot_type: ItemBase.SlotType) -> bool:
 	_add_item(equipment_item, slot_type)
 
 	return true
+
+func _can_equip_with_current_loadout(item: Item, slot_type: ItemBase.SlotType) -> bool:
+	if item == null:
+		return false
+	var weapon: Item = items.get(ItemBase.SlotType.WEAPON)
+	var shield: Item = items.get(ItemBase.SlotType.SHIELD)
+	if slot_type == ItemBase.SlotType.WEAPON and item.base.grip == "2H" and shield != null:
+		return false
+	if slot_type == ItemBase.SlotType.SHIELD and weapon != null and weapon.base.grip == "2H":
+		return false
+	return true
+
 
 func remove_item_at(slot_type: ItemBase.SlotType) -> void:
 	if items.has(slot_type):
