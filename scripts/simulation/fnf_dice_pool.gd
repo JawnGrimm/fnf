@@ -151,49 +151,38 @@ func roll_pool(attribute_dice: int, skill_dice: int, gear_dice: int, options: Di
 	}
 
 
-## Apply the mechanical push costs to the character using the project's
-## explicit FNFRuleSettings switches. This is separate from rolling so callers
-## can resolve the action before applying damage, as the rules require.
-func apply_push_consequences(character: FNFCharacterState, result: Dictionary, settings: FNFRuleSettings = null, chosen_condition: String = "") -> Dictionary:
+## Apply the locked push costs after the action resolves. The caller must
+## supply the player's Condition choice. Colonists may opt into Resilient Mind.
+func apply_push_consequences(character: FNFCharacterState, result: Dictionary, chosen_condition: String = "", use_resilient_mind: bool = false) -> Dictionary:
 	if character == null or not bool(result.get("ok", false)) or not bool(result.get("pushed", false)):
 		return {"ok": false, "reason": "A valid pushed roll and character are required."}
 
-	var rules := settings if settings != null else FNFRuleSettings.new()
 	var attribute_name := str(result.get("attribute_name", ""))
 	var banes := maxi(0, int(result.get("attribute_banes", 0)))
-	var track_damage := 0
-	var trauma := 0
-	var wp_gained := 0
-	var condition_added := false
 	var condition_category := str(result.get("push_condition_category", ""))
+	var condition_added := false
 	if not chosen_condition.is_empty() and not condition_category.is_empty():
-		condition_added = character.add_condition(condition_category, chosen_condition)
+		condition_added = character.add_condition(condition_category, chosen_condition, true)
 
-	if rules.attribute_die_banes_damage_track:
-		if str(result.get("push_track", "Health")) == "Resolve":
-			track_damage = character.apply_resolve_damage(banes)
-		else:
-			track_damage = character.apply_health_damage(banes)
-
-	if rules.attribute_die_banes_cause_attribute_trauma:
-		trauma = character.apply_attribute_trauma(attribute_name, banes)
-		if rules.attribute_trauma_generates_willpower:
-			var before := character.willpower
-			character.willpower = mini(character.get_willpower_max(), character.willpower + trauma)
-			wp_gained = character.willpower - before
-			character.state_changed.emit()
+	var convert_trauma := use_resilient_mind and character.origin == "Colonist"
+	var consequence := character.apply_push_attribute_banes(
+		attribute_name,
+		banes,
+		str(result.get("push_track", "Health")) == "Resolve",
+		convert_trauma
+	)
 
 	return {
 		"ok": true,
-		"track_damage": track_damage,
-		"attribute_trauma": trauma,
-		"willpower_gained": wp_gained,
+		"track_damage": int(consequence.get("track_damage", 0)),
+		"attribute_trauma": int(consequence.get("attribute_trauma", 0)),
+		"trauma_converted_to_resolve": int(consequence.get("trauma_converted_to_resolve", 0)),
+		"willpower_gained": int(consequence.get("willpower_gained", 0)),
 		"condition_category": condition_category,
 		"condition_added": condition_added,
 		"gear_bonus_loss": int(result.get("gear_bonus_loss", 0)),
 		"doom_points_generated": int(result.get("doom_points_generated", 0))
 	}
-
 
 func _roll_dice(count: int) -> Array[int]:
 	var dice: Array[int] = []
