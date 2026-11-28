@@ -31,9 +31,9 @@ const ENVIRONMENTAL_CONDITIONS := ["Starving", "Dehydrated", "Sleepless", "Hypot
 @export var resolve_max: int = 4
 @export var willpower: int = 0
 
-@export var physical_conditions: Dictionary = {"Exhausted": false, "Battered": false, "Wounded": false}
-@export var mental_conditions: Dictionary = {"Angry": false, "Scared": false, "Disheartened": false}
-@export var environmental_conditions: Dictionary = {"Starving": false, "Dehydrated": false, "Sleepless": false, "Hypothermic": false}
+@export var physical_conditions: Dictionary = {"Exhausted": 0, "Battered": 0, "Wounded": 0}
+@export var mental_conditions: Dictionary = {"Angry": 0, "Scared": 0, "Disheartened": 0}
+@export var environmental_conditions: Dictionary = {"Starving": 0, "Dehydrated": 0, "Sleepless": 0, "Hypothermic": 0}
 @export var critical_injuries: Array[Dictionary] = []
 
 @export var talents: Array[String] = []
@@ -93,9 +93,7 @@ func add_condition(category: String, condition_name: String) -> bool:
 			conditions = environmental_conditions
 			if not ENVIRONMENTAL_CONDITIONS.has(condition_name): return false
 		_: return false
-	if bool(conditions.get(condition_name, false)):
-		return false
-	conditions[condition_name] = true
+	conditions[condition_name] = int(conditions.get(condition_name, 0)) + 1
 	if category != "environmental" and _active_count(conditions) > 3:
 		_break_character("%s condition limit reached" % category)
 		critical_injury_required.emit(category)
@@ -109,9 +107,10 @@ func clear_condition(category: String, condition_name: String) -> bool:
 		"mental": conditions = mental_conditions
 		"environmental": conditions = environmental_conditions
 		_: return false
-	if not bool(conditions.get(condition_name, false)):
+	var current_count := int(conditions.get(condition_name, 0))
+	if current_count <= 0:
 		return false
-	conditions[condition_name] = false
+	conditions[condition_name] = current_count - 1
 	state_changed.emit()
 	return true
 
@@ -181,7 +180,7 @@ func restore_resolve(amount: int) -> int:
 func _active_count(conditions: Dictionary) -> int:
 	var count := 0
 	for value in conditions.values():
-		if bool(value): count += 1
+		count += int(value)
 	return count
 
 func _clamp_willpower() -> void:
