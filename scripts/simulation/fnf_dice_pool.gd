@@ -159,6 +159,37 @@ func roll_pool(attribute_dice: int, skill_dice: int, gear_dice: int, options: Di
 	}
 
 
+## Push a previously resolved active roll. Existing 1s remain locked and
+## every other die is rerolled; this method never spends WP a second time.
+func push_result(previous_result: Dictionary) -> Dictionary:
+	if not bool(previous_result.get("ok", false)):
+		return _error_result("A successful initial roll result is required.")
+	if not bool(previous_result.get("active", false)):
+		return _error_result("Passive rolls cannot be pushed.")
+	if bool(previous_result.get("pushed", false)):
+		return _error_result("A roll can only be pushed once.")
+	var final_dice := _push_dice(previous_result.get("final_dice", {}))
+	var result := previous_result.duplicate(true)
+	var successes := _count_successes(final_dice)
+	var attribute_name := str(result.get("attribute_name", ""))
+	var mental_roll := attribute_name == "Wits" or attribute_name == "Empathy"
+	result["final_dice"] = final_dice
+	result["successes"] = successes
+	result["succeeded"] = successes > 0
+	result["pushed"] = true
+	result["attribute_banes"] = _count_banes(final_dice["attribute"])
+	result["skill_banes"] = _count_banes(final_dice["skill"])
+	result["gear_banes"] = _count_banes(final_dice["gear"])
+	result["push_track"] = "Resolve" if mental_roll else "Health"
+	result["push_condition_category"] = "mental" if mental_roll else "physical"
+	result["push_track_damage"] = int(result["attribute_banes"])
+	result["attribute_trauma"] = int(result["attribute_banes"])
+	result["willpower_gained_before_cap"] = int(result["attribute_banes"])
+	result["gear_bonus_loss"] = int(result["gear_banes"])
+	result["doom_points_generated"] = 1
+	return result
+
+
 ## Apply the locked push costs after the action resolves. The caller must
 ## supply the player's Condition choice. Colonists may opt into Resilient Mind.
 func apply_push_consequences(character: FNFCharacterState, result: Dictionary, chosen_condition: String = "", use_resilient_mind: bool = false) -> Dictionary:

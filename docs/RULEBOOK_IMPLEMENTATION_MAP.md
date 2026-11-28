@@ -62,6 +62,8 @@ The rulebook's push section specifies:
 - Ranged attacks use Marksmanship (thrown weapons use Mobility); drawing is fast and firing is slow. Range and target conditions modify the pool. Aimed fire costs a fast action and gives +2.
 - Armor, cover, critical injuries, and other hazards have dedicated rulebook procedures and must be implemented as separate, testable mechanics.
 
+**Digital implementation status (first playable slice):** The settlement now has a turn-based encounter state machine with one-time 1–10 initiative, round refresh, Slow/Fast action budgets, Fast Action movement, Melee dice-pool attacks, push consequences, out-of-turn blocking, armor dice/wear, and return to real-time when one side is incapacitated. The current isometric grid is temporarily mapped to neighboring zone steps; see [Tactical Combat Implementation](COMBAT_IMPLEMENTATION.md). Ranged combat, retreat, cover, tactical zone traits, critical-injury selection, and other listed combat procedures remain unimplemented.
+
 ### Magic
 
 - The seven disciplines in the rulebook are Awareness, Healing, Shapeshifting, Blood Magic, Death Magic, Elementalism, and Symbolism. General Spells are available across disciplines.
@@ -110,7 +112,7 @@ The Health/Resolve, attribute-trauma, and Conditions interaction is now locked a
 2. Add attribute/skill/gear pools, modifiers, advantage cancellation, and deterministic seeded rolls.
 3. Implement push as a distinct second roll with bane restrictions and the approved structured consequence result; prompt for the player's Condition choice and any Origin feature choice.
 4. Implement character state and derivations with separate value objects for Health, Resolve, attributes, conditions, and injuries.
-5. Implement combat as a zone/action/initiative state machine.
+5. Implement combat as a zone/action/initiative state machine. **First melee-focused settlement slice is in place; see the combat implementation note for current limits.**
 6. Implement spellcasting after the push/mishap interaction is resolved.
 7. Implement travel shifts, tasks, weather, supply rolls, and recovery as deterministic simulation systems.
 8. Add rulebook-page/source references and tests for each implemented rule.
