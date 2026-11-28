@@ -475,8 +475,8 @@ func _build_combat_dialogs() -> void:
 	willpower_option.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	willpower_option.offset_left = -220.0
 	willpower_option.offset_right = -20.0
-	willpower_option.offset_top = 252.0
-	willpower_option.offset_bottom = 282.0
+	willpower_option.offset_top = 285.0
+	willpower_option.offset_bottom = 315.0
 	willpower_option.visible = false
 	$HUD.add_child(willpower_option)
 
