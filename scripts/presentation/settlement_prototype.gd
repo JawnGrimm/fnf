@@ -35,6 +35,7 @@ var push_condition_option: OptionButton
 var push_resilient_checkbox: CheckBox
 var damage_condition_dialog: AcceptDialog
 var damage_condition_option: OptionButton
+var combat_tracker_label: Label
 var loot_drops: Array[Dictionary] = []
 var tracks_quest: Quest = preload("res://data/quests/tracks_beyond_palisade.tres")
 var combat_targets: Array[Dictionary] = [
@@ -424,6 +425,19 @@ func _on_player_critical_injury_required(category: String) -> void:
 
 
 func _build_combat_dialogs() -> void:
+	combat_tracker_label = Label.new()
+	combat_tracker_label.name = "CombatTracker"
+	combat_tracker_label.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	combat_tracker_label.offset_left = -370.0
+	combat_tracker_label.offset_right = -20.0
+	combat_tracker_label.offset_top = 82.0
+	combat_tracker_label.offset_bottom = 245.0
+	combat_tracker_label.autowrap_mode = TextServer.AUTOWRAP_WORD
+	combat_tracker_label.add_theme_color_override("font_color", Color(0.91, 0.84, 0.65, 1))
+	combat_tracker_label.add_theme_font_size_override("font_size", 14)
+	combat_tracker_label.visible = false
+	$HUD.add_child(combat_tracker_label)
+
 	push_dialog = AcceptDialog.new()
 	push_dialog.title = "Push Consequences"
 	push_dialog.dialog_text = "Choose the Condition caused by pushing."
@@ -471,6 +485,8 @@ func _on_combat_encounter_ended(reason: String) -> void:
 	if is_instance_valid(damage_condition_dialog):
 		damage_condition_dialog.hide()
 	combat_message = reason
+	if is_instance_valid(combat_tracker_label):
+		combat_tracker_label.visible = false
 	hint_label.text = "WASD / ARROWS Move   E Talk / Loot   T Trade   I Inventory   F Engage   R Reset dummy   ESC Pause"
 	_refresh_combat_status()
 	_update_combat_target_sprites()
@@ -526,6 +542,7 @@ func _begin_combat_with_target(target_index: int) -> void:
 		combat_message = "Could not begin encounter (initiative supports up to ten combatants)."
 		_refresh_combat_status()
 		return
+	combat_tracker_label.visible = true
 	hint_label.text = "Combat: WASD Move   F Attack   B Block   P Push   ENTER Keep / End Turn   SPACE End Turn"
 	combat_message = "Hostility! Initiative is set for this encounter."
 	_refresh_combat_status()
@@ -898,8 +915,6 @@ func _sync_combat_target_state(combatant_id: String) -> void:
 
 
 func _refresh_combat_status() -> void:
-	if not is_instance_valid(combat_label):
-		return
 	var status := "HP %d/%d  RES %d/%d  •  %s" % [
 		player_character_state.health_current,
 		player_character_state.health_max,
@@ -909,14 +924,37 @@ func _refresh_combat_status() -> void:
 	]
 	if _is_combat_active():
 		var current := combat_encounter.get_current_combatant()
-		status = "ROUND %d  INIT %d  •  %s  •  %s" % [
+		var player_actions := combat_encounter.get_remaining_actions("player")
+		status = "ROUND %d  INIT %d  •  %s  •  ACT %d (Slow %s / Fast %s)  •  %s" % [
 			combat_encounter.round_number,
 			int(current.get("initiative", 0)),
 			str(current.get("name", "Combat")),
+			int(player_actions.get("total", 0)),
+			"ready" if bool(player_actions.get("slow", false)) else "spent",
+			"ready" if bool(player_actions.get("fast", false)) else "spent",
 			status
 		]
+		if is_instance_valid(combat_tracker_label):
+			combat_tracker_label.visible = true
+			var tracker_text := "INITIATIVE\n"
+			for row in combat_encounter.get_order_snapshot():
+				var marker := "▶ " if bool(row["is_current"]) else "  "
+				var slow_state := "ready" if int(row["slow_spent"]) == 0 else "used"
+				tracker_text += "%s#%d %s — %d actions; Slow %s; Fast %d\n" % [
+					marker,
+					int(row["initiative"]),
+					str(row["name"]),
+					int(row["actions_remaining"]),
+					slow_state,
+					int(row["fast_spent"])
+				]
+			combat_tracker_label.text = tracker_text
+	else:
+		if is_instance_valid(combat_tracker_label):
+			combat_tracker_label.visible = false
 	status += "  •  DOOM %d" % gm_doom_points
-	combat_label.text = status
+	if is_instance_valid(combat_label):
+		combat_label.text = status
 
 
 func _reset_training_dummy() -> void:
