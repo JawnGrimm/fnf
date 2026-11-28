@@ -33,6 +33,7 @@ The target is a text-rich, party-based, isometric pixel-art RPG: substantial exp
 - [Visual pipeline standard](docs/VISUAL_PIPELINE.md)
 - [Addon evaluation register](docs/ADDON_EVALUATION.md)
 - [Rulebook implementation map](docs/RULEBOOK_IMPLEMENTATION_MAP.md)
+- [Damage, Conditions, and Recovery Ruling](docs/DAMAGE_AND_RECOVERY_RULING.md)
 
 ## Repository status
 

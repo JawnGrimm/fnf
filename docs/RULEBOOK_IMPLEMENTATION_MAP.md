@@ -2,7 +2,7 @@
 
 **Authority:** `docs/Faith and Frontier_The Mythic Americas Rulebook v 0_2.txt`
 **Rulebook version:** v0.2 (repository copy)
-**Status:** Initial extraction for digital implementation. This is a transcription/organization aid, not a replacement for the rulebook. Resolve the open questions below before treating disputed mechanics as code requirements.
+**Status:** Living implementation map. This is a transcription/organization aid, not a replacement for the rulebook. Resolved project decisions are recorded below and in their linked ruling documents.
 
 ## Core resolution
 
@@ -28,7 +28,7 @@ The rulebook's push section specifies:
 - Each point of attribute damage from pushing generates one WP.
 - Maximum stored WP equals current Wits.
 
-**Important:** Do not collapse these into a generic "one condition per push" rule. The text also contains a Conditions section that describes gaining a chosen physical/mental condition when pushing. See Open rules questions.
+**Conditions are an additional push cost:** every push grants one player-chosen physical or mental Condition according to the rolled attribute. This is independent of bane count; see the Resolved rules decisions below.
 
 ### Gear and artifact dice
 
@@ -45,7 +45,7 @@ The rulebook's push section specifies:
 - Origins: Colonist, Native, Maroon. Classes: Soldier, Spy, Leader, Healer, Scout.
 - The rulebook also defines six conditions: physical (Exhausted, Battered, Wounded) and mental (Angry, Scared, Disheartened).
 - Each physical condition imposes –1 on Strength/Agility skill rolls; each mental condition imposes –1 on Wits/Empathy skill rolls.
-- Four conditions of one type break a character; the rulebook also describes Health/Resolve reaching zero and any attribute reaching zero as break conditions under its different damage-system descriptions.
+- The approved digital model combines the break tracks: Health 0, Resolve 0, any attribute 0, or a fourth Condition of one type breaks the character.
 - Critical injuries are separate physical and mental tables; some have time limits, lethal effects, and healing times.
 
 ### Combat
@@ -84,22 +84,31 @@ The rulebook's push section specifies:
 - Supply ratings represent consumables without unit-by-unit tracking. Depletion occurs on supply-roll banes (1s).
 - Rest, sleep, disease, cold, hypothermia, and camp security have additional procedures; implement only the slice-required subset first.
 
-## Open rules questions before simulation code
+## Resolved rules decisions
 
-1. **Damage model:** The rulebook includes Health/Resolve, attribute damage, and conditions. It describes break thresholds for all three, but does not clearly state whether these are simultaneous tracks or alternative YZE damage variants for F&F. Confirm the intended single player-facing model.
-2. **Push condition interaction:** The push section gives damage/stress and attribute damage consequences; the Conditions section says pushing grants a chosen physical/mental condition. Confirm whether conditions are additional to, or replace, those push consequences.
-3. **WP accounting:** Confirm exactly which attribute dice generate WP and whether the cap is checked before or after WP gained from a push. The push section ties WP to attribute damage.
-4. **Magic taxonomy:** The visible discipline chapters are Awareness, Shapeshifting, Blood Magic, Death Magic, Elementalism, and Symbolism, plus General Spells. The technical draft's seven-discipline count is supported by the source; preserve all seven names and add tests that every discipline is represented.
-5. **Spell mishap rules:** The spellcasting addendum says pushed spell base-die banes cause D12 mishaps instead of standard attribute damage, and mentions venting to a GM tension pool. Confirm how this interacts with the general Doom Point pool and the Conditions rules.
-6. **Terminology:** The rulebook uses both Doom Points and a “DM's Tension Pool” in the magic mishap text. Confirm whether these are separate resources.
-7. **Health/Resolve vs attribute damage:** Some spell descriptions refer to Health/Resolve “or attribute points, if using the dice pool system.” This suggests multiple damage implementations may be present in the source. Identify which one F&F v0.2 intends.
-8. **Travel clock:** Implement shift as a configurable campaign-time unit within the stated 5–10 hour range; do not hardcode six hours without a design decision.
+The Health/Resolve, attribute-trauma, and Conditions interaction is now locked as the hybrid model documented in [Damage, Conditions, and Recovery Ruling](DAMAGE_AND_RECOVERY_RULING.md).
+
+- Attribute/Base Die banes on a pushed Strength/Agility roll cause both Health damage and Strength/Agility trauma; on a Wits/Empathy roll they cause both Resolve damage and Wits/Empathy trauma.
+- Each point of actual attribute trauma generates 1 WP, capped at current Wits.
+- Every push also grants one player-chosen Condition of the matching physical/mental type, independent of bane count.
+- Gear Die banes degrade the specific gear item's bonus; Skill Die banes have no push cost.
+- A push grants the GM one Doom Point.
+- Broken thresholds include Health 0, Resolve 0, any attribute 0, or a fourth Condition of one type. A self-break caused by pushing does not cause a critical injury.
+- Colonists may use Resilient Mind to convert push attribute trauma into Resolve stress; converted points do not generate WP.
+- Ordinary safe rest restores 1 Health and 1 Resolve and clears one chosen Condition per Shift; secured Colonial Inn/Haven rest clears two Conditions for Colonists.
+- After a Broken character is back on their feet, one Quarter Day of proper rest clears all attribute trauma. This is an explicit project ruling inspired by other Year Zero games, not a rule stated in the supplied Core Rules text.
+
+## Remaining rules questions
+
+1. **Spell mishap rules:** The spellcasting addendum says pushed spell base-die banes cause D12 mishaps instead of standard attribute damage, and mentions venting to a GM tension pool. Confirm how this interacts with the general Doom Point pool and the Conditions rules.
+2. **Terminology:** The rulebook uses both Doom Points and a “DM's Tension Pool” in the magic mishap text. Confirm whether these are separate resources.
+3. **Travel clock:** Implement shift as a configurable campaign-time unit within the stated 5–10 hour range; do not hardcode six hours without a design decision.
 
 ## Digital implementation order
 
 1. Build a dice result model that preserves die categories and individual face values.
 2. Add attribute/skill/gear pools, modifiers, advantage cancellation, and deterministic seeded rolls.
-3. Implement push as a distinct second roll with bane restrictions and a structured consequence result; keep unresolved damage/condition choices configurable until clarified.
+3. Implement push as a distinct second roll with bane restrictions and the approved structured consequence result; prompt for the player's Condition choice and any Origin feature choice.
 4. Implement character state and derivations with separate value objects for Health, Resolve, attributes, conditions, and injuries.
 5. Implement combat as a zone/action/initiative state machine.
 6. Implement spellcasting after the push/mishap interaction is resolved.
