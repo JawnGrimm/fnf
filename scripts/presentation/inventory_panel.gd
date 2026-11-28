@@ -11,7 +11,7 @@ func _ready() -> void:
 	inventory.item_used.connect(_on_item_used)
 	inventory.item_added.connect(_on_inventory_changed)
 	inventory.item_removed.connect(_on_inventory_removed)
-	_seed_starter_inventory()
+	call_deferred("_seed_starter_inventory")
 	_refresh_summary()
 	visible = false
 	equipment_panel.visible = false
@@ -22,8 +22,16 @@ func _seed_starter_inventory() -> void:
 	if inventory.items.is_empty():
 		inventory.create_item_by_id("gold_coin", 12)
 		inventory.create_item_by_id("healing_draught", 2)
+	var equipment: EquipmentModel = InventorySystem.get_equipment()
+	for legacy_id in ["rusty_knife", "padded_vest", "wool_cap"]:
+		inventory.remove_item_by_id(legacy_id, inventory.get_item_count(legacy_id))
+		if equipment != null:
+			for slot_type in equipment.items.keys():
+				var equipped_item: Item = equipment.items[slot_type]
+				if equipped_item != null and equipped_item.base.id == legacy_id:
+					equipment.remove_item_at(slot_type)
 	var starter_gear := {
-		"rusty_knife": 1,
+		"knife_dagger": 1,
 		"layered_furs_hide_coat": 1,
 		"native_rawhide_shield": 1,
 		"tinderbox": 1,
@@ -34,6 +42,7 @@ func _seed_starter_inventory() -> void:
 		if not _has_item_in_pack_or_equipment(item_id):
 			inventory.create_item_by_id(item_id, int(starter_gear[item_id]))
 	status_label.text = "A knife, frontier protection, and essential survival supplies."
+	_refresh_summary()
 
 func _has_item_in_pack_or_equipment(item_id: String) -> bool:
 	if inventory.get_item_count(item_id) > 0:
