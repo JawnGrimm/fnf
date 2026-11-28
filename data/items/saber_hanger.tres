@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemBase" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://example/images/W_Sword001.png" id="1_icon"]
+[ext_resource type="Script" path="res://scripts/itemization/ItemBase.gd" id="2_item_base"]
+
+[resource]
+script = ExtResource("2_item_base")
+name = "Saber / Hanger"
+description = "A curved military blade, optimal for parrying."
+icon = ExtResource("1_icon")
+stackable = false
+max_stacks = 1
+base_value = 4
+slot_type = 5
+min_damage = 2
+gear_bonus = 2
+max_damage = 2
+attack_speed = 1.0
+weight = 1
+grip = "1H"
+range_category = "Engaged"
+item_notes = "Curved blade; optimal for Parrying."
