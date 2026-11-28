@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemBase" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://example/images/I_Torch01.png" id="1_icon"]
+[ext_resource type="Script" path="res://scripts/itemization/ItemBase.gd" id="2_item_base"]
+
+[resource]
+script = ExtResource("2_item_base")
+name = "Tinderbox"
+description = "Flint, steel, and dry tinder for making fire."
+icon = ExtResource("1_icon")
+stackable = false
+max_stacks = 1
+base_value = 1
+weight = 0.25
+item_notes = "Prevents the -2 Survival penalty for Making Camp or Cooking in wet or heavy rain."
