@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemBase" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://example/images/E_Wood04.png" id="1_icon"]
+[ext_resource type="Script" path="res://scripts/itemization/ItemBase.gd" id="2_item_base"]
+
+[resource]
+script = ExtResource("2_item_base")
+name = "Battleaxe"
+description = "A heavy two-handed axe with devastating power."
+icon = ExtResource("1_icon")
+stackable = false
+max_stacks = 1
+base_value = 5
+slot_type = 5
+min_damage = 3
+gear_bonus = 2
+max_damage = 3
+attack_speed = 1.0
+weight = 2
+grip = "2H"
+range_category = "Engaged"
+item_notes = "Two-handed; cannot be combined with a shield."
