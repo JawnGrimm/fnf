@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("2_item_base")
 name = "Saber / Hanger"
+item_id = "saber_hanger"
 description = "A curved military blade, optimal for parrying."
 icon = ExtResource("1_icon")
 stackable = false
