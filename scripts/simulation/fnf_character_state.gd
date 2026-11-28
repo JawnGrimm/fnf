@@ -214,12 +214,14 @@ func spend_willpower(amount: int) -> bool:
 func heal_health(amount: int) -> int:
 	var restored := mini(health_max - health_current, maxi(0, amount))
 	health_current += restored
+	_refresh_broken_status()
 	state_changed.emit()
 	return restored
 
 func restore_resolve(amount: int) -> int:
 	var restored := mini(resolve_max - resolve_current, maxi(0, amount))
 	resolve_current += restored
+	_refresh_broken_status()
 	state_changed.emit()
 	return restored
 
