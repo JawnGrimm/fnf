@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("2_item_base")
 name = "Iron-Bound Shield"
+item_id = "iron_bound_shield"
 description = "A heavy military shield requiring Strength 3 or higher."
 icon = ExtResource("1_icon")
 stackable = false
