@@ -86,6 +86,11 @@ func _ready() -> void:
 	_add_key_binding("attack", KEY_F)
 	_add_key_binding("reset_dummy", KEY_R)
 	_add_key_binding("trade", KEY_T)
+	# Sort world actors and tile layers by their ground-contact Y coordinate.
+	y_sort_enabled = true
+	ground.y_sort_enabled = true
+	building_layer.y_sort_enabled = true
+	props_layer.y_sort_enabled = true
 	_build_ground()
 	_build_buildings()
 	_build_props()
@@ -197,10 +202,15 @@ func _build_combat_target_sprites() -> void:
 		var actor := AnimatedSprite2D.new()
 		actor.name = "FrontierCanine"
 		actor.centered = true
-		actor.position = _iso_to_screen(target["grid"]) + Vector2(0.0, -13.0)
+		actor.position = _iso_to_screen(target["grid"])
 		actor.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		actor.scale = Vector2(1.35, 1.35)
 		actor.sprite_frames = _make_canine_frames(asset_root)
+		# Keep the sprite origin at its feet so Y-sorting follows ground contact,
+		# while the artwork itself extends upward from that point.
+		var first_frame := actor.sprite_frames.get_frame_texture("idle", 0)
+		if first_frame != null:
+			actor.offset = Vector2(0.0, -first_frame.get_size().y * actor.scale.y * 0.5)
 		actor.play("idle")
 		actor.animation_finished.connect(_on_canine_animation_finished.bind(actor))
 		add_child(actor)
@@ -228,8 +238,8 @@ func _make_canine_frames(asset_root: String) -> SpriteFrames:
 			push_warning("Missing canine animation sheet: " + asset_root + str(animations[animation_key]))
 			continue
 		# The source sheets use a regular six-column by two-row grid.
-		var frame_width := sheet.get_width() / 6
-		var frame_height := sheet.get_height() / 2
+		var frame_width := int(float(sheet.get_width()) / 6.0)
+		var frame_height := int(float(sheet.get_height()) / 2.0)
 		for row in range(2):
 			for column in range(6):
 				var atlas := AtlasTexture.new()
@@ -247,7 +257,7 @@ func _update_combat_target_sprites() -> void:
 		var actor := target["sprite"] as AnimatedSprite2D
 		if not is_instance_valid(actor):
 			continue
-		actor.position = _iso_to_screen(target["grid"]) + Vector2(0.0, -13.0)
+		actor.position = _iso_to_screen(target["grid"])
 		if not bool(target["alive"]):
 			actor.visible = actor.animation == &"death" and actor.is_playing()
 			continue
@@ -400,21 +410,21 @@ func _try_pick_up_nearby_loot() -> bool:
 	var nearest_index := -1
 	var nearest_distance := 1.45
 	for index in range(loot_drops.size()):
-		var drop: Dictionary = loot_drops[index]
-		var distance: float = player_grid.distance_to(drop["grid"])
+		var candidate_drop: Dictionary = loot_drops[index]
+		var distance: float = player_grid.distance_to(candidate_drop["grid"])
 		if distance <= nearest_distance:
 			nearest_distance = distance
 			nearest_index = index
 	if nearest_index < 0:
 		return false
 
-	var drop: Dictionary = loot_drops[nearest_index]
+	var selected_drop: Dictionary = loot_drops[nearest_index]
 	var player_inventory: InventoryModel = InventorySystem.get_player_inventory()
 	if player_inventory == null:
 		combat_message = "Your pack is unavailable."
 		return true
-	var item_id := str(drop["item_id"])
-	var quantity := int(drop["quantity"])
+	var item_id := str(selected_drop["item_id"])
+	var quantity := int(selected_drop["quantity"])
 	if not player_inventory.can_create_item_by_id(item_id, quantity):
 		combat_message = "Pack is full — make room to collect the loot."
 		return true
