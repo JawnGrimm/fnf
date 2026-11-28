@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemBase" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://example/images/E_Wood02.png" id="1_icon"]
+[ext_resource type="Script" path="res://scripts/itemization/ItemBase.gd" id="2_item_base"]
+
+[resource]
+script = ExtResource("2_item_base")
+name = "Pemmican Ration"
+description = "Concentrated dried meat and fat; one ration satisfies a day's food requirement."
+icon = ExtResource("1_icon")
+stackable = true
+max_stacks = 20
+base_value = 1
+weight = 0.25
+item_notes = "One ration satisfies the daily food requirement and prevents Starvation."
