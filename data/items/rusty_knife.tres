@@ -16,3 +16,7 @@ min_damage = 2
 gear_bonus = 1
 max_damage = 2
 attack_speed = 1.0
+weight = 0.25
+grip = "1H"
+range_category = "Engaged"
+item_notes = "Easily hidden; used in Sneak Attacks."
