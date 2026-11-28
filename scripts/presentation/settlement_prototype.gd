@@ -1519,6 +1519,7 @@ func turn_in_tracks_quest() -> void:
 	if not can_turn_in_tracks_quest():
 		return
 	QuestSystem.complete_quest(tracks_quest)
+	improve_npc_relationship("Mara Venn", 2)
 	var player_inventory: InventoryModel = InventorySystem.get_player_inventory()
 	if player_inventory != null:
 		player_inventory.create_item_by_id("gold_coin", 8)
@@ -1531,6 +1532,7 @@ func _refresh_quest_journal() -> void:
 	if not is_instance_valid(quest_journal_label):
 		return
 	var lines := PackedStringArray()
+	lines.append("SETTLEMENT — Trust: Mara %d/5 • Jory %d/5 • Ansel %d/5" % [int(npc_relationships["Mara Venn"]), int(npc_relationships["Old Jory"]), int(npc_relationships["Sister Ansel"])])
 	if QuestSystem.is_quest_active(tracks_quest):
 		lines.append("QUEST: The Tracks Beyond the Palisade")
 		lines.append(str(tracks_quest.call("get_objective_text")))
@@ -1546,6 +1548,17 @@ func _refresh_quest_journal() -> void:
 	else:
 		lines.append("QUEST: No active assignment")
 	quest_journal_label.text = "\\n".join(lines)
+
+
+func improve_npc_relationship(npc_name: String, amount: int = 1) -> void:
+	if not npc_relationships.has(npc_name):
+		return
+	npc_relationships[npc_name] = clampi(int(npc_relationships[npc_name]) + amount, 0, 5)
+	_refresh_quest_journal()
+
+
+func npc_relationship_at_least(npc_name: String, threshold: int) -> bool:
+	return npc_relationships.has(npc_name) and int(npc_relationships[npc_name]) >= threshold
 
 
 func _talk_to_nearest_npc() -> void:
