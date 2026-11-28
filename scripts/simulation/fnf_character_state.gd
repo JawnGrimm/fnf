@@ -231,8 +231,6 @@ func recover_rest_shift(condition_category: String, condition_names: Array[Strin
 	for condition in ["Starving", "Dehydrated", "Hypothermic"]:
 		if int(environmental_conditions.get(condition, 0)) > 0:
 			return {"ok": false, "reason": "Environmental hardship prevents natural recovery."}
-	if condition_names.is_empty():
-		return {"ok": false, "reason": "Choose a Condition to clear."}
 	var condition_limit := 2 if origin == "Colonist" and secured_colonial_rest else 1
 	if condition_names.size() > condition_limit:
 		return {"ok": false, "reason": "This rest can clear at most %d Condition(s)." % condition_limit}
