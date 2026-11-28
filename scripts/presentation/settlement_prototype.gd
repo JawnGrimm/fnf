@@ -41,6 +41,7 @@ var loot_drops: Array[Dictionary] = []
 var settlement_clock := 80.0
 const SETTLEMENT_DAY_LENGTH := 240.0
 var npc_relationships: Dictionary = {"Mara Venn": 0, "Old Jory": 0, "Sister Ansel": 0}
+var npc_relationship_events: Dictionary = {"jory_warning": false, "ansel_offer": false}
 var hollowing_clues: Dictionary = {"well": false, "cart": false, "pine": false}
 var tracks_quest: Quest = preload("res://data/quests/tracks_beyond_palisade.tres")
 var combat_targets: Array[Dictionary] = [
@@ -1564,6 +1565,13 @@ func improve_npc_relationship(npc_name: String, amount: int = 1) -> void:
 		return
 	npc_relationships[npc_name] = clampi(int(npc_relationships[npc_name]) + amount, 0, 5)
 	_refresh_quest_journal()
+
+
+func improve_npc_relationship_once(event_id: String, npc_name: String, amount: int = 1) -> void:
+	if bool(npc_relationship_events.get(event_id, false)):
+		return
+	npc_relationship_events[event_id] = true
+	improve_npc_relationship(npc_name, amount)
 
 
 func npc_relationship_at_least(npc_name: String, threshold: int) -> bool:
