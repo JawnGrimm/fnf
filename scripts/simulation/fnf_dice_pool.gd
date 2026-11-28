@@ -42,6 +42,8 @@ func _init(random_number_generator: RandomNumberGenerator = null) -> void:
 func roll_skill(character: FNFCharacterState, skill_name: String, options: Dictionary = {}) -> Dictionary:
 	if character == null:
 		return _error_result("A character state is required.")
+	if character.is_broken and not bool(options.get("allow_broken", false)):
+		return _error_result("Broken characters cannot make skill rolls.")
 	if not SKILL_ATTRIBUTES.has(skill_name):
 		return _error_result("Unknown F&F skill: %s" % skill_name)
 
@@ -69,6 +71,8 @@ func roll_pool(attribute_dice: int, skill_dice: int, gear_dice: int, options: Di
 	var disadvantage := maxi(0, int(options.get("disadvantage", 0)))
 	var modifier := int(options.get("modifier", 0))
 
+	if character != null and character.is_broken and not bool(options.get("allow_broken", false)):
+		return _error_result("Broken characters cannot make skill rolls.")
 	if should_push and not active:
 		return _error_result("Passive rolls cannot be pushed.")
 	if attribute_dice < 0 or skill_dice < 0 or gear_dice < 0:
