@@ -17,8 +17,8 @@ const DIRT_ATLAS := Vector2i(1, 0)
 
 var player_grid := Vector2(10.0, 11.0)
 var active_dialogue_balloon: Node
-var player_health := 6
-var player_max_health := 10
+var player_character_state: FNFCharacterState
+var player_ability_system: AbilitySystemComponent
 var player_attack_cooldown := 0.0
 var combat_message := "F: Attack target • R: Reset dummy"
 var loot_drops: Array[Dictionary] = []
@@ -83,6 +83,7 @@ func _ready() -> void:
 	_build_buildings()
 	_build_props()
 	_build_npc_sprites()
+	_setup_player_ability_system()
 	camera.make_current()
 	player_sprite.position = _iso_to_screen(player_grid)
 	player_sprite.play("idle_S")
@@ -93,6 +94,51 @@ func _ready() -> void:
 	QuestSystem.mark_quest_as_available(tracks_quest)
 	_refresh_quest_journal()
 	queue_redraw()
+
+
+func _setup_player_ability_system() -> void:
+	player_character_state = FNFCharacterState.new()
+	player_character_state.character_name = "Frontier Survivor"
+	player_character_state.attributes = {
+		"Strength": 3,
+		"Agility": 3,
+		"Wits": 3,
+		"Empathy": 3
+	}
+	player_character_state.initialize_derived_tracks()
+
+	var fnf_attributes := FNFAttributeSet.new()
+	fnf_attributes.max_health.base_value = float(player_character_state.health_max)
+	fnf_attributes.max_resolve.base_value = float(player_character_state.resolve_max)
+	fnf_attributes.health.base_value = float(player_character_state.health_current)
+	fnf_attributes.resolve.base_value = float(player_character_state.resolve_current)
+	fnf_attributes.strength.base_value = float(player_character_state.effective_attribute("Strength"))
+	fnf_attributes.agility.base_value = float(player_character_state.effective_attribute("Agility"))
+	fnf_attributes.wits.base_value = float(player_character_state.effective_attribute("Wits"))
+	fnf_attributes.empathy.base_value = float(player_character_state.effective_attribute("Empathy"))
+
+	player_ability_system = AbilitySystemComponent.new()
+	player_ability_system.name = "AbilitySystemComponent"
+	player_ability_system.attribute_sets.append(fnf_attributes)
+	player_sprite.add_child(player_ability_system)
+
+	var bridge := FNFAbilityBridge.new()
+	bridge.name = "FNFAbilityBridge"
+	bridge.configure(player_character_state, player_ability_system)
+	player_sprite.add_child(bridge)
+
+
+func _apply_gas_health_damage(amount: int) -> void:
+	if amount <= 0 or player_ability_system == null:
+		return
+	var damage_effect := GameplayEffect.new()
+	damage_effect.policy = GameplayEffect.DurationPolicy.INSTANT
+	var health_modifier := GameplayEffectModifier.new()
+	health_modifier.attribute_name = "health"
+	health_modifier.operation = GameplayEffectModifier.Operation.ADD
+	health_modifier.magnitude = -float(amount)
+	damage_effect.modifiers.append(health_modifier)
+	player_ability_system.apply_gameplay_effect(damage_effect)
 
 
 func _build_ground() -> void:
@@ -308,11 +354,11 @@ func _update_hostile_target(index: int, delta: float) -> void:
 		var equipment: EquipmentModel = InventorySystem.get_equipment()
 		var armor: int = equipment.get_total_armor() if equipment and equipment.has_method("get_total_armor") else 0
 		var damage := maxi(0, int(target["damage"]) - armor)
-		player_health = maxi(0, player_health - damage)
+		_apply_gas_health_damage(damage)
 		combat_message = "%s bites for %d (%d armor). HP %d/%d" % [
-			str(target["name"]), damage, armor, player_health, player_max_health
+			str(target["name"]), damage, armor, player_character_state.health_current, player_character_state.health_max
 		]
-		if player_health <= 0:
+		if player_character_state.health_current <= 0:
 			combat_message += " — You are down!"
 		target["cooldown"] = 1.7
 		combat_targets[index] = target
@@ -330,7 +376,13 @@ func _reset_training_dummy() -> void:
 
 func _refresh_combat_status() -> void:
 	if is_instance_valid(combat_label):
-		combat_label.text = "HP %d/%d  •  %s" % [player_health, player_max_health, combat_message]
+		combat_label.text = "HP %d/%d  RES %d/%d  •  %s" % [
+			player_character_state.health_current,
+			player_character_state.health_max,
+			player_character_state.resolve_current,
+			player_character_state.resolve_max,
+			combat_message
+		]
 
 func _draw() -> void:
 	if QuestSystem.is_quest_active(tracks_quest):
@@ -590,6 +642,6 @@ func _update_npc_facing() -> void:
 
 
 func apply_healing(amount: int) -> int:
-	var previous_health := player_health
-	player_health = mini(player_max_health, player_health + max(0, amount))
-	return player_health - previous_health
+	if player_character_state == null:
+		return 0
+	return player_character_state.heal_health(amount)
