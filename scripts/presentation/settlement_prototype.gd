@@ -1015,7 +1015,7 @@ func _reset_training_dummy() -> void:
 			target["alive"] = true
 			var state := target.get("state") as FNFCharacterState
 			if state != null:
-					state.health_current = state.health_max
+				state.health_current = state.health_max
 				state.physical_conditions = {"Exhausted": 0, "Battered": 0, "Wounded": 0}
 				state.is_broken = false
 				state.break_reason = ""
