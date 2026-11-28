@@ -103,6 +103,6 @@ func add_item_at(item: Item, slot_type: ItemBase.SlotType) -> bool:
 	if item != null and item.base.required_strength > 0:
 		var actor := get_tree().current_scene
 		var character_state := actor.get("player_character_state") as FNFCharacterState if actor != null else null
-		if character_state == null or character_state.effective_attribute("Strength") < item.base.required_strength:
+		if character_state != null and character_state.effective_attribute("Strength") < item.base.required_strength:
 			return false
 	return super.add_item_at(item, slot_type)
