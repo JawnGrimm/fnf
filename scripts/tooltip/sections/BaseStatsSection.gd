@@ -10,6 +10,8 @@ func append(item: Item, tooltip) -> void:
 		tooltip.add_line("%s %s" % [_prefix("Armor Rating"), _suffix("%d" % item.get_armor_rating())])
 	if base.block_chance > 0:
 		tooltip.add_line("%s %s" % [_prefix("Block Bonus"), _suffix("+%d" % item.get_block_bonus())])
+	if base.required_strength > 0:
+		tooltip.add_line("%s %s" % [_prefix("Required Strength"), _suffix("%d" % base.required_strength)])
 	if base.slot_type == ItemBase.SlotType.WEAPON:
 		tooltip.add_line("%s %s" % [_prefix("Gear Bonus"), _suffix("+%d" % item.get_gear_bonus())])
 		tooltip.add_line("%s %s" % [_prefix("Damage"), _suffix("%d" % base.min_damage)])
