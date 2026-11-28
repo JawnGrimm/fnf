@@ -39,6 +39,7 @@ func _init(random_number_generator: RandomNumberGenerator = null) -> void:
 ##   willpower_spent: int (0-3; declared before rolling)
 ##   active: bool (defaults true; passive rolls cannot be pushed)
 ##   push: bool (perform the one allowed push)
+##   allow_broken: bool (specialty exception; broken rolls still cannot be pushed)
 func roll_skill(character: FNFCharacterState, skill_name: String, options: Dictionary = {}) -> Dictionary:
 	if character == null:
 		return _error_result("A character state is required.")
@@ -71,8 +72,11 @@ func roll_pool(attribute_dice: int, skill_dice: int, gear_dice: int, options: Di
 	var disadvantage := maxi(0, int(options.get("disadvantage", 0)))
 	var modifier := int(options.get("modifier", 0))
 
-	if character != null and character.is_broken and not bool(options.get("allow_broken", false)):
-		return _error_result("Broken characters cannot make skill rolls.")
+	if character != null and character.is_broken:
+		if not bool(options.get("allow_broken", false)):
+			return _error_result("Broken characters cannot make skill rolls.")
+		if should_push:
+			return _error_result("A Broken character cannot push a roll.")
 	if should_push and not active:
 		return _error_result("Passive rolls cannot be pushed.")
 	if attribute_dice < 0 or skill_dice < 0 or gear_dice < 0:
