@@ -47,10 +47,10 @@ func _sync_character_state_to_ability_system() -> void:
 	if character_state == null or ability_system == null:
 		return
 	var overrides: Dictionary[String, float] = {
-		"health": float(character_state.health_current),
 		"max_health": float(character_state.health_max),
-		"resolve": float(character_state.resolve_current),
 		"max_resolve": float(character_state.resolve_max),
+		"health": float(character_state.health_current),
+		"resolve": float(character_state.resolve_current),
 		"strength": float(character_state.effective_attribute("Strength")),
 		"agility": float(character_state.effective_attribute("Agility")),
 		"wits": float(character_state.effective_attribute("Wits")),
