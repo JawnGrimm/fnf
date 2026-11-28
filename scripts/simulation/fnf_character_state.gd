@@ -80,7 +80,7 @@ func get_active_condition_count(category: String) -> int:
 		"environmental": return _active_count(environmental_conditions)
 	return 0
 
-func add_condition(category: String, condition_name: String) -> bool:
+func add_condition(category: String, condition_name: String, suppress_critical_injury: bool = false) -> bool:
 	var conditions: Dictionary
 	match category:
 		"physical":
@@ -96,7 +96,8 @@ func add_condition(category: String, condition_name: String) -> bool:
 	conditions[condition_name] = int(conditions.get(condition_name, 0)) + 1
 	if category != "environmental" and _active_count(conditions) > 3:
 		_break_character("%s condition limit reached" % category)
-		critical_injury_required.emit(category)
+		if not suppress_critical_injury:
+			critical_injury_required.emit(category)
 	state_changed.emit()
 	return true
 
@@ -114,17 +115,23 @@ func clear_condition(category: String, condition_name: String) -> bool:
 	state_changed.emit()
 	return true
 
-func apply_health_damage(amount: int) -> int:
+func apply_health_damage(amount: int, suppress_critical_injury: bool = false) -> int:
 	var applied := mini(health_current, maxi(0, amount))
 	health_current -= applied
-	if health_current <= 0: _break_character("Health reduced to zero")
+	if health_current <= 0 and applied > 0:
+		_break_character("Health reduced to zero")
+		if not suppress_critical_injury:
+			critical_injury_required.emit("physical")
 	state_changed.emit()
 	return applied
 
-func apply_resolve_damage(amount: int) -> int:
+func apply_resolve_damage(amount: int, suppress_critical_injury: bool = false) -> int:
 	var applied := mini(resolve_current, maxi(0, amount))
 	resolve_current -= applied
-	if resolve_current <= 0: _break_character("Resolve reduced to zero")
+	if resolve_current <= 0 and applied > 0:
+		_break_character("Resolve reduced to zero")
+		if not suppress_critical_injury:
+			critical_injury_required.emit("mental")
 	state_changed.emit()
 	return applied
 
@@ -148,25 +155,43 @@ func apply_external_physical_damage(amount: int, condition_name: String, damage_
 		add_condition("physical", condition_name)
 	return applied
 
-func apply_attribute_trauma(attribute_name: String, amount: int) -> int:
+func apply_attribute_trauma(attribute_name: String, amount: int, suppress_critical_injury: bool = false) -> int:
 	if not ATTRIBUTES.has(attribute_name): return 0
 	var applied := mini(effective_attribute(attribute_name), maxi(0, amount))
 	attribute_trauma[attribute_name] = int(attribute_trauma.get(attribute_name, 0)) + applied
-	if effective_attribute(attribute_name) <= 0:
+	if effective_attribute(attribute_name) <= 0 and applied > 0:
 		_break_character("%s reduced to zero by trauma" % attribute_name)
+		if not suppress_critical_injury:
+			if attribute_name == "Strength":
+				critical_injury_required.emit("physical")
+			elif attribute_name == "Wits":
+				critical_injury_required.emit("mental")
 	_clamp_willpower()
 	state_changed.emit()
 	return applied
 
-## Attribute-die banes damage Health/Resolve and the rolled attribute.
-## One WP is generated per point of attribute trauma, subject to the Wits cap.
-func apply_push_attribute_banes(attribute_name: String, attribute_die_banes: int, is_mental_skill: bool) -> Dictionary:
+## Apply the locked hybrid push cost. Colonist Resilient Mind may convert
+## attribute trauma into additional Resolve stress instead of attribute loss.
+func apply_push_attribute_banes(attribute_name: String, attribute_die_banes: int, is_mental_skill: bool, convert_trauma_to_resolve: bool = false) -> Dictionary:
 	var banes := maxi(0, attribute_die_banes)
-	var track_damage := apply_resolve_damage(banes) if is_mental_skill else apply_health_damage(banes)
-	var trauma := apply_attribute_trauma(attribute_name, banes)
+	var track_damage := apply_resolve_damage(banes, true) if is_mental_skill else apply_health_damage(banes, true)
+	var trauma := 0
+	var converted_resolve_damage := 0
+	if convert_trauma_to_resolve:
+		converted_resolve_damage = apply_resolve_damage(mini(effective_attribute(attribute_name), banes), true)
+	else:
+		trauma = apply_attribute_trauma(attribute_name, banes, true)
+	var before_wp := willpower
 	willpower = mini(get_willpower_max(), willpower + trauma)
+	var wp_gained := willpower - before_wp
 	state_changed.emit()
-	return {"track_damage": track_damage, "attribute_trauma": trauma, "willpower_gained": trauma, "willpower_total": willpower}
+	return {
+		"track_damage": track_damage,
+		"attribute_trauma": trauma,
+		"trauma_converted_to_resolve": converted_resolve_damage,
+		"willpower_gained": wp_gained,
+		"willpower_total": willpower
+	}
 
 func get_willpower_max() -> int:
 	return effective_attribute("Wits")
@@ -189,6 +214,59 @@ func restore_resolve(amount: int) -> int:
 	resolve_current += restored
 	state_changed.emit()
 	return restored
+
+## A safe rest Shift restores 1 Health and 1 Resolve and clears the
+## caller-selected Condition(s). Pass two names for a Colonist in a secured
+## Colonial Inn or Haven; otherwise pass one.
+func recover_rest_shift(condition_category: String, condition_names: Array[String]) -> Dictionary:
+	if is_broken:
+		return {"ok": false, "reason": "A Broken character must recover first."}
+	for condition in ["Starving", "Dehydrated", "Hypothermic"]:
+		if int(environmental_conditions.get(condition, 0)) > 0:
+			return {"ok": false, "reason": "Environmental hardship prevents natural recovery."}
+	if condition_names.is_empty():
+		return {"ok": false, "reason": "Choose a Condition to clear."}
+	var health_restored := heal_health(1)
+	var resolve_restored := restore_resolve(1)
+	var cleared := 0
+	for condition_name in condition_names:
+		if clear_condition(condition_category, condition_name):
+			cleared += 1
+	return {"ok": true, "health_restored": health_restored, "resolve_restored": resolve_restored, "conditions_cleared": cleared}
+
+## Once back on their feet, a Quarter Day of proper rest clears all
+## attribute trauma. Critical injuries are not affected.
+func recover_attribute_trauma_after_quarter_day() -> bool:
+	if is_broken:
+		return false
+	for attribute_name in ATTRIBUTES:
+		attribute_trauma[attribute_name] = 0
+	_clamp_willpower()
+	state_changed.emit()
+	return true
+
+## A successful Healing roll on a Broken character restores damage or stress
+## equal to its successes. The caller selects which track is treated.
+func heal_broken_track(track: String, amount: int) -> int:
+	if not is_broken:
+		return 0
+	var restored := 0
+	match track:
+		"Health":
+			restored = heal_health(amount)
+		"Resolve":
+			restored = restore_resolve(amount)
+		_: return 0
+	if restored > 0 and ((track == "Health" and health_current > 0) or (track == "Resolve" and resolve_current > 0)):
+		is_broken = false
+		break_reason = ""
+		state_changed.emit()
+	return restored
+
+## If no helper is available, a Broken character recovers one chosen track
+## after a Shift.
+func recover_broken_after_shift(track: String) -> int:
+	return heal_broken_track(track, 1)
 
 func _active_count(conditions: Dictionary) -> int:
 	var count := 0
