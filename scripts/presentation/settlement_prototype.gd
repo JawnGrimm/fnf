@@ -245,6 +245,11 @@ func _spawn_quest_wolf() -> void:
 		if bool(target.get("spawned", false)):
 			return
 		target["grid"] = Vector2(19.0, 19.0)
+		if _all_hollowing_clues_found():
+			target["name"] = "Hollowed Stalker"
+			var hostile_state := target.get("state") as FNFCharacterState
+			if hostile_state != null:
+				hostile_state.character_name = "Hollowed Stalker"
 		target["spawned"] = true
 		target["aggroed"] = false
 		var actor := _create_canine_sprite(target["grid"])
