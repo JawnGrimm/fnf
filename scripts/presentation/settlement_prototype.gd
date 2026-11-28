@@ -86,6 +86,11 @@ func _ready() -> void:
 	_add_key_binding("attack", KEY_F)
 	_add_key_binding("reset_dummy", KEY_R)
 	_add_key_binding("trade", KEY_T)
+	# Sort world actors and tile layers by their ground-contact Y coordinate.
+	y_sort_enabled = true
+	ground.y_sort_enabled = true
+	building_layer.y_sort_enabled = true
+	props_layer.y_sort_enabled = true
 	_build_ground()
 	_build_buildings()
 	_build_props()
@@ -197,10 +202,15 @@ func _build_combat_target_sprites() -> void:
 		var actor := AnimatedSprite2D.new()
 		actor.name = "FrontierCanine"
 		actor.centered = true
-		actor.position = _iso_to_screen(target["grid"]) + Vector2(0.0, -13.0)
+		actor.position = _iso_to_screen(target["grid"])
 		actor.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		actor.scale = Vector2(1.35, 1.35)
 		actor.sprite_frames = _make_canine_frames(asset_root)
+		# Keep the sprite origin at its feet so Y-sorting follows ground contact,
+		# while the artwork itself extends upward from that point.
+		var first_frame := actor.sprite_frames.get_frame_texture("idle", 0)
+		if first_frame != null:
+			actor.offset = Vector2(0.0, -first_frame.get_size().y * actor.scale.y * 0.5)
 		actor.play("idle")
 		actor.animation_finished.connect(_on_canine_animation_finished.bind(actor))
 		add_child(actor)
@@ -247,7 +257,7 @@ func _update_combat_target_sprites() -> void:
 		var actor := target["sprite"] as AnimatedSprite2D
 		if not is_instance_valid(actor):
 			continue
-		actor.position = _iso_to_screen(target["grid"]) + Vector2(0.0, -13.0)
+		actor.position = _iso_to_screen(target["grid"])
 		if not bool(target["alive"]):
 			actor.visible = actor.animation == &"death" and actor.is_playing()
 			continue
