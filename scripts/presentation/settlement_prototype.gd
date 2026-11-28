@@ -524,8 +524,9 @@ func _begin_combat_with_target(target_index: int) -> void:
 		if not bool(target["alive"]):
 			continue
 		var include_target := index == target_index
-		if str(selected["kind"]) == "hostile" and str(target["kind"]) == "hostile":
-			include_target = include_target or player_grid.distance_to(target["grid"]) <= 8.0
+		if str(target["kind"]) == "hostile":
+			var hostile_radius := 8.0 if str(selected["kind"]) == "hostile" else 4.5
+			include_target = include_target or player_grid.distance_to(target["grid"]) <= hostile_radius
 		if not include_target:
 			continue
 		entries.append({
