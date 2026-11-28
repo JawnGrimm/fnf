@@ -649,7 +649,8 @@ func _on_combat_encounter_ended(reason: String) -> void:
 		combat_tracker_panel.visible = false
 	if is_instance_valid(willpower_option):
 		willpower_option.visible = false
-	hint_label.text = "WASD / ARROWS Move   E Talk / Loot   T Trade   I Inventory   F Engage   R Reset dummy   ESC Pause"
+	if player_character_state == null or not player_character_state.is_broken:
+		hint_label.text = "WASD / ARROWS Move   E Talk / Loot   T Trade   I Inventory   F Engage   R Reset dummy   ESC Pause"
 	_refresh_combat_status()
 	_update_combat_target_sprites()
 
