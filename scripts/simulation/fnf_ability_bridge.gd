@@ -12,17 +12,33 @@ var _syncing_to_ability_system := false
 
 
 func configure(state: FNFCharacterState, asc: AbilitySystemComponent) -> void:
+	_unbind_state()
 	character_state = state
 	ability_system = asc
+	if is_node_ready():
+		_bind_state()
 
 
 func _ready() -> void:
+	_bind_state()
+
+
+func _bind_state() -> void:
 	if character_state == null or ability_system == null:
 		push_error("FNFAbilityBridge requires a character state and AbilitySystemComponent.")
 		return
-	ability_system.attribute_changed.connect(_on_attribute_changed)
-	character_state.state_changed.connect(_on_character_state_changed)
+	if not ability_system.attribute_changed.is_connected(_on_attribute_changed):
+		ability_system.attribute_changed.connect(_on_attribute_changed)
+	if not character_state.state_changed.is_connected(_on_character_state_changed):
+		character_state.state_changed.connect(_on_character_state_changed)
 	_sync_character_state_to_ability_system()
+
+
+func _unbind_state() -> void:
+	if is_instance_valid(ability_system) and ability_system.attribute_changed.is_connected(_on_attribute_changed):
+		ability_system.attribute_changed.disconnect(_on_attribute_changed)
+	if is_instance_valid(character_state) and character_state.state_changed.is_connected(_on_character_state_changed):
+		character_state.state_changed.disconnect(_on_character_state_changed)
 
 
 func _on_attribute_changed(attribute_name: String, _old_value: float, new_value: float, _effect_spec: GameplayEffectSpec) -> void:
