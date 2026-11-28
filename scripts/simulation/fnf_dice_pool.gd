@@ -39,7 +39,6 @@ func _init(random_number_generator: RandomNumberGenerator = null) -> void:
 ##   willpower_spent: int (0-3; declared before rolling)
 ##   active: bool (defaults true; passive rolls cannot be pushed)
 ##   push: bool (perform the one allowed push)
-##   rule_settings: FNFRuleSettings (optional consequence interpretation)
 func roll_skill(character: FNFCharacterState, skill_name: String, options: Dictionary = {}) -> Dictionary:
 	if character == null:
 		return _error_result("A character state is required.")
