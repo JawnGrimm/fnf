@@ -137,16 +137,22 @@ func apply_resolve_damage(amount: int, suppress_critical_injury: bool = false) -
 	return applied
 
 func set_health_current(value: int) -> void:
+	var was_above_zero := health_current > 0
 	health_current = clampi(value, 0, health_max)
 	if health_current <= 0:
 		_break_character("Health reduced to zero")
+		if was_above_zero:
+			critical_injury_required.emit("physical")
 	state_changed.emit()
 
 
 func set_resolve_current(value: int) -> void:
+	var was_above_zero := resolve_current > 0
 	resolve_current = clampi(value, 0, resolve_max)
 	if resolve_current <= 0:
 		_break_character("Resolve reduced to zero")
+		if was_above_zero:
+			critical_injury_required.emit("mental")
 	state_changed.emit()
 
 ## Caller explicitly selects the condition; this method never guesses which one.
@@ -220,20 +226,27 @@ func restore_resolve(amount: int) -> int:
 ## A safe rest Shift restores 1 Health and 1 Resolve and clears the
 ## caller-selected Condition(s). Pass two names for a Colonist in a secured
 ## Colonial Inn or Haven; otherwise pass one.
-func recover_rest_shift(condition_category: String, condition_names: Array[String]) -> Dictionary:
-	if is_broken:
-		return {"ok": false, "reason": "A Broken character must recover first."}
+func recover_rest_shift(condition_category: String, condition_names: Array[String], broken_track: String = "Health") -> Dictionary:
 	for condition in ["Starving", "Dehydrated", "Hypothermic"]:
 		if int(environmental_conditions.get(condition, 0)) > 0:
 			return {"ok": false, "reason": "Environmental hardship prevents natural recovery."}
 	if condition_names.is_empty():
 		return {"ok": false, "reason": "Choose a Condition to clear."}
-	var health_restored := heal_health(1)
-	var resolve_restored := restore_resolve(1)
 	var cleared := 0
 	for condition_name in condition_names:
 		if clear_condition(condition_category, condition_name):
 			cleared += 1
+	var health_restored := 0
+	var resolve_restored := 0
+	if is_broken:
+		if broken_track == "Health":
+			health_restored = heal_health(1)
+		elif broken_track == "Resolve":
+			resolve_restored = restore_resolve(1)
+		_refresh_broken_status()
+	else:
+		health_restored = heal_health(1)
+		resolve_restored = restore_resolve(1)
 	return {"ok": true, "health_restored": health_restored, "resolve_restored": resolve_restored, "conditions_cleared": cleared}
 
 ## Once back on their feet, a Quarter Day of proper rest clears all
@@ -241,6 +254,9 @@ func recover_rest_shift(condition_category: String, condition_names: Array[Strin
 func recover_attribute_trauma_after_quarter_day() -> bool:
 	if is_broken:
 		return false
+	for condition in ["Starving", "Dehydrated", "Hypothermic"]:
+		if int(environmental_conditions.get(condition, 0)) > 0:
+			return false
 	for attribute_name in ATTRIBUTES:
 		attribute_trauma[attribute_name] = 0
 	_clamp_willpower()
