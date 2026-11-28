@@ -24,6 +24,7 @@ func _run_tests() -> void:
 	_test_skill_roll_uses_separate_dice(roller, character)
 	_test_push_preserves_banes_and_counts_costs(roller, character)
 	_test_colonist_resilient_mind(roller)
+	_test_push_breaks_without_critical_injury(roller)
 	_test_approved_recovery()
 
 	print("F&F dice pool tests passed.")
@@ -125,3 +126,34 @@ func _test_approved_recovery() -> void:
 	assert(character.effective_attribute("Strength") == 2)
 	assert(character.recover_attribute_trauma_after_quarter_day())
 	assert(character.effective_attribute("Strength") == 3, "A Quarter Day should clear all attribute trauma.")
+
+
+
+func _test_push_breaks_without_critical_injury(roller: FNFDicePool) -> void:
+	var character := FNFCharacterState.new()
+	character.attributes = {"Strength": 1, "Agility": 2, "Wits": 3, "Empathy": 2}
+	character.health_current = 1
+	character.health_max = 4
+	character.resolve_current = 4
+	character.resolve_max = 4
+	character.add_condition("physical", "Exhausted")
+	character.add_condition("physical", "Battered")
+	character.add_condition("physical", "Wounded")
+	var criticals: Array[String] = []
+	character.critical_injury_required.connect(func(category: String): criticals.append(category))
+	var pushed_result := {
+		"ok": true,
+		"pushed": true,
+		"attribute_name": "Strength",
+		"attribute_banes": 1,
+		"push_track": "Health",
+		"push_condition_category": "physical",
+		"gear_bonus_loss": 0,
+		"doom_points_generated": 1
+	}
+	var applied := roller.apply_push_consequences(character, pushed_result, "Wounded")
+	assert(applied["ok"])
+	assert(character.is_broken, "A fourth physical Condition and zero tracks/attributes must break the character.")
+	assert(character.health_current == 0)
+	assert(character.effective_attribute("Strength") == 0)
+	assert(criticals.is_empty(), "A character broken by their own push does not suffer a critical injury.")
