@@ -17,7 +17,7 @@ Old Jory: Hold there. Not that I'm expecting trouble from every stranger. Just m
 	=> start
 
 - "I'll take your warning seriously."
-	$> improve_npc_relationship("Old Jory", 1)
+	$> improve_npc_relationship_once("jory_warning", "Old Jory", 1)
 	Old Jory: Hm. Most folk hear what they want. Maybe you'll last longer than the rest.
 	=> start
 
