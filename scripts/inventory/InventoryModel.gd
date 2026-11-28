@@ -349,6 +349,14 @@ func get_currency_amount() -> int:
 		return 0
 	return get_item_count(currency_item.id)
 
+
+func get_total_weight() -> float:
+	var total := 0.0
+	for item in items.values():
+		if item != null and item.base != null:
+			total += item.base.weight * item.quantity
+	return total
+
 func _unstack_item(slot: InventorySlot) -> void:
 	if not is_instance_valid(_quantity_selector):
 		_quantity_selector = get_node_or_null(quantity_selector_path) as QuantitySelector
