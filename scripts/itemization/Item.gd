@@ -19,6 +19,7 @@ var id: String:
 	get:
 		return base.id
 var quantity: int = 1
+var current_gear_bonus: int = 0
 
 var affixes: Array[AffixInstance] = [] ## Array instead of Dictionary to preserve order
 var _affix_id_to_index: Dictionary[String, int] = {} ## Maps affix IDs to their index in the affixes array for quick lookup
@@ -26,6 +27,7 @@ var _affix_id_to_index: Dictionary[String, int] = {} ## Maps affix IDs to their 
 func _init(base_item: ItemBase, qty: int = 1):
 	base = base_item
 	quantity = qty
+	current_gear_bonus = maxi(0, base_item.gear_bonus)
 	_calculate_worth()
 
 func set_quantity(new_quantity: int):
@@ -100,7 +102,8 @@ func get_worth() -> int:
 func serialize() -> Dictionary:
 	var item_data: Dictionary = {
 		"base_id": base.id,
-		"quantity": quantity
+		"quantity": quantity,
+		"current_gear_bonus": current_gear_bonus
 	}
 
 	var affixes_data: Array = []
@@ -112,6 +115,8 @@ func serialize() -> Dictionary:
 	return item_data
 
 func deserialize(data: Dictionary) -> void:
+	if data.has("current_gear_bonus"):
+		current_gear_bonus = maxi(0, int(data["current_gear_bonus"]))
 	if data.has("affixes"):
 		for affix_data in data["affixes"]:
 			var affix_instance = AffixInstance.new(affix_data["id"], affix_data["values"])
@@ -119,6 +124,7 @@ func deserialize(data: Dictionary) -> void:
 
 func clone(amount: int) -> Item:
 	var new_item = Item.new(base, amount)
+	new_item.current_gear_bonus = current_gear_bonus
 	new_item.parent_inventory = parent_inventory
 	new_item.slot_id = slot_id
 	new_item.vendor_item = vendor_item
