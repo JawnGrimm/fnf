@@ -87,3 +87,13 @@ func _refresh_stats() -> void:
 	stats_label.text = "Armor: %d (+%d block)    %s: %d–%d damage    Gear Dice: +%d" % [
 		get_total_armor(), get_block_armor_bonus(), weapon_text, damage.x, damage.y, get_weapon_bonus()
 	]
+
+
+## Enforce F&F-specific shield requirements before the shared equipment model accepts an item.
+func add_item_at(item: Item, slot_type: ItemBase.SlotType) -> bool:
+	if item != null and item.base.required_strength > 0:
+		var actor := get_tree().current_scene
+		var character_state := actor.get("player_character_state") as FNFCharacterState if actor != null else null
+		if character_state == null or character_state.effective_attribute("Strength") < item.base.required_strength:
+			return false
+	return super.add_item_at(item, slot_type)
