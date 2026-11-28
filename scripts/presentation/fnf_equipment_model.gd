@@ -25,6 +25,20 @@ func get_total_armor() -> int:
 			total += item.base.armor
 	return total
 
+func get_weapon_bonus() -> int:
+	var weapon: Item = items.get(ItemBase.SlotType.WEAPON)
+	return weapon.get_gear_bonus() if weapon != null else 0
+
+
+func degrade_weapon_bonus(amount: int) -> int:
+	var weapon: Item = items.get(ItemBase.SlotType.WEAPON)
+	if weapon == null:
+		return 0
+	var lost := weapon.degrade_gear_bonus(amount)
+	_refresh_stats()
+	return lost
+
+
 func get_weapon_damage_range() -> Vector2i:
 	var weapon: Item = items.get(ItemBase.SlotType.WEAPON)
 	if weapon == null:
@@ -39,6 +53,6 @@ func _refresh_stats() -> void:
 		return
 	var damage := get_weapon_damage_range()
 	var weapon_text := "Unarmed" if not items.has(ItemBase.SlotType.WEAPON) else "Weapon"
-	stats_label.text = "Armor: %d    %s: %d–%d damage" % [
-		get_total_armor(), weapon_text, damage.x, damage.y
+	stats_label.text = "Armor: %d    %s: %d–%d damage    Gear Dice: +%d" % [
+		get_total_armor(), weapon_text, damage.x, damage.y, get_weapon_bonus()
 	]
