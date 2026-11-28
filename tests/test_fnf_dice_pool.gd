@@ -23,6 +23,7 @@ func _run_tests() -> void:
 	_test_passive_roll_cannot_spend_wp(roller, character)
 	_test_skill_roll_uses_separate_dice(roller, character)
 	_test_push_preserves_banes_and_counts_costs(roller, character)
+	_test_hybrid_push_costs(roller)
 	_test_colonist_resilient_mind(roller)
 	_test_push_breaks_without_critical_injury(roller)
 	_test_approved_recovery()
@@ -159,3 +160,30 @@ func _test_push_breaks_without_critical_injury(roller: FNFDicePool) -> void:
 	assert(criticals.is_empty(), "A character broken by their own push does not suffer a critical injury.")
 	var blocked_roll := roller.roll_skill(character, "Force")
 	assert(not blocked_roll.get("ok", false), "Broken characters cannot make ordinary skill rolls.")
+
+
+
+func _test_hybrid_push_costs(roller: FNFDicePool) -> void:
+	var character := FNFCharacterState.new()
+	character.attributes = {"Strength": 3, "Agility": 2, "Wits": 3, "Empathy": 2}
+	character.health_current = 5
+	character.health_max = 5
+	character.resolve_current = 5
+	character.resolve_max = 5
+	var pushed_result := {
+		"ok": true,
+		"pushed": true,
+		"attribute_name": "Strength",
+		"attribute_banes": 2,
+		"push_track": "Health",
+		"push_condition_category": "physical",
+		"gear_bonus_loss": 0,
+		"doom_points_generated": 1
+	}
+	var applied := roller.apply_push_consequences(character, pushed_result, "Exhausted")
+	assert(applied["track_damage"] == 2, "Each Attribute Die bane causes Health damage on a Strength roll.")
+	assert(applied["attribute_trauma"] == 2, "Each Attribute Die bane also causes attribute trauma.")
+	assert(applied["willpower_gained"] == 2, "Each point of actual attribute trauma generates WP.")
+	assert(character.health_current == 3)
+	assert(character.effective_attribute("Strength") == 1)
+	assert(character.willpower == 2, "WP is capped by current Wits.")
