@@ -112,6 +112,7 @@ func clear_condition(category: String, condition_name: String) -> bool:
 	if current_count <= 0:
 		return false
 	conditions[condition_name] = current_count - 1
+	_refresh_broken_status()
 	state_changed.emit()
 	return true
 
@@ -152,7 +153,8 @@ func set_resolve_current(value: int) -> void:
 func apply_external_physical_damage(amount: int, condition_name: String, damage_causes_condition: bool) -> int:
 	var applied := apply_health_damage(amount)
 	if applied > 0 and damage_causes_condition and not condition_name.is_empty():
-		add_condition("physical", condition_name)
+		for _point in range(applied):
+			add_condition("physical", condition_name)
 	return applied
 
 func apply_attribute_trauma(attribute_name: String, amount: int, suppress_critical_injury: bool = false) -> int:
@@ -257,9 +259,8 @@ func heal_broken_track(track: String, amount: int) -> int:
 		"Resolve":
 			restored = restore_resolve(amount)
 		_: return 0
-	if restored > 0 and ((track == "Health" and health_current > 0) or (track == "Resolve" and resolve_current > 0)):
-		is_broken = false
-		break_reason = ""
+	if restored > 0:
+		_refresh_broken_status()
 		state_changed.emit()
 	return restored
 
@@ -282,3 +283,32 @@ func _break_character(reason: String) -> void:
 	is_broken = true
 	break_reason = reason
 	broken.emit(reason)
+
+## A character is no longer Broken only after every active break condition
+## has been cleared. Critical injuries remain separate and are not removed.
+func _refresh_broken_status() -> void:
+	if not is_broken:
+		return
+	var has_zero_track := health_current <= 0 or resolve_current <= 0
+	var has_zero_attribute := false
+	for attribute_name in ATTRIBUTES:
+		if effective_attribute(attribute_name) <= 0:
+			has_zero_attribute = true
+			break
+	var has_condition_break := _active_count(physical_conditions) > 3 or _active_count(mental_conditions) > 3
+	if not has_zero_track and not has_zero_attribute and not has_condition_break:
+		is_broken = false
+		break_reason = ""
+		state_changed.emit()
+
+## Restore attribute points by reducing trauma. Used by the On Your Feet
+## specialty and the approved Quarter Day recovery rule.
+func restore_attribute_trauma(attribute_name: String, amount: int) -> int:
+	if not ATTRIBUTES.has(attribute_name):
+		return 0
+	var restored := mini(int(attribute_trauma.get(attribute_name, 0)), maxi(0, amount))
+	attribute_trauma[attribute_name] = int(attribute_trauma.get(attribute_name, 0)) - restored
+	_refresh_broken_status()
+	_clamp_willpower()
+	state_changed.emit()
+	return restored
