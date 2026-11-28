@@ -26,10 +26,13 @@ func _seed_starter_inventory() -> void:
 	for legacy_id in ["rusty_knife", "padded_vest", "wool_cap"]:
 		inventory.remove_item_by_id(legacy_id, inventory.get_item_count(legacy_id))
 		if equipment != null:
+			var legacy_slots: Array[ItemBase.SlotType] = []
 			for slot_type in equipment.items.keys():
 				var equipped_item: Item = equipment.items[slot_type]
 				if equipped_item != null and equipped_item.base.id == legacy_id:
-					equipment.remove_item_at(slot_type)
+					legacy_slots.append(slot_type)
+			for slot_type in legacy_slots:
+				equipment.remove_item_at(slot_type)
 	var starter_gear := {
 		"knife_dagger": 1,
 		"layered_furs_hide_coat": 1,
