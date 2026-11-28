@@ -10,6 +10,9 @@ const FILE_PATH = "res://assets/scripts/game_state.gd"
 @export var total_games_played : int
 @export var play_time : int
 @export var total_time : int
+@export var campaign_data : Dictionary = {}
+@export var campaign_save_timestamp : int = 0
+@export var campaign_save_version : int = 0
 
 static func get_level_state(level_state_key : String) -> LevelState:
 	level_state_key = ResourceUID.ensure_path(level_state_key)
@@ -30,6 +33,29 @@ static func has_game_state() -> bool:
 
 static func get_or_create_state() -> GameState:
 	return GlobalState.get_or_create_state(STATE_NAME, FILE_PATH)
+
+## F&F campaign snapshot stored inside Maaack's existing GlobalState resource.
+static func has_campaign_save() -> bool:
+	var game_state := get_or_create_state()
+	return not game_state.campaign_data.is_empty()
+
+static func save_campaign(data: Dictionary) -> void:
+	var game_state := get_or_create_state()
+	game_state.campaign_data = data.duplicate(true)
+	game_state.campaign_save_timestamp = int(Time.get_unix_time_from_system())
+	game_state.campaign_save_version = 1
+	GlobalState.save()
+
+static func load_campaign() -> Dictionary:
+	var game_state := get_or_create_state()
+	return game_state.campaign_data.duplicate(true)
+
+static func clear_campaign_save() -> void:
+	var game_state := get_or_create_state()
+	game_state.campaign_data.clear()
+	game_state.campaign_save_timestamp = 0
+	game_state.campaign_save_version = 0
+	GlobalState.save()
 
 static func get_current_level_path() -> String:
 	if not has_game_state(): 
@@ -77,4 +103,7 @@ static func reset() -> void:
 	game_state.checkpoint_level_path = ""
 	game_state.play_time = 0
 	game_state.total_time = 0
+	game_state.campaign_data.clear()
+	game_state.campaign_save_timestamp = 0
+	game_state.campaign_save_version = 0
 	GlobalState.save()
