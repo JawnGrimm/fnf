@@ -56,6 +56,7 @@ var npcs: Array[Dictionary] = [
 @onready var building_layer: TileMapLayer = $Buildings
 @onready var props_layer: TileMapLayer = $Props
 @onready var player_sprite: AnimatedSprite2D = $PlayerSprite
+var world_sort: Node2D
 @onready var camera: Camera2D = $Camera2D
 @onready var hint_label: Label = $HUD/Hint
 @onready var dialogue_label: Label = $HUD/Dialogue
@@ -86,11 +87,7 @@ func _ready() -> void:
 	_add_key_binding("attack", KEY_F)
 	_add_key_binding("reset_dummy", KEY_R)
 	_add_key_binding("trade", KEY_T)
-	# Sort world actors and tile layers by their ground-contact Y coordinate.
-	y_sort_enabled = true
-	ground.y_sort_enabled = true
-	building_layer.y_sort_enabled = true
-	props_layer.y_sort_enabled = true
+	_setup_world_sorting()
 	_build_ground()
 	_build_buildings()
 	_build_props()
@@ -108,6 +105,20 @@ func _ready() -> void:
 	_refresh_quest_journal()
 	_build_menu_ui()
 	queue_redraw()
+
+
+func _setup_world_sorting() -> void:
+	# Only actors and individual prop tiles participate in Y-sorting.
+	# Ground/building layers remain behind the world and are never sorted
+	# against the player as whole TileMapLayer nodes.
+	world_sort = Node2D.new()
+	world_sort.name = "WorldSort"
+	world_sort.y_sort_enabled = true
+	add_child(world_sort)
+	props_layer.reparent(world_sort)
+	props_layer.y_sort_enabled = true
+	props_layer.show_behind_parent = false
+	player_sprite.reparent(world_sort)
 
 
 func _setup_player_ability_system() -> void:
@@ -213,7 +224,7 @@ func _build_combat_target_sprites() -> void:
 			actor.offset = Vector2(0.0, -first_frame.get_size().y * actor.scale.y * 0.5)
 		actor.play("idle")
 		actor.animation_finished.connect(_on_canine_animation_finished.bind(actor))
-		add_child(actor)
+		world_sort.add_child(actor)
 		target["sprite"] = actor
 		combat_targets[index] = target
 
@@ -303,7 +314,7 @@ func _build_npc_sprites() -> void:
 		sprite.sprite_frames = frames
 		sprite.position = _iso_to_screen(npc["grid"])
 		sprite.play("idle_" + str(npc["facing"]))
-		add_child(sprite)
+		world_sort.add_child(sprite)
 		npc["sprite"] = sprite
 
 func _add_key_binding(action_name: StringName, key: Key) -> void:
