@@ -46,7 +46,7 @@ var hollowing_clues: Dictionary = {"well": false, "cart": false, "pine": false}
 var tracks_quest: Quest = preload("res://data/quests/tracks_beyond_palisade.tres")
 var combat_targets: Array[Dictionary] = [
 	{"name": "Training Dummy", "kind": "dummy", "grid": Vector2(12.0, 11.0), "hp": 20, "max_hp": 20, "damage": 0, "alive": true},
-	{"name": "Frontier Wolf", "kind": "hostile", "grid": Vector2(19.0, 19.0), "hp": 12, "max_hp": 12, "damage": 2, "alive": true, "spawned": false, "aggroed": false}
+	{"name": "Frontier Wolf", "kind": "hostile", "grid": Vector2(19.0, 19.0), "hp": 4, "max_hp": 4, "damage": 1, "alive": true, "spawned": false, "aggroed": false}
 ]
 
 var npcs: Array[Dictionary] = [
@@ -497,6 +497,9 @@ func _process(delta: float) -> void:
 		if not inventory_panel.visible and not vendor_panel.visible:
 			if _is_combat_active():
 				_update_turn_based_combat(delta)
+			elif player_character_state != null and player_character_state.is_broken:
+				# Broken characters are out of action; inventory remains available for healing.
+				pass
 			else:
 				_update_movement(delta)
 				_update_interaction()
@@ -639,6 +642,9 @@ func _on_combat_encounter_ended(reason: String) -> void:
 	if is_instance_valid(damage_condition_dialog):
 		damage_condition_dialog.hide()
 	combat_message = reason
+	if player_character_state != null and player_character_state.is_broken:
+		combat_message = "BROKEN — You are out of action. Open Inventory (I) and use a healing draught, or get help from someone with Healing."
+		hint_label.text = "BROKEN — I Inventory   ESC Pause"
 	if is_instance_valid(combat_tracker_panel):
 		combat_tracker_panel.visible = false
 	if is_instance_valid(willpower_option):
@@ -901,7 +907,7 @@ func _finalize_pending_player_roll() -> void:
 		push_condition_option.clear()
 		for condition_name in FNFCharacterState.PHYSICAL_CONDITIONS:
 			push_condition_option.add_item(condition_name)
-		push_condition_option.select(0)
+		push_condition_option.select(_least_used_physical_condition_index())
 		push_resilient_checkbox.visible = player_character_state.origin == "Colonist"
 		push_resilient_checkbox.button_pressed = false
 		push_dialog.popup_centered(Vector2i(380, 210))
@@ -954,8 +960,8 @@ func _apply_combat_damage(target_id: String, incoming_damage: int, attack_succes
 			"critical_required": critical_required
 		}
 		if penetrating_damage > 0:
-			damage_condition_option.select(0)
-			damage_condition_dialog.dialog_text = "Choose a physical Condition to apply %d time(s)." % penetrating_damage
+			damage_condition_option.select(_least_used_physical_condition_index())
+			damage_condition_dialog.dialog_text = "Choose a physical Condition to apply %d time(s). Each physical Condition penalizes Strength/Agility rolls." % penetrating_damage
 			damage_condition_dialog.popup_centered(Vector2i(360, 180))
 		else:
 			_complete_player_damage_conditions(FNFCharacterState.PHYSICAL_CONDITIONS[0])
@@ -982,6 +988,18 @@ func _on_damage_condition_confirmed() -> void:
 	if pending_damage_resolution.is_empty():
 		return
 	_complete_player_damage_conditions(damage_condition_option.get_item_text(damage_condition_option.selected))
+
+
+func _least_used_physical_condition_index() -> int:
+	var conditions := FNFCharacterState.PHYSICAL_CONDITIONS
+	var least_used_index := 0
+	var least_used_count := 2147483647
+	for index in range(conditions.size()):
+		var count := int(player_character_state.physical_conditions.get(conditions[index], 0))
+		if count < least_used_count:
+			least_used_count = count
+			least_used_index = index
+	return least_used_index
 
 
 func _complete_player_damage_conditions(condition_name: String) -> void:
