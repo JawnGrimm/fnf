@@ -22,10 +22,11 @@ InventorySystem="*res://scenes/inventory_system.tscn"
 AffixPool="*res://scenes/affix_pool.tscn"
 ItemTooltip="*res://scenes/item_tooltip.tscn"
 QuestSystem="*uid://b77kvbliweux5"
+GameplayCueManager="*uid://bh6ixabs0w700"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg", "res://addons/quest_system/plugin.cfg")
+enabled=PackedStringArray("res://addons/GodotGAS/plugin.cfg", "res://addons/dialogue_manager/plugin.cfg", "res://addons/quest_system/plugin.cfg")
 
 [internationalization]
 
