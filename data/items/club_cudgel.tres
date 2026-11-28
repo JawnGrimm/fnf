@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("2_item_base")
 name = "Club / Cudgel"
+item_id = "club_cudgel"
 description = "A stout wooden club. Standard blunt instrument."
 icon = ExtResource("1_icon")
 stackable = false
