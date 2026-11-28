@@ -721,6 +721,7 @@ func _apply_combat_damage(target_id: String, incoming_damage: int, attack_succes
 				state.add_condition("physical", "Wounded", true)
 		if state.health_current <= 0 or state.get_active_condition_count("physical") > 3 or critical_required:
 			state.critical_injury_required.emit("physical")
+			combat_message = "%s suffers a critical injury!" % str(entry.get("name", "Target"))
 		_sync_combat_target_state(target_id)
 
 
@@ -858,7 +859,7 @@ func _resolve_pending_enemy_attack(try_block: bool) -> void:
 	else:
 		combat_message = "You block %s's attack." % str(attacker_entry.get("name", "Enemy"))
 	pending_enemy_attack.clear()
-	if pending_damage_resolution.is_empty() and _is_combat_active():
+	if pending_damage_resolution.is_empty() and _is_combat_active() and combat_encounter.get_current_combatant_id() == attacker_id:
 		combat_encounter.finish_turn()
 
 
