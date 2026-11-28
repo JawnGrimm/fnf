@@ -70,6 +70,8 @@ func roll_pool(attribute_dice: int, skill_dice: int, gear_dice: int, options: Di
 	var disadvantage := maxi(0, int(options.get("disadvantage", 0)))
 	var modifier := int(options.get("modifier", 0))
 
+	if should_push and not active:
+		return _error_result("Passive rolls cannot be pushed.")
 	if attribute_dice < 0 or skill_dice < 0 or gear_dice < 0:
 		return _error_result("Dice pool counts cannot be negative.")
 	if wp_spent < 0 or wp_spent > 3:
@@ -115,8 +117,6 @@ func roll_pool(attribute_dice: int, skill_dice: int, gear_dice: int, options: Di
 	var pushed := false
 
 	if should_push:
-		if not active:
-			return _error_result("Passive rolls cannot be pushed.")
 		final_dice = _push_dice(initial)
 		pushed = true
 
@@ -143,6 +143,7 @@ func roll_pool(attribute_dice: int, skill_dice: int, gear_dice: int, options: Di
 		"skill_banes": skill_banes if pushed else 0,
 		"gear_banes": gear_banes if pushed else 0,
 		"push_track": "Resolve" if mental_roll else "Health",
+		"push_condition_category": ("mental" if mental_roll else "physical") if pushed else "",
 		"push_track_damage": attribute_banes if pushed else 0,
 		"attribute_trauma": attribute_banes if pushed else 0,
 		"willpower_gained_before_cap": attribute_banes if pushed else 0,
@@ -154,7 +155,7 @@ func roll_pool(attribute_dice: int, skill_dice: int, gear_dice: int, options: Di
 ## Apply the mechanical push costs to the character using the project's
 ## explicit FNFRuleSettings switches. This is separate from rolling so callers
 ## can resolve the action before applying damage, as the rules require.
-func apply_push_consequences(character: FNFCharacterState, result: Dictionary, settings: FNFRuleSettings = null) -> Dictionary:
+func apply_push_consequences(character: FNFCharacterState, result: Dictionary, settings: FNFRuleSettings = null, chosen_condition: String = "") -> Dictionary:
 	if character == null or not bool(result.get("ok", false)) or not bool(result.get("pushed", false)):
 		return {"ok": false, "reason": "A valid pushed roll and character are required."}
 
@@ -164,6 +165,10 @@ func apply_push_consequences(character: FNFCharacterState, result: Dictionary, s
 	var track_damage := 0
 	var trauma := 0
 	var wp_gained := 0
+	var condition_added := false
+	var condition_category := str(result.get("push_condition_category", ""))
+	if not chosen_condition.is_empty() and not condition_category.is_empty():
+		condition_added = character.add_condition(condition_category, chosen_condition)
 
 	if rules.attribute_die_banes_damage_track:
 		if str(result.get("push_track", "Health")) == "Resolve":
@@ -184,6 +189,8 @@ func apply_push_consequences(character: FNFCharacterState, result: Dictionary, s
 		"track_damage": track_damage,
 		"attribute_trauma": trauma,
 		"willpower_gained": wp_gained,
+		"condition_category": condition_category,
+		"condition_added": condition_added,
 		"gear_bonus_loss": int(result.get("gear_bonus_loss", 0)),
 		"doom_points_generated": int(result.get("doom_points_generated", 0))
 	}
@@ -199,7 +206,7 @@ func _roll_dice(count: int) -> Array[int]:
 func _push_dice(dice: Dictionary) -> Dictionary:
 	var pushed := _copy_dice(dice)
 	for category in ["attribute", "skill", "gear"]:
-		var values: Array[int] = pushed[category]
+		var values: Array = pushed[category]
 		for index in range(values.size()):
 			if values[index] != 1:
 				values[index] = rng.randi_range(1, 6)
