@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemBase" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://example/images/E_Wood02.png" id="1_icon"]
+[ext_resource type="Script" path="res://scripts/itemization/ItemBase.gd" id="2_item_base"]
+
+[resource]
+script = ExtResource("2_item_base")
+name = "Powder Horn & Shot Pouch"
+description = "Black powder, lead balls, and patching for flintlock firearms."
+icon = ExtResource("1_icon")
+stackable = false
+max_stacks = 1
+base_value = 2
+weight = 0.5
+item_notes = "Required to fire and reload flintlock firearms."
