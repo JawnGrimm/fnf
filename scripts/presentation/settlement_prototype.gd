@@ -427,6 +427,10 @@ func _update_npc_schedules(delta: float) -> void:
 		var actor := npc.get("sprite") as AnimatedSprite2D
 		if actor != null:
 			actor.position = _iso_to_screen(npc["grid"])
+			if not bool(npc.get("is_walking", false)):
+				var idle_animation := "idle_" + str(npc["facing"])
+				if actor.animation != StringName(idle_animation):
+					actor.play(idle_animation)
 		npcs[index] = npc
 
 
@@ -1541,7 +1545,7 @@ func _refresh_quest_journal() -> void:
 		])
 		for clue_id in ["well", "cart", "pine"]:
 			if bool(hollowing_clues[clue_id]):
-				var clue_title := {"well": "The cold well", "cart": "The abandoned cart", "pine": "The silent pine"}[clue_id]
+				var clue_title: String = str({"well": "The cold well", "cart": "The abandoned cart", "pine": "The silent pine"}[clue_id])
 				lines.append("  • " + clue_title)
 	elif QuestSystem.is_quest_completed(tracks_quest):
 		lines.append("QUEST COMPLETE: The Tracks Beyond the Palisade")
