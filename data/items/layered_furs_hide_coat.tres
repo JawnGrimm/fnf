@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("2_item_base")
 name = "Layered Furs / Hide Coat"
+item_id = "layered_furs_hide_coat"
 description = "Layered hides offer modest protection and warmth."
 icon = ExtResource("1_icon")
 stackable = false
