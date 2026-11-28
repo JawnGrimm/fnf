@@ -40,7 +40,7 @@ var loot_drops: Array[Dictionary] = []
 var tracks_quest: Quest = preload("res://data/quests/tracks_beyond_palisade.tres")
 var combat_targets: Array[Dictionary] = [
 	{"name": "Training Dummy", "kind": "dummy", "grid": Vector2(12.0, 11.0), "hp": 20, "max_hp": 20, "damage": 0, "alive": true},
-	{"name": "Frontier Wolf", "kind": "hostile", "grid": Vector2(15.0, 15.0), "hp": 12, "max_hp": 12, "damage": 2, "alive": true}
+	{"name": "Frontier Wolf", "kind": "hostile", "grid": Vector2(19.0, 19.0), "hp": 12, "max_hp": 12, "damage": 2, "alive": true, "spawned": false, "aggroed": false}
 ]
 
 var npcs: Array[Dictionary] = [
@@ -228,6 +228,29 @@ func _build_combat_target_sprites() -> void:
 		world_sort.add_child(actor)
 		target["sprite"] = actor
 		combat_targets[index] = target
+
+func _spawn_quest_wolf() -> void:
+	for index in range(combat_targets.size()):
+		var target: Dictionary = combat_targets[index]
+		if str(target["kind"]) != "hostile":
+			continue
+		if bool(target.get("spawned", false)):
+			return
+		target["grid"] = Vector2(19.0, 19.0)
+		target["spawned"] = true
+		target["aggroed"] = false
+		var actor := _create_canine_sprite(target["grid"])
+		world_sort.add_child(actor)
+		target["sprite"] = actor
+		combat_targets[index] = target
+		_update_combat_target_sprites()
+		queue_redraw()
+		return
+
+
+func _refresh_combat_target_sprites() -> void:
+	_update_combat_target_sprites()
+
 
 func _create_canine_sprite(grid_position: Vector2) -> AnimatedSprite2D:
 	var asset_root := "res://Admurin's Freebies/Enemy_Galore_I/Canines/"
@@ -504,9 +527,12 @@ func _check_hostility() -> void:
 		return
 	for index in range(combat_targets.size()):
 		var target: Dictionary = combat_targets[index]
-		if str(target["kind"]) != "hostile" or not bool(target["alive"]):
+		if str(target["kind"]) != "hostile" or not bool(target["alive"]) or not bool(target.get("spawned", true)):
 			continue
-		if player_grid.distance_to(target["grid"]) <= 4.5:
+		if not bool(target.get("aggroed", false)) and player_grid.distance_to(target["grid"]) <= 3.0:
+			target["aggroed"] = true
+			combat_targets[index] = target
+		if bool(target.get("aggroed", false)) and player_grid.distance_to(target["grid"]) <= 4.5:
 			_begin_combat_with_target(index)
 			return
 
