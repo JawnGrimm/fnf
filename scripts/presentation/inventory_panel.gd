@@ -57,10 +57,13 @@ func _equip_starter_item(item_id: String, slot_type: ItemBase.SlotType) -> void:
 	var equipment := equipment_panel as EquipmentModel
 	if equipment == null or equipment.get_item_at(slot_type) != null:
 		return
+	var item_to_equip: Item = null
 	for item in inventory.items.values():
 		if item != null and item.base.id == item_id:
-			equipment.equip_item(item)
-			return
+			item_to_equip = item
+			break
+	if item_to_equip != null:
+		equipment.equip_item(item_to_equip)
 
 
 func _has_item_in_pack_or_equipment(item_id: String) -> bool:
