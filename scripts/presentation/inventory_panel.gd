@@ -17,14 +17,23 @@ func _ready() -> void:
 	equipment_panel.visible = false
 
 func _seed_starter_inventory() -> void:
-	# Seed consumables/currency only for a new pack; add test gear to older prototype saves once.
+	# Preserve the prototype currency and healing supplies, but replace test gear
+	# with a small, rules-based frontier kit.
 	if inventory.items.is_empty():
 		inventory.create_item_by_id("gold_coin", 12)
 		inventory.create_item_by_id("healing_draught", 2)
-	for item_id in ["rusty_knife", "padded_vest", "wool_cap"]:
+	var starter_gear := {
+		"rusty_knife": 1,
+		"layered_furs_hide_coat": 1,
+		"native_rawhide_shield": 1,
+		"tinderbox": 1,
+		"medicine_bundle": 1,
+		"pemmican_ration": 2
+	}
+	for item_id in starter_gear:
 		if not _has_item_in_pack_or_equipment(item_id):
-			inventory.create_item_by_id(item_id, 1)
-	status_label.text = "A few essentials for the road."
+			inventory.create_item_by_id(item_id, int(starter_gear[item_id]))
+	status_label.text = "A knife, frontier protection, and essential survival supplies."
 
 func _has_item_in_pack_or_equipment(item_id: String) -> bool:
 	if inventory.get_item_count(item_id) > 0:
@@ -41,7 +50,17 @@ func _refresh_summary() -> void:
 	var actor := get_tree().current_scene
 	var health := int(actor.get("player_health")) if actor.get("player_health") != null else 0
 	var max_health := int(actor.get("player_max_health")) if actor.get("player_max_health") != null else 0
-	status_label.text = "%d gold  •  Health %d/%d" % [coins, health, max_health]
+	var carried_weight := inventory.get_total_weight()
+	var equipment: EquipmentModel = InventorySystem.get_equipment()
+	if equipment != null and equipment.has_method("get_total_weight"):
+		carried_weight += float(equipment.call("get_total_weight"))
+	var character_state := actor.get("player_character_state") as FNFCharacterState
+	var carry_limit := 6.0
+	if character_state != null:
+		carry_limit = float(character_state.effective_attribute("Strength") * 2)
+	if inventory.get_item_count("backpack") > 0:
+		carry_limit *= 2.0
+	status_label.text = "%d gold  •  Health %d/%d  •  Load %.2f/%.2f" % [coins, health, max_health, carried_weight, carry_limit]
 	details_label.text = "%d / %d slots used. Left-click to move gear into matching slots; right-click to return equipped gear. Shift-click splits stacks." % [inventory.items.size(), inventory.config.slots]
 
 func _on_inventory_changed(_item: Item, _slot_index: int) -> void:
