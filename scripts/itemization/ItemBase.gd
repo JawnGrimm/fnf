@@ -40,6 +40,7 @@ enum SlotType {
 @export var armor: int
 ## (weapons)
 @export var min_damage: int
+@export var gear_bonus: int = 0
 @export var max_damage: int
 @export var attack_speed: float
 ## (shields)
