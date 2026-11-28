@@ -634,7 +634,7 @@ func _start_player_melee_attack() -> void:
 		combat_message = "No enemy at Engaged range. Move closer first."
 		return
 	var equipment: EquipmentModel = InventorySystem.get_equipment()
-	var gear_bonus := equipment.get_weapon_bonus() if equipment != null and equipment.has_method("get_weapon_bonus") else 0
+	var gear_bonus := int(equipment.call("get_weapon_bonus")) if equipment != null and equipment.has_method("get_weapon_bonus") else 0
 	var wp_spent := willpower_option.get_item_id(willpower_option.selected) if willpower_option.item_count > 0 else 0
 	if wp_spent > player_character_state.willpower:
 		combat_message = "Not enough Willpower."
@@ -707,7 +707,7 @@ func _resolve_melee_result(target_id: String, result: Dictionary) -> void:
 		combat_message = "Your attack misses."
 		return
 	var equipment: EquipmentModel = InventorySystem.get_equipment()
-	var damage_range := equipment.get_weapon_damage_range() if equipment != null and equipment.has_method("get_weapon_damage_range") else Vector2i(1, 1)
+	var damage_range: Vector2i = equipment.call("get_weapon_damage_range") if equipment != null and equipment.has_method("get_weapon_damage_range") else Vector2i(1, 1)
 	var base_damage := damage_range.y
 	var damage := base_damage + maxi(0, successes - 1)
 	var target_entry := combat_encounter.get_combatant(target_id)
@@ -738,7 +738,7 @@ func _apply_combat_damage(target_id: String, incoming_damage: int, attack_succes
 			state.apply_health_damage(penetrating_damage, true)
 			var equipment: EquipmentModel = InventorySystem.get_equipment()
 			if equipment != null and equipment.has_method("degrade_armor"):
-				equipment.degrade_armor(_count_ones(armor_result.get("final_dice", {}).get("attribute", [])))
+				equipment.call("degrade_armor", _count_ones(armor_result.get("final_dice", {}).get("attribute", [])))
 		pending_damage_resolution = {
 			"target_id": target_id,
 			"condition_count": penetrating_damage,
@@ -805,7 +805,7 @@ func _on_push_dialog_confirmed() -> void:
 		gm_doom_points += int(applied.get("doom_points_generated", 0))
 		var equipment: EquipmentModel = InventorySystem.get_equipment()
 		if equipment != null and equipment.has_method("degrade_weapon_bonus"):
-			equipment.degrade_weapon_bonus(int(applied.get("gear_bonus_loss", 0)))
+			equipment.call("degrade_weapon_bonus", int(applied.get("gear_bonus_loss", 0)))
 		combat_message = "Push costs: %d Health/Resolve, %d trauma, %d WP gained. Doom +%d." % [
 			int(applied.get("track_damage", 0)),
 			int(applied.get("attribute_trauma", 0)),
@@ -907,7 +907,7 @@ func _resolve_pending_enemy_attack(try_block: bool) -> void:
 		if not combat_encounter.spend_action("player", FNFCombatEncounter.FAST, true):
 			combat_message = "No Fast Action remains to block."
 			return
-		var block_gear_bonus := equipment.get_weapon_bonus() if equipment != null and equipment.has_method("get_weapon_bonus") else 0
+		var block_gear_bonus := int(equipment.call("get_weapon_bonus")) if equipment != null and equipment.has_method("get_weapon_bonus") else 0
 		var block_result := combat_dice_pool.roll_skill(player_character_state, "Melee", {"gear_bonus": block_gear_bonus})
 		block_successes = int(block_result.get("successes", 0))
 	var attack_result := combat_dice_pool.roll_skill(attacker_state, "Melee")
@@ -917,7 +917,7 @@ func _resolve_pending_enemy_attack(try_block: bool) -> void:
 		var armor_rating := 0
 		var equipment: EquipmentModel = InventorySystem.get_equipment()
 		if equipment != null and equipment.has_method("get_total_armor"):
-			armor_rating = equipment.get_total_armor()
+			armor_rating = int(equipment.call("get_total_armor"))
 		var armor_result := combat_dice_pool.roll_pool(armor_rating, 0, 0, {"active": false})
 		_apply_combat_damage("player", incoming_damage, attack_successes, armor_result)
 		combat_message = "%s hits for %d damage after blocking." % [str(attacker_entry.get("name", "Enemy")), maxi(0, incoming_damage - int(armor_result.get("successes", 0)))]
