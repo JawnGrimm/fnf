@@ -45,7 +45,7 @@ The rulebook's push section specifies:
 - Origins: Colonist, Native, Maroon. Classes: Soldier, Spy, Leader, Healer, Scout.
 - The rulebook also defines six conditions: physical (Exhausted, Battered, Wounded) and mental (Angry, Scared, Disheartened).
 - Each physical condition imposes –1 on Strength/Agility skill rolls; each mental condition imposes –1 on Wits/Empathy skill rolls.
-- Four conditions of one type break a character; the rulebook also describes Health/Resolve reaching zero and any attribute reaching zero as break conditions under its different damage-system descriptions.
+- The approved digital model combines the break tracks: Health 0, Resolve 0, any attribute 0, or a fourth Condition of one type breaks the character.
 - Critical injuries are separate physical and mental tables; some have time limits, lethal effects, and healing times.
 
 ### Combat
