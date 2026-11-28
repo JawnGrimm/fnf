@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemBase" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://example/images/E_Wood04.png" id="1_icon"]
+[ext_resource type="Script" path="res://scripts/itemization/ItemBase.gd" id="2_item_base"]
+
+[resource]
+script = ExtResource("2_item_base")
+name = "Spear"
+description = "A long-reach weapon that can attack at Short range."
+icon = ExtResource("1_icon")
+stackable = false
+max_stacks = 1
+base_value = 3
+slot_type = 5
+min_damage = 2
+gear_bonus = 1
+max_damage = 2
+attack_speed = 1.0
+weight = 1
+grip = "1H"
+range_category = "Short"
+item_notes = "Long reach; can attack at Short range."
