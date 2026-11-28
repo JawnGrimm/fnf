@@ -1473,6 +1473,7 @@ func _try_interact_quest_site() -> bool:
 		tracks_quest.call("advance_to", 3)
 		combat_message = "You recover the missing supply crate. Return it to Mara Venn."
 		_refresh_quest_journal()
+		_refresh_combat_status()
 		return true
 	return false
 
