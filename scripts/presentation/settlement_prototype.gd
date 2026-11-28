@@ -63,7 +63,7 @@ var npcs: Array[Dictionary] = [
 		"character": "guard",
 		"facing": "W",
 		"dialogue": "res://data/dialogue/old_jory.dialogue",
-		"schedule": {"morning": Vector2(5.0, 11.0), "day": Vector2(6.0, 10.0), "evening": Vector2(5.0, 11.0), "night": Vector2(8.0, 8.0)}
+		"schedule": {"morning": Vector2(5.0, 11.0), "day": Vector2(6.0, 10.0), "evening": Vector2(5.0, 11.0), "night": Vector2(6.0, 8.0)}
 	},
 	{
 		"name": "Sister Ansel",
@@ -1292,6 +1292,14 @@ func _draw() -> void:
 			var crate_center := _iso_to_screen(Vector2(18.0, 15.0))
 			draw_rect(Rect2(crate_center + Vector2(-13, -23), Vector2(26, 22)), Color(0.48, 0.30, 0.15), true)
 			draw_line(crate_center + Vector2(0, -23), crate_center + Vector2(0, -1), Color(0.78, 0.61, 0.35), 2.0)
+	if QuestSystem.is_quest_active(tracks_quest):
+		for clue_id in hollowing_clues:
+			if bool(hollowing_clues[clue_id]):
+				continue
+			var clue_grid: Vector2 = _hollowing_clue_position(str(clue_id))
+			var clue_screen := _iso_to_screen(clue_grid) + Vector2(0, -18)
+			draw_circle(clue_screen, 7.0, Color(0.12, 0.10, 0.08, 0.85))
+			draw_circle(clue_screen, 3.5, Color(0.82, 0.68, 0.38, 0.95))
 	for drop in loot_drops:
 		var loot_center := _iso_to_screen(drop["grid"]) + Vector2(0, -5)
 		# Simple bright coin pouch marker; inventory uses the actual coin icon.
@@ -1410,6 +1418,8 @@ func _is_blocked(grid_position: Vector2) -> bool:
 
 func _update_interaction() -> void:
 	if Input.is_action_just_pressed("interact"):
+		if _try_interact_hollowing_clue():
+			return
 		if _try_interact_quest_site():
 			return
 		if _try_pick_up_nearby_loot():
@@ -1439,15 +1449,53 @@ func _try_interact_quest_site() -> bool:
 		return false
 	var stage := int(tracks_quest.get("stage"))
 	if stage == 0 and player_grid.distance_to(Vector2(17.0, 15.0)) <= 1.55:
+		hollowing_clues["cart"] = true
 		tracks_quest.call("advance_to", 1)
 		_spawn_quest_wolf()
-		combat_message = "You find torn harness straps and deep claw marks. Something large dragged the travelers off the road. A growl answers from the eastern tree line."
+		if _all_hollowing_clues_found():
+			combat_message = "The signs fit together: the well, the trees, and the cart. This was no ordinary animal. A shape moves between the trunks, watching you."
+		else:
+			combat_message = "You find torn harness straps and deep claw marks. Something large dragged the travelers off the road. A growl answers from the eastern tree line."
 		_refresh_quest_journal()
 		return true
 	if stage == 2 and player_grid.distance_to(Vector2(18.0, 15.0)) <= 1.55:
 		tracks_quest.call("advance_to", 3)
 		combat_message = "You recover the missing supply crate. Return it to Mara Venn."
 		_refresh_quest_journal()
+		return true
+	return false
+
+
+func _hollowing_clue_position(clue_id: String) -> Vector2:
+	match clue_id:
+		"well":
+			return Vector2(11.0, 6.0)
+		"pine":
+			return Vector2(18.0, 4.0)
+		"cart":
+			return Vector2(17.0, 15.0)
+	return Vector2.ZERO
+
+
+func _all_hollowing_clues_found() -> bool:
+	return bool(hollowing_clues["well"]) and bool(hollowing_clues["cart"]) and bool(hollowing_clues["pine"])
+
+
+func _try_interact_hollowing_clue() -> bool:
+	if not QuestSystem.is_quest_active(tracks_quest):
+		return false
+	for clue_id in ["well", "pine"]:
+		if bool(hollowing_clues[clue_id]):
+			continue
+		if player_grid.distance_to(_hollowing_clue_position(clue_id)) > 1.55:
+			continue
+		hollowing_clues[clue_id] = true
+		if clue_id == "well":
+			combat_message = "The well water is unnaturally cold. A thin grey film clings to the stones, and the bucket smells faintly of wet earth. Someone has been drawing water after the well was sealed."
+		else:
+			combat_message = "The pine's lower branches are bent inward. Beneath them, footprints circle the trunk but do not lead away. Whatever stood here did not arrive on two ordinary feet."
+		_refresh_quest_journal()
+		queue_redraw()
 		return true
 	return false
 
@@ -1482,12 +1530,22 @@ func turn_in_tracks_quest() -> void:
 func _refresh_quest_journal() -> void:
 	if not is_instance_valid(quest_journal_label):
 		return
+	var lines := PackedStringArray()
 	if QuestSystem.is_quest_active(tracks_quest):
-		quest_journal_label.text = "QUEST: The Tracks Beyond the Palisade\n" + str(tracks_quest.call("get_objective_text"))
+		lines.append("QUEST: The Tracks Beyond the Palisade")
+		lines.append(str(tracks_quest.call("get_objective_text")))
+		lines.append("THE HOLLOWING — Clues %d / 3" % [
+			int(hollowing_clues["well"]) + int(hollowing_clues["cart"]) + int(hollowing_clues["pine"])
+		])
+		for clue_id in ["well", "cart", "pine"]:
+			if bool(hollowing_clues[clue_id]):
+				var clue_title := {"well": "The cold well", "cart": "The abandoned cart", "pine": "The silent pine"}[clue_id]
+				lines.append("  • " + clue_title)
 	elif QuestSystem.is_quest_completed(tracks_quest):
-		quest_journal_label.text = "QUEST COMPLETE: The Tracks Beyond the Palisade"
+		lines.append("QUEST COMPLETE: The Tracks Beyond the Palisade")
 	else:
-		quest_journal_label.text = "QUEST: No active assignment"
+		lines.append("QUEST: No active assignment")
+	quest_journal_label.text = "\\n".join(lines)
 
 
 func _talk_to_nearest_npc() -> void:
