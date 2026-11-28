@@ -16,6 +16,11 @@ Sister Ansel: The soil is stubborn, but it still gives. A little patience, a lit
 	Sister Ansel: If you have strength to spare, use it where it will do the most good.
 	=> start
 
+- "I'll bring what I can spare."
+	$> improve_npc_relationship("Sister Ansel", 1)
+	Sister Ansel: Then you have understood more than many. A small kindness, freely given, can keep a whole place standing.
+	=> start
+
 - "I'll leave you to your work."
 	Sister Ansel: Go with care. May you find a dry place to rest and enough light to see the next step.
 	=> END
