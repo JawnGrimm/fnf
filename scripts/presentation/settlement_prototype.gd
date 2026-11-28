@@ -19,7 +19,6 @@ var player_grid := Vector2(10.0, 11.0)
 var active_dialogue_balloon: Node
 var player_character_state: FNFCharacterState
 var player_ability_system: AbilitySystemComponent
-var player_attack_cooldown := 0.0
 var combat_message := "F: Attack target • R: Reset dummy"
 var combat_encounter: FNFCombatEncounter
 var combat_dice_pool: FNFDicePool
@@ -40,8 +39,8 @@ var willpower_option: OptionButton
 var loot_drops: Array[Dictionary] = []
 var tracks_quest: Quest = preload("res://data/quests/tracks_beyond_palisade.tres")
 var combat_targets: Array[Dictionary] = [
-	{"name": "Training Dummy", "kind": "dummy", "grid": Vector2(12.0, 11.0), "hp": 20, "max_hp": 20, "damage": 0, "cooldown": 0.0, "alive": true},
-	{"name": "Frontier Wolf", "kind": "hostile", "grid": Vector2(15.0, 15.0), "hp": 12, "max_hp": 12, "damage": 2, "cooldown": 0.0, "alive": true}
+	{"name": "Training Dummy", "kind": "dummy", "grid": Vector2(12.0, 11.0), "hp": 20, "max_hp": 20, "damage": 0, "alive": true},
+	{"name": "Frontier Wolf", "kind": "hostile", "grid": Vector2(15.0, 15.0), "hp": 12, "max_hp": 12, "damage": 2, "alive": true}
 ]
 
 var npcs: Array[Dictionary] = [
@@ -180,19 +179,6 @@ func _setup_player_ability_system() -> void:
 	bridge.name = "FNFAbilityBridge"
 	bridge.configure(player_character_state, player_ability_system)
 	player_sprite.add_child(bridge)
-
-
-func _apply_gas_health_damage(amount: int) -> void:
-	if amount <= 0 or player_ability_system == null:
-		return
-	var damage_effect := GameplayEffect.new()
-	damage_effect.policy = GameplayEffect.DurationPolicy.INSTANT
-	var health_modifier := GameplayEffectModifier.new()
-	health_modifier.attribute_name = "health"
-	health_modifier.operation = GameplayEffectModifier.Operation.ADD
-	health_modifier.magnitude = -float(amount)
-	damage_effect.modifiers.append(health_modifier)
-	player_ability_system.apply_gameplay_effect(damage_effect)
 
 
 func _build_ground() -> void:
@@ -550,7 +536,8 @@ func _begin_combat_with_target(target_index: int) -> void:
 			"state": target["state"],
 			"grid": target["grid"],
 			"target_index": index,
-			"kind": str(target["kind"])
+			"kind": str(target["kind"]),
+			"damage": int(target.get("damage", 1))
 		})
 	if not combat_encounter.start_encounter(entries):
 		combat_message = "Could not begin encounter (initiative supports up to ten combatants)."
@@ -923,7 +910,7 @@ func _resolve_pending_enemy_attack(try_block: bool) -> void:
 	var attack_result := combat_dice_pool.roll_skill(attacker_state, "Melee")
 	var attack_successes := maxi(0, int(attack_result.get("successes", 0)) - block_successes)
 	if attack_successes > 0:
-		var incoming_damage := 2 + maxi(0, attack_successes - 1)
+		var incoming_damage := int(attacker_entry.get("damage", 2)) + maxi(0, attack_successes - 1)
 		var armor_rating := 0
 		var equipment: EquipmentModel = InventorySystem.get_equipment()
 		if equipment != null and equipment.has_method("get_total_armor"):
