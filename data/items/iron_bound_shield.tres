@@ -14,5 +14,6 @@ max_stacks = 1
 base_value = 3
 slot_type = 6
 block_chance = 2
+required_strength = 3
 weight = 2
 item_notes = "Requires Strength 3+ to wield."
