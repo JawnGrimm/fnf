@@ -45,6 +45,7 @@ enum SlotType {
 @export var attack_speed: float
 ## (shields)
 @export var block_chance: int
+@export var traits: Array[String] = []
 
 @export_group("Events")
 @export var on_use: ItemEvent
@@ -69,4 +70,6 @@ func _validate_property(property: Dictionary):
 	elif property.name in ["min_damage", "max_damage", "attack_speed"] and slot_type not in [SlotType.WEAPON]:
 		property.usage = PROPERTY_USAGE_NO_EDITOR
 	elif property.name == "block_chance" and slot_type != SlotType.SHIELD:
+		property.usage = PROPERTY_USAGE_NO_EDITOR
+	elif property.name == "traits" and slot_type not in [SlotType.HEAD, SlotType.CHEST, SlotType.LEGS, SlotType.FEET, SlotType.SHIELD]:
 		property.usage = PROPERTY_USAGE_NO_EDITOR
