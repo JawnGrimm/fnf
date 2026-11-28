@@ -6,6 +6,7 @@ var volume_slider: HSlider
 
 func _ready() -> void:
 	$Center/Stack/StartButton.pressed.connect(_on_start_pressed)
+	$Center/Stack/StartButton.text = "CONTINUE JOURNEY" if GameState.has_campaign_save() else "ENTER THE FRONTIER"
 	$Center/Stack/OptionsButton.pressed.connect(_toggle_options)
 	$Center/Stack/QuitButton.pressed.connect(_on_quit_pressed)
 	_build_options_panel()
