@@ -991,8 +991,9 @@ func _refresh_combat_status() -> void:
 			var tracker_text := "INITIATIVE\n"
 			for row in combat_encounter.get_order_snapshot():
 				var marker := "▶ " if bool(row["is_current"]) else "  "
-				var slow_state := "ready" if int(row["slow_spent"]) == 0 else "used"
-				tracker_text += "%s#%d %s — %d actions; Slow %s; Fast %d\n" % [
+				var slow_state := "ready" if bool(row["slow_available"]) else "used"
+				var fast_state := "ready" if bool(row["fast_available"]) else "spent"
+				tracker_text += "%s#%d %s — %d actions; Slow %s; Fast %s (%d used)\n" % [
 					marker,
 					int(row["initiative"]),
 					str(row["name"]),
