@@ -117,10 +117,13 @@ func spend_action(combatant_id: String, action_type: String, allow_out_of_turn: 
 
 
 func get_remaining_actions(combatant_id: String) -> Dictionary:
+	var actions_spent := 2
+	if combatants.has(combatant_id):
+		actions_spent = int(combatants[combatant_id].get("actions_spent", 2))
 	return {
 		"slow": can_spend_action(combatant_id, SLOW, true),
 		"fast": can_spend_action(combatant_id, FAST, true),
-		"total": maxi(0, 2 - int(combatants.get(combatant_id, {}).get("actions_spent", 2)))
+		"total": maxi(0, 2 - actions_spent)
 	}
 
 
