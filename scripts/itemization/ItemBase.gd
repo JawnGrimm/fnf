@@ -81,3 +81,5 @@ func _validate_property(property: Dictionary):
 		property.usage = PROPERTY_USAGE_NO_EDITOR
 	elif property.name == "traits" and slot_type not in [SlotType.HEAD, SlotType.CHEST, SlotType.LEGS, SlotType.FEET, SlotType.SHIELD]:
 		property.usage = PROPERTY_USAGE_NO_EDITOR
+	elif property.name in ["grip", "range_category"] and slot_type != SlotType.WEAPON:
+		property.usage = PROPERTY_USAGE_NO_EDITOR
