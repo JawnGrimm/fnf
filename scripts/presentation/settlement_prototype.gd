@@ -38,6 +38,10 @@ var combat_tracker_label: Label
 var combat_tracker_panel: PanelContainer
 var willpower_option: OptionButton
 var loot_drops: Array[Dictionary] = []
+var settlement_clock := 80.0
+const SETTLEMENT_DAY_LENGTH := 240.0
+var npc_relationships: Dictionary = {"Mara Venn": 0, "Old Jory": 0, "Sister Ansel": 0}
+var hollowing_clues: Dictionary = {"well": false, "cart": false, "pine": false}
 var tracks_quest: Quest = preload("res://data/quests/tracks_beyond_palisade.tres")
 var combat_targets: Array[Dictionary] = [
 	{"name": "Training Dummy", "kind": "dummy", "grid": Vector2(12.0, 11.0), "hp": 20, "max_hp": 20, "damage": 0, "alive": true},
@@ -50,21 +54,24 @@ var npcs: Array[Dictionary] = [
 		"grid": Vector2(10.0, 8.0),
 		"character": "innkeeper",
 		"facing": "S",
-		"dialogue": "res://data/dialogue/mara_venn.dialogue"
+		"dialogue": "res://data/dialogue/mara_venn.dialogue",
+		"schedule": {"morning": Vector2(10.0, 8.0), "day": Vector2(10.0, 8.0), "evening": Vector2(10.0, 8.0), "night": Vector2(9.0, 8.0)}
 	},
 	{
 		"name": "Old Jory",
 		"grid": Vector2(6.0, 10.0),
 		"character": "guard",
 		"facing": "W",
-		"dialogue": "res://data/dialogue/old_jory.dialogue"
+		"dialogue": "res://data/dialogue/old_jory.dialogue",
+		"schedule": {"morning": Vector2(5.0, 11.0), "day": Vector2(6.0, 10.0), "evening": Vector2(5.0, 11.0), "night": Vector2(8.0, 8.0)}
 	},
 	{
 		"name": "Sister Ansel",
 		"grid": Vector2(13.0, 12.0),
 		"character": "farmer",
 		"facing": "N",
-		"dialogue": "res://data/dialogue/sister_ansel.dialogue"
+		"dialogue": "res://data/dialogue/sister_ansel.dialogue",
+		"schedule": {"morning": Vector2(14.0, 12.0), "day": Vector2(14.0, 12.0), "evening": Vector2(12.0, 12.0), "night": Vector2(10.0, 8.0)}
 	}
 ]
 
@@ -345,22 +352,113 @@ func _build_npc_sprites() -> void:
 		var frames := SpriteFrames.new()
 		frames.remove_animation("default")
 		for direction in ["s", "sw", "w", "nw", "n", "ne", "e", "se"]:
-			var animation_name: String = "idle_" + direction.to_upper()
-			frames.add_animation(animation_name)
-			frames.set_animation_speed(animation_name, 6.0)
-			frames.set_animation_loop(animation_name, true)
+			var direction_key := direction.to_upper()
+			var idle_name := "idle_" + direction_key
+			var walk_name := "walk_" + direction_key
+			frames.add_animation(idle_name)
+			frames.set_animation_speed(idle_name, 6.0)
+			frames.set_animation_loop(idle_name, true)
+			frames.add_animation(walk_name)
+			frames.set_animation_speed(walk_name, 9.0)
+			frames.set_animation_loop(walk_name, true)
 			for frame_index in range(1, 5):
-				var frame_path := "%s/%s/idle/%s_idle_%s_%02d.png" % [
+				var idle_path := "%s/%s/idle/%s_idle_%s_%02d.png" % [
 					asset_root, character, character, direction, frame_index
 				]
-				var texture := load(frame_path) as Texture2D
-				if texture != null:
-					frames.add_frame(animation_name, texture)
+				var idle_texture := load(idle_path) as Texture2D
+				if idle_texture != null:
+					frames.add_frame(idle_name, idle_texture)
+			for frame_index in range(1, 9):
+				var walk_path := "%s/%s/walk/%s_walk_%s_%02d.png" % [
+					asset_root, character, character, direction, frame_index
+				]
+				var walk_texture := load(walk_path) as Texture2D
+				if walk_texture != null:
+					frames.add_frame(walk_name, walk_texture)
 		sprite.sprite_frames = frames
 		sprite.position = _iso_to_screen(npc["grid"])
 		sprite.play("idle_" + str(npc["facing"]))
 		world_sort.add_child(sprite)
 		npc["sprite"] = sprite
+		npc["routine_target"] = npc["grid"]
+		npc["is_walking"] = false
+
+
+func _settlement_phase() -> String:
+	var phase_time := fposmod(settlement_clock, SETTLEMENT_DAY_LENGTH)
+	if phase_time < 60.0:
+		return "morning"
+	if phase_time < 150.0:
+		return "day"
+	if phase_time < 210.0:
+		return "evening"
+	return "night"
+
+
+func _update_npc_schedules(delta: float) -> void:
+	settlement_clock = fposmod(settlement_clock + delta, SETTLEMENT_DAY_LENGTH)
+	var phase := _settlement_phase()
+	for index in range(npcs.size()):
+		var npc: Dictionary = npcs[index]
+		var schedule: Dictionary = npc.get("schedule", {})
+		var destination: Vector2 = schedule.get(phase, npc["grid"])
+		npc["routine_target"] = destination
+		var current: Vector2 = npc["grid"]
+		var offset: Vector2 = destination - current
+		var walking := offset.length() > 0.055
+		if walking:
+			var step := offset.normalized() * minf(offset.length(), 0.72 * delta)
+			var candidate := current + step
+			if _npc_can_move_to(candidate, index):
+				npc["grid"] = candidate
+				npc["is_walking"] = true
+				var screen_direction := Vector2(step.x - step.y, step.x + step.y)
+				npc["facing"] = _direction_from_input(screen_direction)
+				var sprite := npc.get("sprite") as AnimatedSprite2D
+				if sprite != null:
+					var walk_animation := "walk_" + str(npc["facing"])
+					if sprite.sprite_frames.has_animation(walk_animation) and sprite.sprite_frames.get_frame_count(walk_animation) > 0:
+						if sprite.animation != StringName(walk_animation):
+							sprite.play(walk_animation)
+			else:
+				npc["is_walking"] = false
+		else:
+			npc["is_walking"] = false
+		var actor := npc.get("sprite") as AnimatedSprite2D
+		if actor != null:
+			actor.position = _iso_to_screen(npc["grid"])
+		npcs[index] = npc
+
+
+func _npc_can_move_to(candidate: Vector2, npc_index: int) -> bool:
+	if candidate.x < MAP_MIN or candidate.x > MAP_MAX or candidate.y < MAP_MIN or candidate.y > MAP_MAX:
+		return false
+	if Rect2(Vector2(7.05, 5.9), Vector2(2.9, 2.0)).has_point(candidate):
+		return false
+	if Rect2(Vector2(14.05, 4.9), Vector2(2.9, 2.0)).has_point(candidate):
+		return false
+	var obstacles: Array[Dictionary] = [
+		{"grid": Vector2(5.0, 10.0), "radius": 0.48},
+		{"grid": Vector2(8.0, 10.0), "radius": 0.42},
+		{"grid": Vector2(4.0, 12.0), "radius": 0.32},
+		{"grid": Vector2(11.0, 9.0), "radius": 0.34},
+		{"grid": Vector2(16.0, 10.0), "radius": 0.34},
+		{"grid": Vector2(11.0, 6.0), "radius": 0.55},
+		{"grid": Vector2(18.0, 4.0), "radius": 0.62}
+	]
+	for obstacle in obstacles:
+		if candidate.distance_to(obstacle["grid"]) < float(obstacle["radius"]):
+			return false
+	if Rect2(Vector2(16.45, 11.55), Vector2(1.1, 0.9)).has_point(candidate):
+		return false
+	if candidate.distance_to(player_grid) < 0.58:
+		return false
+	for other_index in range(npcs.size()):
+		if other_index == npc_index:
+			continue
+		if candidate.distance_to(npcs[other_index]["grid"]) < 0.48:
+			return false
+	return true
 
 func _add_key_binding(action_name: StringName, key: Key) -> void:
 	if not InputMap.has_action(action_name):
@@ -399,6 +497,8 @@ func _process(delta: float) -> void:
 				if Input.is_action_just_pressed("reset_dummy"):
 					_reset_training_dummy()
 				_check_hostility()
+	if not _is_combat_active() and not is_instance_valid(active_dialogue_balloon) and not menu_open:
+		_update_npc_schedules(delta)
 	_update_npc_facing()
 	_update_combat_target_sprites()
 	var target := _iso_to_screen(player_grid)
@@ -1421,9 +1521,11 @@ func _iso_to_screen(grid_position: Vector2) -> Vector2:
 func _update_npc_facing() -> void:
 	for npc in npcs:
 		var sprite := npc.get("sprite") as AnimatedSprite2D
-		if sprite == null:
+		if sprite == null or bool(npc.get("is_walking", false)):
 			continue
 		var grid_delta: Vector2 = player_grid - npc["grid"]
+		if grid_delta.length() > 2.2:
+			continue
 		if grid_delta.length_squared() < 0.0001:
 			continue
 		var screen_delta := Vector2(
@@ -1431,6 +1533,7 @@ func _update_npc_facing() -> void:
 			grid_delta.x + grid_delta.y
 		)
 		var direction := _direction_from_input(screen_delta)
+		npc["facing"] = direction
 		var animation_name: String = "idle_" + direction
 		if sprite.animation != StringName(animation_name):
 			sprite.play(animation_name)
