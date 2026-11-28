@@ -358,7 +358,7 @@ func _build_npc_sprites() -> void:
 		var frames := SpriteFrames.new()
 		frames.remove_animation("default")
 		for direction in ["s", "sw", "w", "nw", "n", "ne", "e", "se"]:
-			var direction_key := direction.to_upper()
+			var direction_key: String = str(direction).to_upper()
 			var idle_name := "idle_" + direction_key
 			var walk_name := "walk_" + direction_key
 			frames.add_animation(idle_name)
