@@ -133,9 +133,15 @@ func _ready() -> void:
 	dialogue_label.visible = false
 	_refresh_combat_status()
 	QuestSystem.mark_quest_as_available(tracks_quest)
+	_restore_campaign_state()
 	_refresh_quest_journal()
 	_build_menu_ui()
 	queue_redraw()
+
+
+func _exit_tree() -> void:
+	if player_character_state != null and not _is_combat_active():
+		_save_campaign(false)
 
 
 func _setup_world_sorting() -> void:
@@ -1698,6 +1704,7 @@ func _build_menu_ui() -> void:
 	pause_page.add_child(pause_title)
 
 	_add_menu_button(pause_page, "Resume", _close_pause_menu)
+	_add_menu_button(pause_page, "Save Game", _save_campaign_from_menu)
 	_add_menu_button(pause_page, "Character Sheet", _show_character_sheet)
 	_add_menu_button(pause_page, "Inventory & Equipment", _open_inventory_from_menu)
 	_add_menu_button(pause_page, "Return to Main Menu", _return_to_main_menu)
@@ -1825,8 +1832,158 @@ func _open_inventory_from_menu() -> void:
 	_close_pause_menu()
 	inventory_panel.call("toggle_panel")
 
+func _save_campaign_from_menu() -> void:
+	_save_campaign(true)
+
+
+func _save_campaign(show_feedback: bool = true) -> bool:
+	if player_character_state == null:
+		return false
+	if _is_combat_active():
+		if show_feedback:
+			combat_message = "Finish the current combat before saving."
+			_refresh_combat_status()
+		return false
+
+	var saved_targets: Array[Dictionary] = []
+	for target in combat_targets:
+		var target_data: Dictionary = {}
+		for key in target:
+			if key == "sprite":
+				continue
+			if key == "state" and target[key] is FNFCharacterState:
+				target_data[key] = (target[key] as FNFCharacterState).duplicate(true)
+			else:
+				target_data[key] = target[key]
+		saved_targets.append(target_data)
+
+	var saved_npcs: Array[Dictionary] = []
+	for npc in npcs:
+		saved_npcs.append({
+			"name": str(npc["name"]),
+			"grid": npc["grid"],
+			"facing": str(npc["facing"])
+		})
+
+	var campaign_data := {
+		"schema_version": 1,
+		"player_grid": player_grid,
+		"player_character_state": player_character_state.duplicate(true),
+		"settlement_clock": settlement_clock,
+		"npc_relationships": npc_relationships.duplicate(true),
+		"npc_relationship_events": npc_relationship_events.duplicate(true),
+		"hollowing_clues": hollowing_clues.duplicate(true),
+		"npcs": saved_npcs,
+		"combat_targets": saved_targets,
+		"loot_drops": loot_drops.duplicate(true),
+		"gm_doom_points": gm_doom_points,
+		"quest_pools": QuestSystem.pool_state_as_dict(),
+		"quest_data": QuestSystem.serialize_quests()
+	}
+	GameState.save_campaign(campaign_data)
+
+	# Let the installed inventory addon write its own established save files.
+	var player_inventory := InventorySystem.get_player_inventory() as InventoryModel
+	if is_instance_valid(player_inventory):
+		player_inventory.call("_save")
+	var equipment := InventorySystem.get_equipment() as EquipmentModel
+	if is_instance_valid(equipment):
+		equipment.call("_save")
+
+	if show_feedback:
+		combat_message = "Campaign saved."
+		_refresh_combat_status()
+	return true
+
+
+func _restore_campaign_state() -> void:
+	if not GameState.has_campaign_save():
+		return
+	var campaign_data := GameState.load_campaign()
+	if int(campaign_data.get("schema_version", 0)) != 1:
+		push_warning("F&F campaign save has an unsupported version; starting a fresh settlement state.")
+		return
+
+	var saved_character := campaign_data.get("player_character_state") as FNFCharacterState
+	if saved_character != null:
+		if player_character_state.state_changed.is_connected(_refresh_combat_status):
+			player_character_state.state_changed.disconnect(_refresh_combat_status)
+		if player_character_state.critical_injury_required.is_connected(_on_player_critical_injury_required):
+			player_character_state.critical_injury_required.disconnect(_on_player_critical_injury_required)
+		player_character_state = saved_character.duplicate(true)
+		player_character_state.state_changed.connect(_refresh_combat_status)
+		player_character_state.critical_injury_required.connect(_on_player_critical_injury_required)
+		var bridge := player_sprite.get_node_or_null("FNFAbilityBridge") as FNFAbilityBridge
+		if bridge != null:
+			bridge.configure(player_character_state, player_ability_system)
+
+	var saved_grid: Variant = campaign_data.get("player_grid", player_grid)
+	if saved_grid is Vector2:
+		player_grid = saved_grid
+	settlement_clock = float(campaign_data.get("settlement_clock", settlement_clock))
+	npc_relationships = campaign_data.get("npc_relationships", npc_relationships).duplicate(true)
+	npc_relationship_events = campaign_data.get("npc_relationship_events", npc_relationship_events).duplicate(true)
+	hollowing_clues = campaign_data.get("hollowing_clues", hollowing_clues).duplicate(true)
+	loot_drops = campaign_data.get("loot_drops", loot_drops).duplicate(true)
+	gm_doom_points = int(campaign_data.get("gm_doom_points", gm_doom_points))
+
+	var saved_npcs: Array = campaign_data.get("npcs", [])
+	for saved_npc in saved_npcs:
+		for index in range(npcs.size()):
+			var npc: Dictionary = npcs[index]
+			if str(npc["name"]) != str(saved_npc.get("name", "")):
+				continue
+			var saved_npc_grid: Variant = saved_npc.get("grid", npc["grid"])
+			if saved_npc_grid is Vector2:
+				npc["grid"] = saved_npc_grid
+				npc["routine_target"] = saved_npc_grid
+			npc["facing"] = str(saved_npc.get("facing", npc["facing"]))
+			var npc_sprite := npc.get("sprite") as AnimatedSprite2D
+			if is_instance_valid(npc_sprite):
+				npc_sprite.position = _iso_to_screen(npc["grid"])
+				npc_sprite.play("idle_" + str(npc["facing"]))
+			npcs[index] = npc
+			break
+
+	var saved_targets: Array = campaign_data.get("combat_targets", [])
+	for index in range(mini(combat_targets.size(), saved_targets.size())):
+		var target: Dictionary = combat_targets[index]
+		var saved_target: Dictionary = saved_targets[index]
+		var existing_sprite: AnimatedSprite2D = target.get("sprite") as AnimatedSprite2D
+		for key in saved_target:
+			if key == "state" and saved_target[key] is FNFCharacterState:
+				target[key] = (saved_target[key] as FNFCharacterState).duplicate(true)
+			else:
+				target[key] = saved_target[key]
+		if is_instance_valid(existing_sprite):
+			target["sprite"] = existing_sprite
+		elif str(target.get("kind", "")) == "hostile" and bool(target.get("spawned", false)) and bool(target.get("alive", false)):
+			var restored_actor := _create_canine_sprite(target["grid"])
+			world_sort.add_child(restored_actor)
+			target["sprite"] = restored_actor
+		combat_targets[index] = target
+
+	if campaign_data.has("quest_pools"):
+		QuestSystem.reset_pool()
+		var saved_quests: Array[Quest] = [tracks_quest]
+		QuestSystem.restore_pool_state_from_dict(campaign_data.get("quest_pools", {}), saved_quests)
+		QuestSystem.deserialize_quests(campaign_data.get("quest_data", {}))
+
+	player_sprite.position = _iso_to_screen(player_grid)
+	camera.position = player_sprite.position
+	_refresh_combat_status()
+	_refresh_quest_journal()
+	_update_combat_target_sprites()
+	queue_redraw()
+
+
 func _return_to_main_menu() -> void:
+	if not _save_campaign(true):
+		return
 	get_tree().change_scene_to_file("res://scenes/main.tscn")
 
+
 func _quit_game() -> void:
+	if not _save_campaign(true):
+		return
 	get_tree().quit()
