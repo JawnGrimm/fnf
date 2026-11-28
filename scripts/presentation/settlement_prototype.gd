@@ -666,7 +666,9 @@ func _move_player_in_combat() -> void:
 
 	if not engaged_enemy.is_empty():
 		var retreat_result := combat_dice_pool.roll_skill(player_character_state, "Mobility")
-		var retreat_step := Vector2(signf(player_grid.x - combat_encounter.get_combatant(engaged_enemy).get("grid", player_grid).x), signf(player_grid.y - combat_encounter.get_combatant(engaged_enemy).get("grid", player_grid).y))
+		var engaged_entry := combat_encounter.get_combatant(engaged_enemy)
+		var engaged_grid: Vector2 = engaged_entry.get("grid", player_grid)
+		var retreat_step := Vector2(signf(player_grid.x - engaged_grid.x), signf(player_grid.y - engaged_grid.y))
 		if retreat_step == Vector2.ZERO:
 			retreat_step = step
 		var retreat_grid := (player_grid + retreat_step).round()
@@ -931,7 +933,6 @@ func _perform_enemy_turn(combatant_id: String) -> void:
 		return
 	var enemy_grid: Vector2 = entry.get("grid", Vector2.ZERO)
 	for _action_index in range(2):
-		var distance := enemy_grid.distance_to(player_grid)
 		if _is_engaged_grid_distance(enemy_grid, player_grid):
 			if combat_encounter.can_spend_action(combatant_id, FNFCombatEncounter.SLOW):
 				combat_encounter.spend_action(combatant_id, FNFCombatEncounter.SLOW)
@@ -974,7 +975,8 @@ func _is_combatant_cell_occupied(grid_position: Vector2, ignored_combatant_id: S
 		var state := entry.get("state") as FNFCharacterState
 		if not bool(entry.get("alive", true)) or (state != null and state.is_broken):
 			continue
-		if grid_position == (entry.get("grid", grid_position) as Vector2):
+		var occupied_grid: Vector2 = entry.get("grid", grid_position)
+		if grid_position == occupied_grid:
 			return true
 	return false
 
