@@ -23,7 +23,7 @@ The target is a text-rich, party-based, isometric pixel-art RPG: substantial exp
 - Engine policy: Godot 4.x; current development baseline Godot 4.7 / GDScript
 - Presentation: pixel-art isometric
 - Experience: classic text-heavy party CRPG
-- Initial milestone: one small frontier settlement, interactive NPC dialogue, party/character inspection, inventory, one tactical encounter, a short wilderness leg, and save/load.
+- Initial milestone: one small frontier settlement, interactive NPC dialogue, party/character inspection, inventory, a tactical encounter with real-time exploration and turn-based combat, a short wilderness leg, and save/load.
 
 ## Documentation
 
@@ -34,6 +34,7 @@ The target is a text-rich, party-based, isometric pixel-art RPG: substantial exp
 - [Addon evaluation register](docs/ADDON_EVALUATION.md)
 - [Rulebook implementation map](docs/RULEBOOK_IMPLEMENTATION_MAP.md)
 - [Damage, Conditions, and Recovery Ruling](docs/DAMAGE_AND_RECOVERY_RULING.md)
+- [Tactical Combat Implementation](docs/COMBAT_IMPLEMENTATION.md)
 
 ## Repository status
 
