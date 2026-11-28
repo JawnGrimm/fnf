@@ -32,7 +32,7 @@ func _on_slot_clicked(slot: EquipmentSlot, button: MouseButton) -> void:
 		if equipment_item:
 			if InventorySystem.is_holding_item(): ## Swap
 				var held_item = InventorySystem.get_held_item()
-				if held_item.base.slot_type != slot_type:
+				if held_item.base.slot_type != slot_type or not _can_equip_with_current_loadout(held_item, slot_type):
 					return
 				
 				if stack_items(held_item, equipment_item.item):
