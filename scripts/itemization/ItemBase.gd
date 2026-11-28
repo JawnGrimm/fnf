@@ -21,6 +21,7 @@ enum SlotType {
 
 @export_group("Basic Info")
 @export var name: String
+@export var item_id: String = "" ## Stable ID used by inventories and saves.
 @export var description: String
 @export var icon: Texture2D
 
@@ -60,12 +61,9 @@ enum SlotType {
 @export var on_equip: ItemEvent
 @export var on_unequip: ItemEvent
 
-var id: String: get = _get_id
-
-func _get_id() -> String:
-	if id.is_empty():
-		id = name.to_snake_case()
-	return id
+var id: String:
+	get:
+		return item_id if not item_id.is_empty() else name.to_snake_case()
 
 func is_valid() -> bool:
 	return not name.is_empty() and icon != null
