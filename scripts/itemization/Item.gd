@@ -30,6 +30,18 @@ func _init(base_item: ItemBase, qty: int = 1):
 	current_gear_bonus = maxi(0, base_item.gear_bonus)
 	_calculate_worth()
 
+func get_gear_bonus() -> int:
+	return maxi(0, current_gear_bonus)
+
+
+func degrade_gear_bonus(amount: int) -> int:
+	var lost := mini(current_gear_bonus, maxi(0, amount))
+	if lost > 0:
+		current_gear_bonus -= lost
+		changed.emit(self)
+	return lost
+
+
 func set_quantity(new_quantity: int):
 	quantity = new_quantity
 	_calculate_worth()
