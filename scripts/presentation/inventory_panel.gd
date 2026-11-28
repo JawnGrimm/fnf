@@ -44,8 +44,24 @@ func _seed_starter_inventory() -> void:
 	for item_id in starter_gear:
 		if not _has_item_in_pack_or_equipment(item_id):
 			inventory.create_item_by_id(item_id, int(starter_gear[item_id]))
-	status_label.text = "A knife, frontier protection, and essential survival supplies."
+	if equipment != null:
+		_equip_starter_item("knife_dagger", ItemBase.SlotType.WEAPON)
+		_equip_starter_item("layered_furs_hide_coat", ItemBase.SlotType.CHEST)
+		_equip_starter_item("native_rawhide_shield", ItemBase.SlotType.SHIELD)
+	status_label.text = "Knife, furs, shield, and essential survival supplies."
 	_refresh_summary()
+
+func _equip_starter_item(item_id: String, slot_type: ItemBase.SlotType) -> void:
+	if equipment_panel == null:
+		return
+	var equipment := equipment_panel as EquipmentModel
+	if equipment == null or equipment.get_item_at(slot_type) != null:
+		return
+	for item in inventory.items.values():
+		if item != null and item.base.id == item_id:
+			equipment.equip_item(item)
+			return
+
 
 func _has_item_in_pack_or_equipment(item_id: String) -> bool:
 	if inventory.get_item_count(item_id) > 0:
