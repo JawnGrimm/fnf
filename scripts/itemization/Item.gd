@@ -20,6 +20,8 @@ var id: String:
 		return base.id
 var quantity: int = 1
 var current_gear_bonus: int = 0
+var current_armor: int = 0
+var is_broken: bool = false
 
 var affixes: Array[AffixInstance] = [] ## Array instead of Dictionary to preserve order
 var _affix_id_to_index: Dictionary[String, int] = {} ## Maps affix IDs to their index in the affixes array for quick lookup
@@ -28,6 +30,7 @@ func _init(base_item: ItemBase, qty: int = 1):
 	base = base_item
 	quantity = qty
 	current_gear_bonus = maxi(0, base_item.gear_bonus)
+	current_armor = maxi(0, base_item.armor)
 	_calculate_worth()
 
 func get_gear_bonus() -> int:
@@ -38,6 +41,22 @@ func degrade_gear_bonus(amount: int) -> int:
 	var lost := mini(current_gear_bonus, maxi(0, amount))
 	if lost > 0:
 		current_gear_bonus -= lost
+		if base.gear_bonus > 0 and current_gear_bonus == 0:
+			is_broken = true
+		changed.emit(self)
+	return lost
+
+
+func get_armor_rating() -> int:
+	return 0 if is_broken else maxi(0, current_armor)
+
+
+func degrade_armor(amount: int) -> int:
+	var lost := mini(current_armor, maxi(0, amount))
+	if lost > 0:
+		current_armor -= lost
+		if base.armor > 0 and current_armor == 0:
+			is_broken = true
 		changed.emit(self)
 	return lost
 
@@ -115,7 +134,9 @@ func serialize() -> Dictionary:
 	var item_data: Dictionary = {
 		"base_id": base.id,
 		"quantity": quantity,
-		"current_gear_bonus": current_gear_bonus
+		"current_gear_bonus": current_gear_bonus,
+		"current_armor": current_armor,
+		"is_broken": is_broken
 	}
 
 	var affixes_data: Array = []
@@ -129,6 +150,10 @@ func serialize() -> Dictionary:
 func deserialize(data: Dictionary) -> void:
 	if data.has("current_gear_bonus"):
 		current_gear_bonus = maxi(0, int(data["current_gear_bonus"]))
+	if data.has("current_armor"):
+		current_armor = maxi(0, int(data["current_armor"]))
+	if data.has("is_broken"):
+		is_broken = bool(data["is_broken"])
 	if data.has("affixes"):
 		for affix_data in data["affixes"]:
 			var affix_instance = AffixInstance.new(affix_data["id"], affix_data["values"])
@@ -137,6 +162,8 @@ func deserialize(data: Dictionary) -> void:
 func clone(amount: int) -> Item:
 	var new_item = Item.new(base, amount)
 	new_item.current_gear_bonus = current_gear_bonus
+	new_item.current_armor = current_armor
+	new_item.is_broken = is_broken
 	new_item.parent_inventory = parent_inventory
 	new_item.slot_id = slot_id
 	new_item.vendor_item = vendor_item
