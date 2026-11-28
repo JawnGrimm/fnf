@@ -509,8 +509,9 @@ func _build_combat_dialogs() -> void:
 func _on_combat_turn_started(combatant_id: String) -> void:
 	if combatant_id == "player":
 		combat_message = "Your turn — one Slow + one Fast, or two Fast actions."
-		if player_ability_system != null:
-			player_ability_system.advance_turn()
+		# FNFCharacterState is authoritative for Conditions and recovery.
+		# Do not tick GodotGAS turn-based effects here until a specific F&F
+		# effect is deliberately wired into the combat rules.
 	else:
 		var entry := combat_encounter.get_combatant(combatant_id)
 		combat_message = "%s is acting." % str(entry.get("name", "Enemy"))
@@ -879,12 +880,16 @@ func _complete_player_damage_conditions(condition_name: String) -> void:
 	var count := int(pending_damage_resolution.get("condition_count", 0))
 	for _point in range(count):
 		player_character_state.add_condition("physical", condition_name, true)
+		# A fourth physical Condition breaks the character. Do not keep
+		# stacking consequences or allow another initiative turn afterward.
+		if player_character_state.is_broken:
+			break
 	var critical_required := bool(pending_damage_resolution.get("critical_required", false))
 	if player_character_state.health_current <= 0 or player_character_state.get_active_condition_count("physical") > 3 or critical_required:
 		player_character_state.critical_injury_required.emit("physical")
 	pending_damage_resolution.clear()
 	if _is_combat_active():
-		combat_encounter.set_alive("player", true)
+		combat_encounter.set_alive("player", not player_character_state.is_broken)
 		if _is_combat_active() and combat_encounter.get_current_combatant_id() != "player":
 			combat_encounter.finish_turn()
 		else:
@@ -912,7 +917,7 @@ func _on_push_dialog_confirmed() -> void:
 	pending_push_result.clear()
 	pending_push_actor_id = ""
 	if _is_combat_active():
-		combat_encounter.set_alive("player", true)
+		combat_encounter.set_alive("player", not player_character_state.is_broken)
 	_finish_player_turn_if_spent()
 	_refresh_combat_status()
 
