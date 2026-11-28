@@ -64,6 +64,8 @@ func is_valid() -> bool:
 func _validate_property(property: Dictionary):
 	if property.name == "armor" and slot_type not in [SlotType.HEAD, SlotType.CHEST, SlotType.LEGS, SlotType.FEET, SlotType.SHIELD]:
 		property.usage = PROPERTY_USAGE_NO_EDITOR
+	elif property.name == "gear_bonus" and slot_type != SlotType.WEAPON:
+		property.usage = PROPERTY_USAGE_NO_EDITOR
 	elif property.name in ["min_damage", "max_damage", "attack_speed"] and slot_type not in [SlotType.WEAPON]:
 		property.usage = PROPERTY_USAGE_NO_EDITOR
 	elif property.name == "block_chance" and slot_type != SlotType.SHIELD:
