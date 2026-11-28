@@ -35,6 +35,7 @@ var push_resilient_checkbox: CheckBox
 var damage_condition_dialog: AcceptDialog
 var damage_condition_option: OptionButton
 var combat_tracker_label: Label
+var combat_tracker_panel: PanelContainer
 var willpower_option: OptionButton
 var loot_drops: Array[Dictionary] = []
 var tracks_quest: Quest = preload("res://data/quests/tracks_beyond_palisade.tres")
@@ -442,18 +443,32 @@ func _on_player_critical_injury_required(category: String) -> void:
 
 
 func _build_combat_dialogs() -> void:
+	combat_tracker_panel = PanelContainer.new()
+	combat_tracker_panel.name = "CombatTrackerPanel"
+	combat_tracker_panel.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	combat_tracker_panel.offset_left = -410.0
+	combat_tracker_panel.offset_right = -18.0
+	combat_tracker_panel.offset_top = 72.0
+	combat_tracker_panel.offset_bottom = 275.0
+	var tracker_style := StyleBoxFlat.new()
+	tracker_style.bg_color = Color(0.035, 0.045, 0.055, 0.94)
+	tracker_style.border_color = Color(0.72, 0.57, 0.31, 0.95)
+	tracker_style.set_border_width_all(2)
+	tracker_style.set_corner_radius_all(7)
+	tracker_style.content_margin_left = 12.0
+	tracker_style.content_margin_right = 12.0
+	tracker_style.content_margin_top = 9.0
+	tracker_style.content_margin_bottom = 9.0
+	combat_tracker_panel.add_theme_stylebox_override("panel", tracker_style)
+	combat_tracker_panel.visible = false
+	$HUD.add_child(combat_tracker_panel)
+
 	combat_tracker_label = Label.new()
 	combat_tracker_label.name = "CombatTracker"
-	combat_tracker_label.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
-	combat_tracker_label.offset_left = -370.0
-	combat_tracker_label.offset_right = -20.0
-	combat_tracker_label.offset_top = 82.0
-	combat_tracker_label.offset_bottom = 245.0
 	combat_tracker_label.autowrap_mode = TextServer.AUTOWRAP_WORD
-	combat_tracker_label.add_theme_color_override("font_color", Color(0.91, 0.84, 0.65, 1))
-	combat_tracker_label.add_theme_font_size_override("font_size", 14)
-	combat_tracker_label.visible = false
-	$HUD.add_child(combat_tracker_label)
+	combat_tracker_label.add_theme_color_override("font_color", Color(0.98, 0.91, 0.76, 1))
+	combat_tracker_label.add_theme_font_size_override("font_size", 15)
+	combat_tracker_panel.add_child(combat_tracker_label)
 
 	willpower_option = OptionButton.new()
 	willpower_option.name = "CombatWillpowerSpend"
@@ -513,8 +528,8 @@ func _on_combat_encounter_ended(reason: String) -> void:
 	if is_instance_valid(damage_condition_dialog):
 		damage_condition_dialog.hide()
 	combat_message = reason
-	if is_instance_valid(combat_tracker_label):
-		combat_tracker_label.visible = false
+	if is_instance_valid(combat_tracker_panel):
+		combat_tracker_panel.visible = false
 	if is_instance_valid(willpower_option):
 		willpower_option.visible = false
 	hint_label.text = "WASD / ARROWS Move   E Talk / Loot   T Trade   I Inventory   F Engage   R Reset dummy   ESC Pause"
@@ -577,7 +592,7 @@ func _begin_combat_with_target(target_index: int) -> void:
 		combat_message = "Could not begin encounter (initiative supports up to ten combatants)."
 		_refresh_combat_status()
 		return
-	combat_tracker_label.visible = true
+	combat_tracker_panel.visible = true
 	willpower_option.visible = true
 	_refresh_combat_status()
 	hint_label.text = "Combat: WASD Move   F Attack   B Block   P Push   ENTER Keep / End Turn   SPACE End Turn"
@@ -644,17 +659,58 @@ func _move_player_in_combat() -> void:
 	var step := Vector2(signf(grid_direction.x), signf(grid_direction.y))
 	if step == Vector2.ZERO:
 		return
+
+	var engaged_enemy := _find_engaged_enemy()
 	if not combat_encounter.spend_action("player", FNFCombatEncounter.FAST):
 		return
-	var next_grid := (player_grid + step).round()
-	if not _is_blocked(next_grid) and not _is_combatant_cell_occupied(next_grid, "player"):
-		player_grid = next_grid
-		combat_encounter.set_position("player", player_grid)
-		player_sprite.position = _iso_to_screen(player_grid)
-		combat_message = "Moved one zone."
+
+	if not engaged_enemy.is_empty():
+		var retreat_result := combat_dice_pool.roll_skill(player_character_state, "Mobility")
+		var retreat_step := Vector2(signf(player_grid.x - combat_encounter.get_combatant(engaged_enemy).get("grid", player_grid).x), signf(player_grid.y - combat_encounter.get_combatant(engaged_enemy).get("grid", player_grid).y))
+		if retreat_step == Vector2.ZERO:
+			retreat_step = step
+		var retreat_grid := (player_grid + retreat_step).round()
+		if not _is_blocked(retreat_grid) and not _is_combatant_cell_occupied(retreat_grid, "player"):
+			player_grid = retreat_grid
+			combat_encounter.set_position("player", player_grid)
+			player_sprite.position = _iso_to_screen(player_grid)
+			combat_message = "You retreat from Engaged range."
+			if int(retreat_result.get("successes", 0)) <= 0:
+				_resolve_free_retreat_attack(engaged_enemy)
+			else:
+				combat_message += " Mobility succeeds; no free attack."
+		else:
+			combat_message = "The retreat path is blocked; your Fast Action is spent."
 	else:
-		combat_message = "The way is blocked; the movement action is spent."
+		var next_grid := (player_grid + step).round()
+		if not _is_blocked(next_grid) and not _is_combatant_cell_occupied(next_grid, "player"):
+			player_grid = next_grid
+			combat_encounter.set_position("player", player_grid)
+			player_sprite.position = _iso_to_screen(player_grid)
+			combat_message = "Moved one zone (Fast Action)."
+		else:
+			combat_message = "The way is blocked; the movement action is spent."
 	_finish_player_turn_if_spent()
+
+
+func _resolve_free_retreat_attack(attacker_id: String) -> void:
+	var attacker_entry := combat_encounter.get_combatant(attacker_id)
+	var attacker_state := attacker_entry.get("state") as FNFCharacterState
+	if attacker_state == null:
+		return
+	var attack_result := combat_dice_pool.roll_skill(attacker_state, "Melee")
+	var successes := int(attack_result.get("successes", 0))
+	if successes <= 0:
+		combat_message += " The enemy's free attack misses."
+		return
+	var incoming_damage := int(attacker_entry.get("damage", 1)) + maxi(0, successes - 1)
+	var armor_rating := 0
+	var equipment: EquipmentModel = InventorySystem.get_equipment()
+	if equipment != null and equipment.has_method("get_total_armor"):
+		armor_rating = int(equipment.call("get_total_armor"))
+	var armor_result := combat_dice_pool.roll_pool(armor_rating, 0, 0, {"active": false})
+	_apply_combat_damage("player", incoming_damage, successes, armor_result)
+	combat_message += " Failed retreat: the free attack is unblockable and deals %d damage." % maxi(0, incoming_damage - int(armor_result.get("successes", 0)))
 
 
 func _start_player_melee_attack() -> void:
@@ -697,9 +753,16 @@ func _find_engaged_enemy() -> String:
 		var state := entry.get("state") as FNFCharacterState
 		if not bool(entry.get("alive", true)) or (state != null and state.is_broken):
 			continue
-		if player_grid.distance_to(entry.get("grid", player_grid)) <= 1.25:
+		if _is_engaged_grid_distance(player_grid, entry.get("grid", player_grid)):
 			return combatant_id
 	return ""
+
+
+func _is_engaged_grid_distance(first: Vector2, second: Vector2) -> bool:
+	# Isometric screen-cardinal neighbors differ on both logical grid axes.
+	# Chebyshev distance therefore represents one adjacent tile correctly.
+	var difference := first - second
+	return maxf(absf(difference.x), absf(difference.y)) <= 1.0
 
 
 func _push_pending_player_roll() -> void:
@@ -869,7 +932,7 @@ func _perform_enemy_turn(combatant_id: String) -> void:
 	var enemy_grid: Vector2 = entry.get("grid", Vector2.ZERO)
 	for _action_index in range(2):
 		var distance := enemy_grid.distance_to(player_grid)
-		if distance <= 1.25:
+		if _is_engaged_grid_distance(enemy_grid, player_grid):
 			if combat_encounter.can_spend_action(combatant_id, FNFCombatEncounter.SLOW):
 				combat_encounter.spend_action(combatant_id, FNFCombatEncounter.SLOW)
 				pending_enemy_attack = {"attacker_id": combatant_id, "defender_id": "player"}
@@ -911,7 +974,7 @@ func _is_combatant_cell_occupied(grid_position: Vector2, ignored_combatant_id: S
 		var state := entry.get("state") as FNFCharacterState
 		if not bool(entry.get("alive", true)) or (state != null and state.is_broken):
 			continue
-		if grid_position.distance_to(entry.get("grid", grid_position)) < 0.25:
+		if grid_position == (entry.get("grid", grid_position) as Vector2):
 			return true
 	return false
 
@@ -999,17 +1062,22 @@ func _refresh_combat_status() -> void:
 	if _is_combat_active():
 		var current := combat_encounter.get_current_combatant()
 		var player_actions := combat_encounter.get_remaining_actions("player")
-		status = "ROUND %d  INIT %d  •  %s  •  ACT %d (Slow %s / Fast %s)  •  %s" % [
-			combat_encounter.round_number,
-			int(current.get("initiative", 0)),
-			str(current.get("name", "Combat")),
+		var current_actions := combat_encounter.get_remaining_actions(combat_encounter.get_current_combatant_id())
+		var player_turn_text := "YOUR ACTIONS %d left (Slow %s / Fast %s)" % [
 			int(player_actions.get("total", 0)),
 			"ready" if bool(player_actions.get("slow", false)) else "spent",
-			"ready" if bool(player_actions.get("fast", false)) else "spent",
-			status
+			"ready" if bool(player_actions.get("fast", false)) else "spent"
 		]
-		if is_instance_valid(combat_tracker_label):
-			combat_tracker_label.visible = true
+		if combat_encounter.get_current_combatant_id() != "player":
+			player_turn_text = "ENEMY TURN • Your actions refresh on your turn"
+		status = "ROUND %d  •  %s  •  %s  •  %s" % [
+			combat_encounter.round_number,
+			str(current.get("name", "Combat")),
+			"Actions %d left" % int(current_actions.get("total", 0)),
+			player_turn_text + "  •  " + status
+		]
+		if is_instance_valid(combat_tracker_panel):
+			combat_tracker_panel.visible = true
 			var tracker_text := "INITIATIVE\n"
 			for row in combat_encounter.get_order_snapshot():
 				var marker := "▶ " if bool(row["is_current"]) else "  "
@@ -1026,8 +1094,8 @@ func _refresh_combat_status() -> void:
 				]
 			combat_tracker_label.text = tracker_text
 	else:
-		if is_instance_valid(combat_tracker_label):
-			combat_tracker_label.visible = false
+		if is_instance_valid(combat_tracker_panel):
+			combat_tracker_panel.visible = false
 	status += "  •  DOOM %d" % gm_doom_points
 	if is_instance_valid(combat_label):
 		combat_label.text = status
