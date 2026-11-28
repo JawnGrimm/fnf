@@ -6,9 +6,15 @@ Mara Venn: You look road-worn. Sit if you mean to stay, stand if you mean to lea
 	Mara Venn: I need someone to find out what happened and bring back the missing supplies. The road is dangerous; I won't dress that up.
 	- "I'll look into it."
 		$> start_tracks_quest()
+		$> improve_npc_relationship("Mara Venn", 1)
 		Mara Venn: Then take care. The cart was east of the palisade. Follow the ruts, and don't mistake a quiet wood for a safe one.
 	- "Not now."
 		Mara Venn: Fair enough. The road will still be there when you're ready.
+	=> start
+
+- "You trust me enough to tell me what you're not saying?" [if npc_relationship_at_least("Mara Venn", 2)]
+	Mara Venn: I heard my own voice outside the inn last night. It called me to the well. I stayed inside. Whatever was out there knew my name.
+	Mara Venn: Don't tell the others. Fear spreads faster than truth.
 	=> start
 
 - "Can you use another pair of hands?"
