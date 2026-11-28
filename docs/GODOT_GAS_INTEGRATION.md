@@ -10,6 +10,8 @@ GodotGAS is the effect and ability execution framework. F&F character state and 
 - `FNFAbilityBridge` mirrors `FNFCharacterState` into the ASC and translates GAS Health/Resolve changes back into the F&F state resource.
 - The settlement prototype now owns a player ASC. The wolf's existing attack applies an instant GAS Health effect; the F&F state receives the resulting Health value and applies its break-at-zero rule.
 - The current prototype uses provisional 3/3/3/3 attributes, which derive 4 Health and 4 Resolve. Character creation will replace these temporary values.
+- The Frontier Wolf now uses Admurin's extracted side-view black canine sheets for idle, run, attack, hit, and death presentation. Its existing pursuit, attack cadence, armor interaction, and damage-to-GAS path remain the prototype rules; this art change does not replace or redefine F&F combat resolution.
+- Canine sheets are sliced at runtime as a six-column by two-row atlas. Verify the frame alignment and scale in Godot before treating the import as final.
 
 ## Intentionally not migrated yet
 
