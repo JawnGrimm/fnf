@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemBase" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://example/images/P_Red02.png" id="1_icon"]
+[ext_resource type="Script" path="res://scripts/itemization/ItemBase.gd" id="2_item_base"]
+
+[resource]
+script = ExtResource("2_item_base")
+name = "Medicine Bundle"
+description = "A sacred collection of medicinal and ceremonial supplies."
+icon = ExtResource("1_icon")
+stackable = false
+max_stacks = 1
+base_value = 2
+weight = 0
+item_notes = "+1 modifier to Insight rolls to resist supernatural stress, fear, or demonic possession."
